@@ -30,6 +30,9 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
 .embed .wrap{padding:0;min-height:100vh}
 .embed .rail{display:none}
 .embed .phone{box-shadow:none}
+/* ?screen: just the screen, no bezel, for embedding one view inside the case study frame */
+.screen-only .phone{border:0;border-radius:0;background:none}
+.screen-only .screenbox{border-radius:0}
 @media (max-width:640px){.rail{display:none}}
 
 /* ---------- the app, designed at 393×852 and scaled ---------- */
@@ -255,8 +258,8 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
   background:rgba(255,255,255,.95)!important;color:#ff8f6b;box-shadow:0 0 0 16px rgba(255,255,255,.12),0 20px 40px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
 .hold.rec{transform:scale(1.08);box-shadow:0 0 0 26px rgba(255,149,195,.25),0 20px 40px rgba(0,0,0,.25)}
 .hold svg{width:46px;height:46px}
-.wave{position:absolute;top:300px;left:30px;right:30px;height:120px;display:flex;align-items:center;justify-content:center;gap:4px}
-.wave i{width:4px;border-radius:2px;background:linear-gradient(#ffd1a8,#ff8fb0,#8177e0);height:6px;transition:height .12s}
+.wave{position:absolute;top:300px;left:24px;right:24px;height:120px}
+.wave canvas,.aiwave canvas{display:block;width:100%;height:100%}
 .hint-t{position:absolute;top:740px;left:0;right:0;text-align:center;font-size:13px;opacity:.75}
 .orb{position:absolute;top:150px;left:50%;translate:-50% 0;width:240px;height:240px;border-radius:50%;filter:blur(18px);
   background:conic-gradient(from 0deg,#feef8c,#ff95c3,#8177e0,#5f4fd8,#feef8c);animation:spin 9s linear infinite,breathe 4s ease-in-out infinite}
@@ -265,9 +268,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
 @keyframes breathe{50%{scale:1.08}}
 .listen{position:absolute;top:420px;left:0;right:0;text-align:center}
 .listen b{font-size:26px;font-weight:600}.listen p{margin:6px 0 0;font-size:12px;opacity:.75}
-.aiwave{position:absolute;top:490px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:3px;height:30px}
-.aiwave i{width:3px;border-radius:2px;background:#ff95c3;animation:bars 1s ease-in-out infinite}
-@keyframes bars{50%{transform:scaleY(.3)}}
+.aiwave{position:absolute;top:470px;left:36px;right:36px;height:84px}
 .reply{position:absolute;top:470px;left:22px;right:22px;padding:14px 16px;font-size:13.5px;line-height:1.5;min-height:60px}
 .aichips{position:absolute;top:620px;left:18px;right:18px;display:flex;gap:8px;justify-content:center}
 .aichips button{padding:8px 14px;border-radius:99px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.25)!important}
@@ -388,7 +389,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
 .fridge-hint{position:absolute;top:740px;left:0;right:0;text-align:center;font-size:12px;opacity:.75}
 @media (prefers-reduced-motion:reduce){.blobs,.blobs i,.vinyl,.orb,.edit .mag,.tap{animation:none!important}}
 </style>
-<script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed")</script>
+<script>{const q=new URLSearchParams(location.search);if(q.has("embed"))document.documentElement.classList.add("embed");if(q.has("screen"))document.documentElement.classList.add("embed","screen-only")}</script>
 </head>
 <body>
 <div class="wrap">
@@ -585,14 +586,31 @@ V.chat={bg:'dark chat',hint:'.sos',html:()=>`${SB()}${TOP('Rick','Online, 2:41 A
 async function rickReplies(feed){await sleep(700);feed.insertAdjacentHTML('beforeend','<div class="msg typing-row"><img src="'+A+'rick.webp" alt=""><p class="typing"><i></i><i></i><i></i></p></div>');feed.scrollTop=1e6;
   await sleep(1300);feed.querySelector('.typing-row')?.remove();const r=RICK[S.msgs.length%RICK.length];S.msgs.push(['r',r]);feed.insertAdjacentHTML('beforeend',bubble(['r',r]));feed.scrollTop=1e6}
 
+/* Amanda's sound wave: one filled shape mirrored around a centre line, rounded lobes,
+   orange → coral → teal → blue, trailing off as a thin line. Used by Voice message and AI Friend so both match. */
+function flowWave(cv,level){const g=cv.getContext('2d'),dpr=devicePixelRatio||1,t0=performance.now();
+  const draw=now=>{if(!cv.isConnected)return;const W=cv.clientWidth,H=cv.clientHeight;if(!W){requestAnimationFrame(draw);return}
+    if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+    const t=(now-t0)/1000,L=Math.max(.05,Math.min(1,level(t))),mid=H/2;
+    const gr=g.createLinearGradient(0,0,W,0);[[0,'#ffb02e'],[.3,'#ff7a45'],[.55,'#ff6f7d'],[.72,'#e99aa4'],[.85,'#8fd3d6'],[1,'#4a8fe7']].forEach(([o,c])=>gr.addColorStop(o,c));
+    const amp=x=>{const env=Math.pow(Math.sin(Math.PI*Math.min(1,x/.9)),.7)*(x>.9?0:1);
+      const lobe=Math.pow(Math.abs(Math.sin(Math.PI*(6.5*x-t*1.1))),1.25)*(.35+.65*Math.abs(Math.sin(Math.PI*(1.7*x+t*.45)+.6)));
+      return (mid-2)*L*env*(.06+.94*lobe)};
+    const N=120,pts=[];for(let i=0;i<=N;i++){const x=i/N;pts.push([x*W,amp(x)])}
+    g.beginPath();g.moveTo(0,mid);pts.forEach(([x,a])=>g.lineTo(x,mid-a));for(let i=N;i>=0;i--)g.lineTo(pts[i][0],mid+pts[i][1]);g.closePath();
+    g.fillStyle=gr;g.globalAlpha=.95;g.fill();g.globalAlpha=1;
+    g.fillRect(0,mid-1,W,2); // the thin line it trails into
+    requestAnimationFrame(draw)};
+  requestAnimationFrame(draw)}
+
 V.voice={bg:'dark',hint:'.hold',html:()=>`${SB()}${TOP('Voice message','To Rick','chat')}
-  <div class="wave">${'<i></i>'.repeat(34)}</div><div class="digital" style="top:440px"><span data-t>0:00</span><small>Hold the button and talk</small></div>
+  <div class="wave"><canvas></canvas></div><div class="digital" style="top:440px"><span data-t>0:00</span><small>Hold the button and talk</small></div>
   <button class="hold" aria-label="Hold to talk">${I.mic}</button><p class="hint-t">Long press to talk, let go to send</p>${HB}`,
-  mount(el){const bars=[...el.querySelectorAll('.wave i')],b=el.querySelector('.hold'),t=el.querySelector('[data-t]');let t0,raf;
-    const loop=()=>{const s=(Date.now()-t0)/1000;t.textContent='0:'+String(Math.floor(s)).padStart(2,'0');bars.forEach((x,i)=>x.style.height=(8+Math.abs(Math.sin(s*6+i*.6))*70*Math.random()+6)+'px');raf=requestAnimationFrame(loop)};
+  mount(el){let lvl=.18;flowWave(el.querySelector('.wave canvas'),()=>lvl);const b=el.querySelector('.hold'),t=el.querySelector('[data-t]');let t0,raf;
+    const loop=()=>{const s=(Date.now()-t0)/1000;t.textContent='0:'+String(Math.floor(s)).padStart(2,'0');lvl=.75+.25*Math.sin(s*5)*Math.random();raf=requestAnimationFrame(loop)};
     b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);t0=Date.now();b.classList.add('rec');loop()};
     b.onpointerup=b.onpointercancel=()=>{if(!t0)return;cancelAnimationFrame(raf);b.classList.remove('rec');const s=Math.max(1,Math.round((Date.now()-t0)/1000));t0=0;
-      bars.forEach(x=>x.style.height='6px');S.msgs.push(['m','0:'+String(s).padStart(2,'0'),1]);toast('Voice message sent');setTimeout(()=>go('chat'),500)}}};
+      lvl=.18;S.msgs.push(['m','0:'+String(s).padStart(2,'0'),1]);toast('Voice message sent');setTimeout(()=>go('chat'),500)}}};
 
 const AI={'Gift ideas':'He’s been talking about that bistro a lot. A cooking class for two, booked for the week you land, is a gift and a date in one.',
   'Plan a date':'Try a “same movie, same time” night: you pick the film, he picks the snacks, and you both press play on 3.',
@@ -600,12 +618,12 @@ const AI={'Gift ideas':'He’s been talking about that bistro a lot. A cooking c
 V.ai={bg:'dark',html:()=>`${SB()}${TOP('AI Friend','ELVO, always here','chat')}
   <div class="orb"></div><div class="orb-core"></div>
   <div class="listen"><b>I am listening.</b><p>Tell me what’s on your mind. It stays between us.</p></div>
-  <div class="aiwave">${Array.from({length:26},(_,i)=>`<i style="height:${8+((i*7)%20)}px;animation-delay:${i*.05}s"></i>`).join('')}</div>
+  <div class="aiwave"><canvas></canvas></div>
   <div class="reply glass" hidden></div>
   <div class="aichips">${Object.keys(AI).map(k=>`<button>${k}</button>`).join('')}</div>
   <form class="ask glass"><input placeholder="Say something to ELVO…" aria-label="Message ELVO"><button aria-label="Send">${I.send}</button></form>
   ${TAB('chat')}${HB}`,
-  mount(el){const rep=el.querySelector('.reply'),orb=el.querySelector('.orb'),listen=el.querySelector('.listen'),wave=el.querySelector('.aiwave');
+  mount(el){const rep=el.querySelector('.reply'),orb=el.querySelector('.orb'),listen=el.querySelector('.listen'),wave=el.querySelector('.aiwave');flowWave(wave.querySelector('canvas'),t=>.7+.25*Math.sin(t*1.7));
     const say=async txt=>{listen.hidden=true;wave.hidden=true;rep.hidden=false;rep.textContent='';orb.classList.add('talk');for(const c of txt){rep.textContent+=c;await sleep(14)}orb.classList.remove('talk')};
     el.querySelector('.aichips').onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('.aichips button').forEach(x=>x.classList.toggle('on',x===b));say(AI[b.textContent])};
     el.querySelector('.ask').onsubmit=e=>{e.preventDefault();const v=e.target[0].value.trim();if(!v)return;e.target[0].value='';say(`I hear you. “${v}” sounds heavy when he’s asleep and you can’t reach him. Want me to help you write it down for when he wakes up?`)}}};
@@ -701,7 +719,7 @@ V.fridge={bg:'dark',hint:'.mag.pol',html:()=>`${SB()}${TOP('Kitchen','Our fridge
 
 /* ============ router ============ */
 const app=document.getElementById('app'), qs=new URLSearchParams(location.search);
-let cur=null, hintOn=!qs.has('nohint'), clockT;
+let cur=null, hintOn=!qs.has('nohint')&&!qs.has('screen'), clockT;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const ORDER=Object.keys(V);
 function go(id,o={}){
@@ -743,8 +761,8 @@ const rail=document.getElementById('rail');
 for(const [g,ids] of Object.entries(GROUPS)){rail.insertAdjacentHTML('beforeend',`<span>${g.toUpperCase()}</span>`);ids.forEach(id=>rail.insertAdjacentHTML('beforeend',`<button data-go="${id}">${NAMES[id]}</button>`))}
 rail.insertAdjacentHTML('beforeend','<a href="lovelink.html">← Case study</a>');
 rail.onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
-function fit(){const emb=document.documentElement.classList.contains('embed');
-  const h=(emb?innerHeight:Math.min(880,innerHeight-48))-20, w=(emb?innerWidth:Math.min(420,innerWidth-32))-20;
+function fit(){const emb=document.documentElement.classList.contains('embed'),pad=qs.has('screen')?0:20;
+  const h=(emb?innerHeight:Math.min(880,innerHeight-48))-pad, w=(emb?innerWidth:Math.min(420,innerWidth-32))-pad;
   const W=Math.floor(Math.min(w,h*393/852));document.querySelector('.phone').style.setProperty('--w',W+'px');
   app.style.transform=`scale(${W/393})`;placeHint()}
 fit();addEventListener('resize',fit);
