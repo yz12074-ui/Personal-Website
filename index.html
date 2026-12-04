@@ -119,7 +119,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .name .L.s-crayon { font: 400 1em/1 "Londrina Outline", var(--f-display); color: var(--a); letter-spacing: 0; text-shadow: .035em .03em 0 var(--b), -.025em .015em 0 var(--c); }
 .name .L.s-cut { font: 400 .78em/1.02 var(--cf); color: var(--ink2, #1D1B19); background: var(--paper); padding: .05em .06em 0; rotate: var(--rot); letter-spacing: 0; vertical-align: .08em;
   clip-path: polygon(2% 4%, 96% 0, 100% 92%, 61% 100%, 4% 96%, 0 40%); box-shadow: none; }
-.scroll-hint { display: none; }
 
 /* ---------- hero: my name and a stitched line on the left, three taped snapshots on the right ---------- */
 .intro { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px clamp(32px, 6vw, 120px); }
@@ -212,9 +211,9 @@ h1, h2, h3, .statement, .tagline { text-wrap: balance; }
 .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 28px; margin-top: 40px; }
 .card { position: relative; display: flex; flex-direction: column; text-decoration: none; }
 .shot { position: relative; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden; background: var(--sunk); display: grid; place-items: center; }
-.shot > img.cover { width: 100%; height: 100%; object-fit: cover; transition: scale .5s cubic-bezier(.22, 1, .36, 1); }
+.shot > img.cover, .shot > video.cover { width: 100%; height: 100%; object-fit: cover; transition: scale .5s cubic-bezier(.22, 1, .36, 1); }
 .shot > img.mock { max-width: 82%; max-height: 86%; object-fit: contain; transition: scale .5s cubic-bezier(.22, 1, .36, 1); }
-.card:hover .shot > img { scale: 1.035; }
+.card:hover .shot > img, .card:hover .shot > video.cover { scale: 1.035; }
 .shot > video.demo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s ease; }
 .card:hover .shot > video.demo { opacity: 1; }
 .shot.lavender { background: #E6E1F7; } .shot.sky { background: #DCEEF7; } .shot.blue { background: #E1E3FA; }
@@ -376,19 +375,12 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
   .line { position: absolute; left: 0; top: 16px; width: 100%; margin: 0; overflow: visible; }
   .intro { min-width: 0; width: 88vw; justify-content: center; align-self: stretch; padding: 0 0 4vh; }
   /* a flat mouse whose wheel rolls up (Mac natural scrolling: up = move right); shows for 10s, then fades away */
-  .scroll-hint { display: block; position: absolute; right: -4vw; bottom: 36px; color: var(--dim); pointer-events: none; animation: hint-out .8s 9.2s forwards; }
-  .scroll-hint svg { display: block; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .scroll-hint .wheel { fill: currentColor; stroke: none; animation: roll 1.6s cubic-bezier(.45, 0, .25, 1) infinite; }
-  .scroll-hint .chev { animation: chev 1.6s ease-in-out infinite; }
-  @keyframes roll { 0% { translate: 0 14px; opacity: 0; } 20% { opacity: 1; } 70% { translate: 0 -4px; opacity: 1; } 100% { translate: 0 -4px; opacity: 0; } }
-  @keyframes chev { 0%, 30% { opacity: .2; translate: -6px 0; } 70% { opacity: 1; translate: 6px 0; } 100% { opacity: .2; translate: 6px 0; } }
-  @keyframes hint-out { to { opacity: 0; visibility: hidden; } }
   #playground { display: flex; align-items: center; gap: 64px; }
   #work { display: flex; flex-direction: column; justify-content: flex-start; padding-top: 2vh; gap: 28px; align-self: stretch; }
   .work-head .statement { font-size: min(40px, 4.4vh); }
   .sec-head { flex-direction: column; align-items: flex-start; width: 280px; flex: none; }
   .work { display: flex; gap: 48px; margin: 0; }
-  .card { width: calc((var(--H) - 290px) * 16 / 11); min-width: 420px; }
+  .card { width: calc((var(--H) - 170px) * 16 / 11); min-width: 420px; } /* big shots: people look at the design, not the story */
   .card-body h3 { font-size: 24px; }
   .card-body p { font-size: 15.5px; }
   .plays { --t: calc((var(--H) - 150px) / 2); grid-template-columns: repeat(4, var(--t)); grid-template-rows: auto; margin: 0; }
@@ -454,7 +446,6 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
       <a class="snap s3 ent" href="foody-case.html" style="--r:5deg;--ar:4/3;--tape:#FFC29A"><img src="images/home/foody-card.webp" style="object-position:50% 50%" alt="Foody, one of my projects" data-zh-alt="我的项目 Foody"><span data-zh="我是 UX/UI 设计师">a product designer</span></a>
       <a class="snap s4 ent" href="#about" style="--r:-5deg;--ar:1/1;--tape:#F9B9C9"><img src="images/home/me-climbing.webp" style="object-position:50% 72%" alt="Amanda bouldering at a climbing gym" data-zh-alt="张玥妍在攀岩馆抱石"><span data-zh="也喜欢攀岩">who likes climbing</span></a>
     </div>
-    <span class="scroll-hint" aria-hidden="true"><svg viewBox="0 0 120 120" width="120" height="120"><path class="chev" d="M10 52l12 12-12 12M28 52l12 12-12 12" /><path d="M86 26c0-8 9-8 9-15s-8-6-8-1" /><rect x="62" y="30" width="48" height="80" rx="24" /><path class="smile" d="M68 82c8 14 28 14 36 0" /><circle class="wheel" cx="86" cy="48" r="4" /></svg></span>
   </section>
 
   <!-- ===== WORK ===== -->
@@ -464,6 +455,11 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
       <p class="statement" data-zh="好玩，也在乎你的感受">Playful products that care how you feel</p>
     </div>
     <div class="work">
+      <a class="card frame" data-frame="2024" href="lovelink.html">
+        <div class="shot lavender"><video class="cover" src="images/lovelink/lovelink-cover-login.mp4" poster="images/lovelink/lovelink-cover-login.webp" autoplay muted playsinline role="img" aria-label="LoveLink opening: glass Link, Your, Love pills fall onto the ID bar, then the app screens fan out"></video></div>
+        <div class="card-body"><h3>LoveLink</h3></div>
+        <div class="details"><p class="desc" data-zh="让异地恋保持亲近">Help keep your long-distance relationship close</p><dl><div><dt class="ic ic-time" title="Timeline"><span class="sr-only">Timeline</span></dt><dd data-zh="2024.10 – 2024.12">Oct – Dec 2024</dd></div><div><dt class="ic ic-role" title="Role"><span class="sr-only">Role</span></dt><dd data-zh="独立 UX 研究与 UI 设计">Solo UX research &amp; UI design</dd></div></dl><div class="tagrow"><span class="k" data-zh="#完整设计">#End-to-end</span><span data-zh="#iOS">#iOS</span><span data-zh="#AI 交互">#AI interaction</span></div></div>
+      </a>
       <a class="card frame" data-frame="2026" href="foody-case.html">
         <div class="shot"><img class="cover" src="images/home/foody-card.webp" alt="Foody screens: how hungry are you, the hand-lettered logo and a glowing reveal card" data-zh-alt="Foody 界面：你有多饿、手写体标志和发光的揭晓卡片" loading="lazy"><video class="demo" src="images/home/foody-demo.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="card-body"><h3>Foody</h3></div>
@@ -473,11 +469,6 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
         <div class="shot"><img class="cover" src="images/temu/cover.jpg" alt="Temu's prize wheel next to the Temu app icon" data-zh-alt="Temu 的抽奖转盘和 Temu App 图标"></div>
         <div class="card-body"><h3>TEMU</h3></div>
         <div class="details"><p class="desc" data-zh="对 Temu 优惠券弹窗迷宫的一次伦理重设计">An ethical redesign of Temu’s coupon pop-up maze</p><dl><div><dt class="ic ic-time" title="Timeline"><span class="sr-only">Timeline</span></dt><dd data-zh="2026.09，1 周">Sep 2026, 1 week</dd></div><div><dt class="ic ic-role" title="Role"><span class="sr-only">Role</span></dt><dd data-zh="独立研究与设计">Solo research &amp; design</dd></div></dl><div class="tagrow"><span class="k" data-zh="#重设计">#Redesign</span><span data-zh="#移动端">#Mobile</span><span data-zh="#伦理设计">#Ethical UX</span></div></div>
-      </a>
-      <a class="card frame" data-frame="2024" href="lovelink.html">
-        <div class="shot lavender"><img class="mock" src="images/home/lovelink-card.webp" alt="A hand holding an iPhone with the LoveLink chat screen" data-zh-alt="手持 iPhone，屏幕上是 LoveLink 聊天界面" loading="lazy"></div>
-        <div class="card-body"><h3>LoveLink</h3></div>
-        <div class="details"><p class="desc" data-zh="让异地恋保持亲近">Help keep your long-distance relationship close</p><dl><div><dt class="ic ic-time" title="Timeline"><span class="sr-only">Timeline</span></dt><dd data-zh="2024.10 – 2024.12">Oct – Dec 2024</dd></div><div><dt class="ic ic-role" title="Role"><span class="sr-only">Role</span></dt><dd data-zh="独立 UX 研究与 UI 设计">Solo UX research &amp; UI design</dd></div></dl><div class="tagrow"><span class="k" data-zh="#完整设计">#End-to-end</span><span data-zh="#iOS">#iOS</span><span data-zh="#AI 交互">#AI interaction</span></div></div>
       </a>
       <div class="card soon frame" data-frame="2026">
         <div class="shot"><img class="cover" src="images/home/inquirer-cover.webp" alt="The Philadelphia Inquirer app icon over a blurred newspaper" data-zh-alt="模糊报纸背景上的费城问询报 App 图标" loading="lazy"><span class="soon-tag" data-zh="即将上线">Coming soon</span></div>
@@ -520,7 +511,7 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
       <p><em class="lead-in">Empathy is where I start.</em> I walk through the experience myself and listen closely to the people living it, until I understand what they actually need.</p>
       <p>I like to stay close to how things get built, so I <span class="m">prototype fast</span> and build with <span class="m">AI-assisted code</span> when needed.</p>
       <p>On campus, I’m <span class="m">Event Lead</span> at <a class="m" href="https://www.instagram.com/uxcnyu/" target="_blank" rel="noopener">UXC ↗</a> and a graphic design graduate assistant at the <a class="m" href="https://www.nyusternberkleycenter.com/" target="_blank" rel="noopener">Berkley Center for Entrepreneurship ↗</a>.</p>
-      <p>Since 2024, I’ve been designing <b>AI products</b>, from an AI music platform at <span class="m">initi:AI</span> to agent features at <span class="m">N7 Interactive</span>. Right now, I’m also <span class="marker">building my own startup.</span></p>
+      <p>Since 2024, I’ve been designing <b>AI products</b>, from an AI music platform at <span class="m">initi:AI</span> to three months on product at <span class="m">N7 Interactive</span>, where we launched <a class="m" href="https://www.viba.fun/" target="_blank" rel="noopener">Viba ↗</a>. Right now, I’m also <span class="marker">building my own startup.</span></p>
       <p class="closer" data-zh="在这之前，我是一个会&lt;a class=&quot;sewn&quot; href=&quot;fashion.html&quot;&gt;做衣服&lt;/a&gt;的 marketer。">Before this, I was a marketer who <a class="sewn" href="fashion.html">makes clothes</a>.</p>
       <div class="more" tabindex="0">
         <h3><span data-zh="更多的我">More of me</span> <i aria-hidden="true">↓</i></h3>
@@ -599,6 +590,7 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
   const zh = () => document.documentElement.lang === 'zh-CN';
   const tr = (en, z) => (zh() ? z : en);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) document.querySelectorAll('video.cover').forEach(v => { v.autoplay = false; v.pause(); });
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
@@ -661,6 +653,9 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
       // hover demo: play from the start on enter, stop on leave
       const v = c.querySelector('video.demo');
       if (v) { c.addEventListener('pointerenter', () => { v.currentTime = 0; v.play().catch(() => {}); }); c.addEventListener('pointerleave', () => v.pause()); }
+      // cover motion plays once, then replays on hover
+      const cv = c.querySelector('video.cover');
+      if (cv && !reduced) c.addEventListener('pointerenter', () => { cv.currentTime = 0; cv.play().catch(() => {}); });
     });
   }
 
@@ -752,9 +747,8 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
   }
 
   // the 10s swipe demo should start once the door is gone, not while it covers the page
-  function replayHint() { const h = $('.scroll-hint'); if (!h) return; h.style.animation = 'none'; void h.offsetWidth; h.style.animation = ''; }
   function openDoor() { clearPad(); door.hidden = false; door.classList.remove('out'); document.body.style.overflow = 'hidden'; }
-  function closeDoor() { door.classList.add('out'); document.body.style.overflow = ''; replayHint(); setTimeout(() => { door.hidden = true; }, 500); }
+  function closeDoor() { door.classList.add('out'); document.body.style.overflow = ''; setTimeout(() => { door.hidden = true; }, 500); }
   function arrive() {
     if (reduced) return;
     document.querySelectorAll('.canvas > *').forEach((n, i) => n.style.setProperty('--i', i));
