@@ -38,8 +38,8 @@ html:lang(zh-CN) body { font-family: "PingFang SC", "Noto Sans SC", var(--font-s
 /* top bar */
 .top { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; }
 .top a { text-decoration: none; font-weight: 500; font-size: 14px; }
-.lang-toggle { font: inherit; font-size: 13px; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 4px 14px; cursor: pointer; }
-.lang-toggle b { color: var(--ink); }
+.lang-toggle{position:fixed;top:8px;right:10px;z-index:50;margin:0;align-self:auto;width:auto;font:12px "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;letter-spacing:0;color:var(--dim,#6B645C);background:var(--surface,#fff);border:1px solid var(--line,rgba(29,27,25,.14));border-radius:99px;padding:5px 12px;white-space:nowrap;cursor:pointer} /* same corner and look as the homepage */
+.lang-toggle b{color:var(--ink,#1D1B19);font-weight:600}
 
 /* type */
 .label { font: 700 12px/16px var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 14px; }

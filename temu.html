@@ -10,18 +10,20 @@
 <meta property="og:image" content="https://amanda.wiki/images/og/temu.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="A $20 Temu coupon turned a $51.14 bean bag into a $151.34 checkout. Seven dark patterns, one honest redesign.">
-<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}.lang-toggle{position:fixed;top:8px;right:10px;z-index:50;margin:0;font:12px "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;color:var(--dim);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px;white-space:nowrap;cursor:pointer} /* same corner and look as the homepage */
+.lang-toggle b{color:var(--ink);font-weight:600}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
 /* Layout: sticky TOC left, one reading column right, prototype phone peeking from the right edge.
    Color rule: orange = the trap, teal = the honest redesign. */
 :root{
-  --bg:#F2F1EC; --surface:#FFFFFF; --sunk:#E7E5DE; --ink:#1D1B19; --dim:#6A655E; --line:#D6D2C8;
+  --bg:#FCFBF9; --surface:#FFFFFF; --sunk:#E7E5DE; --ink:#1D1B19; --dim:#6A655E; --line:#D6D2C8;
   --trap:#E8590C; --trap-soft:#FCE3D2; --honest:#0B7A66; --honest-soft:#D3EEE7; --hi:#FFE15A; --hi-o:#FFC29A;
   --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --f-body:"Source Serif 4",Georgia,serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --f-mono:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; /* labels match the homepage (no typewriter font) */
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#171614; --surface:#211F1C; --sunk:#2A2825; --ink:#EEEAE2; --dim:#A39D93; --line:#3A3733;
@@ -36,7 +38,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 @media (max-width:960px){.shell{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1}
 p{margin:0}
-.eyebrow,.tag,.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow,.tag,.mono{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:0}
 .eyebrow{color:var(--trap)} .eyebrow.ok{color:var(--honest)}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:2px solid var(--trap);outline-offset:3px}
@@ -62,7 +64,7 @@ section p{max-width:60ch}
 .hero{display:flex;flex-direction:column;gap:26px;max-width:none}
 .stage{position:relative;height:340px;border-radius:24px;background:var(--trap);overflow:hidden}
 .stage-title{position:absolute;left:28px;top:24px;color:#fff;font-family:var(--f-display);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.03em;z-index:3}
-.stage-title small{display:block;font-family:var(--f-mono);font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin-top:12px;opacity:.85}
+.stage-title small{display:block;font-family:var(--f-mono);font-size:12px;font-weight:400;letter-spacing:0;margin-top:12px;opacity:.85}
 .fan{position:absolute;left:50%;bottom:-70px;width:0;height:0}
 .scr{position:absolute;left:-75px;bottom:0;width:150px;height:250px;border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-family:var(--f-display);font-size:13px;transform-origin:50% 120%;rotate:var(--r);translate:var(--x) 0;transition:rotate .45s cubic-bezier(.3,1.4,.5,1),translate .45s cubic-bezier(.3,1.4,.5,1)}
 .stage:hover .scr{rotate:var(--rh);translate:var(--xh) -36px}
@@ -82,11 +84,13 @@ section p{max-width:60ch}
 .info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;background:var(--ink);color:var(--bg);border-radius:18px;padding:24px}
 .info div{display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.4}
 .info .mono{opacity:.6;font-size:11px}
+.info .title{font:600 18px/1.25 var(--f-display);letter-spacing:-.01em}
+.info small{font-size:13px;line-height:1.4;opacity:.72}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px;transition:transform .2s}
 .stat:hover{transform:translateY(-3px)}
 .stat strong{font-family:var(--f-display);font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.stat span{font-family:var(--f-mono);font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.stat span{font-family:var(--f-mono);font-size:11px;color:var(--dim);letter-spacing:0}
 .stat.t strong{color:var(--trap)} .stat.h strong{color:var(--honest)}
 @media (max-width:720px){.info,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -122,7 +126,7 @@ section p{max-width:60ch}
 .meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:300px}
 .meter{background:var(--sunk);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
 .meter strong{font-family:var(--f-mono);font-size:22px;font-variant-numeric:tabular-nums}
-.meter span{font-family:var(--f-mono);font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.meter span{font-family:var(--f-mono);font-size:10px;color:var(--dim);letter-spacing:0}
 .meter.pay strong{color:var(--trap)}
 
 .hmw{background:var(--trap);color:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:10px}
@@ -319,7 +323,7 @@ section p{max-width:60ch}
 .vs .a{background:var(--trap-soft)} .vs .z{background:var(--honest-soft)}
 .vs strong{font-family:var(--f-display);font-size:48px;font-weight:800;line-height:1}
 .vs .a strong{color:var(--trap)} .vs .z strong{color:var(--honest)}
-.vs span{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.vs span{font-family:var(--f-mono);font-size:12px;letter-spacing:0}
 .vs p{font-size:16px}
 .ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (max-width:640px){.ledger{grid-template-columns:minmax(0,1fr)}}
@@ -357,28 +361,29 @@ footer{border-top:1px solid var(--line);padding-top:24px;font-family:var(--f-mon
 </aside>
 
 <div class="cube" id="cube" aria-hidden="true"><div class="cube-in" id="cubeIn"><i class="f fr"><span class="face"><i></i><b></b><i></i></span></i><i class="f bk"></i><i class="f l"></i><i class="f r"></i><i class="f t"></i><i class="f b"></i></div></div>
+<button class="lang-toggle" type="button"><b>EN</b> / 中文</button>
 <div class="shell">
   <aside class="toc">
-    <a href="index.html" class="meta" style="color:var(--ink);text-decoration:none">← Amanda</a>
-    <span class="meta">CONTENTS</span>
+    <a href="index.html" class="meta" style="color:var(--ink);text-decoration:none" data-zh="← 全部作品">← Amanda</a>
+    <span class="meta" data-zh="目录">CONTENTS</span>
     <nav id="toc">
-      <a href="#context">Context</a>
-      <a href="#patterns">The patterns</a>
-      <a href="#pare">Pare it down</a>
-      <a href="#fix1">Fix 1 · Obstruction</a>
-      <a href="#fix2">Fix 2 · Sneaking</a>
-      <a href="#fix3">Fix 3 · Check-in</a>
-      <a href="#desktop">Desktop</a>
-      <a href="#business">Trade-offs</a>
-      <a href="#reflection">Reflection</a>
+      <a href="#context" data-zh="背景">Context</a>
+      <a href="#patterns" data-zh="套路">The patterns</a>
+      <a href="#pare" data-zh="做减法">Pare it down</a>
+      <a href="#fix1" data-zh="改法 1 · 阻碍">Fix 1 · Obstruction</a>
+      <a href="#fix2" data-zh="改法 2 · 偷偷摸摸">Fix 2 · Sneaking</a>
+      <a href="#fix3" data-zh="改法 3 · 签到">Fix 3 · Check-in</a>
+      <a href="#desktop" data-zh="电脑端">Desktop</a>
+      <a href="#business" data-zh="取舍">Trade-offs</a>
+      <a href="#reflection" data-zh="反思">Reflection</a>
     </nav>
   </aside>
 
   <main>
     <section class="hero" id="top">
       <div class="stage" aria-label="Fan of coupon screens. Hover to spread them.">
-        <div class="stage-title">I came for<br>one thing.<small>Temu · coupon pop-up event</small></div>
-        <div class="counter"><span>RECEIPT</span><strong>$151.34</strong><span>21 screens · 15 min</span></div>
+        <div class="stage-title" data-zh="我只是来买&lt;br&gt;一样东西。&lt;small&gt;Temu · 优惠券弹窗活动&lt;/small&gt;">I came for<br>one thing.<small>Temu · coupon pop-up event</small></div>
+        <div class="counter"><span data-zh="结账">RECEIPT</span><strong>$151.34</strong><span data-zh="21 个页面 · 15 分钟">21 screens · 15 min</span></div>
         <div class="fan">
           <div class="scr" style="--r:-34deg;--x:-40px;--rh:-46deg;--xh:-120px"><span class="pill">FOR YOU</span><b>$20 coupon unlocked</b><div class="btn">Claim now</div></div>
           <div class="scr" style="--r:-20deg;--x:-22px;--rh:-28deg;--xh:-70px"><span class="pill">SPIN</span><b>Your prize:</b><div class="big">$1,000+</div><div class="btn">Collect</div></div>
@@ -388,39 +393,39 @@ footer{border-top:1px solid var(--line);padding-top:24px;font-family:var(--f-mon
           <div class="scr" style="--r:36deg;--x:40px;--rh:46deg;--xh:122px"><span class="pill">WAIT!</span><b>Leaving? Your reward will expire.</b><div class="btn">Stay</div></div>
         </div>
       </div>
-      <div class="tags"><span class="tag">Class project</span><span class="tag">Dark patterns</span><span class="tag">UX research</span><span class="tag">Ethical redesign</span></div>
-      <h1><span class="star">✳</span>The Gift Card Trap: untangling Temu's coupon maze</h1>
-      <p class="lead">A $20 coupon turned a $51.14 chair into a $151.34 checkout. I found seven dark patterns and rebuilt the flow as three honest steps.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="b" href="https://www.figma.com/proto/pZAnarTcl8uMECRHm96UmL/Temu-%E5%BC%B9%E7%AA%97%E9%87%8D%E8%AE%BE%E8%AE%A1-%C2%B7-Case-Study?node-id=16-3&amp;p=f&amp;t=0Vs0neroPpKBcstY-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=16%3A2&amp;starting-point-node-id=16%3A3" target="_blank" rel="noopener" style="text-decoration:none">Open in Figma ↗</a><a class="b" href="temu-prototype.html" target="_blank" rel="noopener" style="text-decoration:none">Prototype full screen ↗</a></div>
+      <div class="tags"><span class="tag" data-zh="课程项目">Class project</span><span class="tag" data-zh="黑暗模式">Dark patterns</span><span class="tag" data-zh="UX 研究">UX research</span><span class="tag" data-zh="伦理重设计">Ethical redesign</span></div>
+      <h1 data-zh="&lt;span class=&quot;star&quot;&gt;✳&lt;/span&gt;礼品卡陷阱：拆开 Temu 的优惠券迷宫"><span class="star">✳</span>The Gift Card Trap: untangling Temu's coupon maze</h1>
+      <p class="lead" data-zh="一张 20 美元的优惠券，让一把 51.14 美元的椅子结账时变成了 151.34 美元。我找出七种黑暗模式，把流程重做成诚实的三步。">A $20 coupon turned a $51.14 chair into a $151.34 checkout. I found seven dark patterns and rebuilt the flow as three honest steps.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="b" href="https://www.figma.com/proto/pZAnarTcl8uMECRHm96UmL/Temu-%E5%BC%B9%E7%AA%97%E9%87%8D%E8%AE%BE%E8%AE%A1-%C2%B7-Case-Study?node-id=16-3&amp;p=f&amp;t=0Vs0neroPpKBcstY-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=16%3A2&amp;starting-point-node-id=16%3A3" target="_blank" rel="noopener" style="text-decoration:none" data-zh="在 Figma 打开 ↗">Open in Figma ↗</a><a class="b" href="temu-prototype.html" target="_blank" rel="noopener" style="text-decoration:none" data-zh="全屏看原型 ↗">Prototype full screen ↗</a></div>
       <div class="info">
-        <div><span class="mono">Role</span>Solo · researcher &amp; designer</div>
-        <div><span class="mono">Context</span>Dark Patterns course, Week 3 project</div>
-        <div><span class="mono">Timeline</span>September 2026<br>(1 week)</div>
-        <div><span class="mono">Tools</span>Screen recording, flow mapping, paper, Figma</div>
+        <div data-zh="&lt;span class=&quot;mono&quot;&gt;角色&lt;/span&gt;&lt;b class=&quot;title&quot;&gt;UX 设计师&lt;/b&gt;&lt;small&gt;独立完成 · 研究与设计&lt;/small&gt;"><span class="mono">Role</span><b class="title">UX Designer</b><small>Solo · research &amp; design</small></div>
+        <div data-zh="&lt;span class=&quot;mono&quot;&gt;背景&lt;/span&gt;Dark Patterns 课程，第 3 周项目"><span class="mono">Context</span>Dark Patterns course, Week 3 project</div>
+        <div data-zh="&lt;span class=&quot;mono&quot;&gt;时间&lt;/span&gt;2026 年 9 月&lt;br&gt;（1 周）"><span class="mono">Timeline</span>September 2026<br>(1 week)</div>
+        <div data-zh="&lt;span class=&quot;mono&quot;&gt;工具&lt;/span&gt;录屏、流程梳理、纸面原型、Figma"><span class="mono">Tools</span>Screen recording, flow mapping, paper, Figma</div>
       </div>
       <div class="stats">
-        <div class="stat t"><strong>21</strong><span>screens before</span></div>
-        <div class="stat h"><strong>3</strong><span>steps after</span></div>
-        <div class="stat t"><strong>7</strong><span>dark patterns</span></div>
-        <div class="stat h"><strong>$93.76</strong><span>shown from step 1</span></div>
+        <div class="stat t"><strong>21</strong><span data-zh="个页面（改前）">screens before</span></div>
+        <div class="stat h"><strong>3</strong><span data-zh="步（改后）">steps after</span></div>
+        <div class="stat t"><strong>7</strong><span data-zh="种黑暗模式">dark patterns</span></div>
+        <div class="stat h"><strong>$93.76</strong><span data-zh="第一步就看得到">shown from step 1</span></div>
       </div>
     </section>
 
     <section id="context" class="wide" data-screen="product">
       <div class="ctx">
         <div class="txt">
-          <span class="eyebrow">Context</span>
-          <h2>A class project that started with one bean bag.</h2>
-          <p>Say “dark pattern” to me and the first app I think of is Temu.</p>
-          <p>This was Project 1 for <span class="emph">Dark Patterns</span>, a class where we spent weeks learning to spot manipulative design, and, honestly, how to use it. The brief: take a real product and redesign it the ethical way. So I opened Temu.</p>
-          <p>I only wanted one thing: a <span class="price">$51.14</span> bean bag chair. Then a $20 coupon popped up, and I tapped it out of curiosity. A prize wheel. A “$1,000+” reward. A countdown to upgrade it. Five free gifts with no prices. A 20-day check-in. Three “Wait, don’t leave!” screens.</p>
-          <p>Fifteen minutes later, checkout said <span class="price">$151.34</span>, about three times what I came to spend. I still wasn’t sure what was in my cart.</p>
-          <p><span class="emph">No single screen lied much. Together, they made leaving hard.</span></p>
+          <span class="eyebrow" data-zh="背景">Context</span>
+          <h2 data-zh="一个从一张懒人沙发开始的课程项目。">A class project that started with one bean bag.</h2>
+          <p data-zh="一说「黑暗模式」，我第一个想到的就是 Temu。">Say “dark pattern” to me and the first app I think of is Temu.</p>
+          <p data-zh="这是 &lt;span class=&quot;emph&quot;&gt;Dark Patterns&lt;/span&gt; 课的第一个项目。这门课花好几周教我们识别操纵式设计，说实话，也教怎么用它。题目是：拿一个真实产品，用合乎伦理的方式重新设计。于是我打开了 Temu。">This was Project 1 for <span class="emph">Dark Patterns</span>, a class where we spent weeks learning to spot manipulative design, and, honestly, how to use it. The brief: take a real product and redesign it the ethical way. So I opened Temu.</p>
+          <p data-zh="我只想买一样东西：一张 &lt;span class=&quot;price&quot;&gt;$51.14&lt;/span&gt; 的懒人沙发。这时弹出一张 20 美元优惠券，我好奇点了进去。一个抽奖转盘，一个「$1,000+」奖励，一个升级奖励的倒计时，五件不标价的免费礼物，一个 20 天签到，还有三次「等等，别走！」">I only wanted one thing: a <span class="price">$51.14</span> bean bag chair. Then a $20 coupon popped up, and I tapped it out of curiosity. A prize wheel. A “$1,000+” reward. A countdown to upgrade it. Five free gifts with no prices. A 20-day check-in. Three “Wait, don’t leave!” screens.</p>
+          <p data-zh="十五分钟后，结账页写着 &lt;span class=&quot;price&quot;&gt;$151.34&lt;/span&gt;，差不多是我原本打算花的三倍，而我还是不太清楚购物车里有什么。">Fifteen minutes later, checkout said <span class="price">$151.34</span>, about three times what I came to spend. I still wasn’t sure what was in my cart.</p>
+          <p data-zh="&lt;span class=&quot;emph&quot;&gt;每一页都只骗了一点点，叠在一起，就很难走掉。&lt;/span&gt;"><span class="emph">No single screen lied much. Together, they made leaving hard.</span></p>
           <div class="meters">
-            <div class="meter"><span>Screen</span><strong id="mScr">1/21</strong></div>
-            <div class="meter pay"><span>You pay</span><strong id="mPay">$ ??</strong></div>
+            <div class="meter"><span data-zh="页面">Screen</span><strong id="mScr">1/21</strong></div>
+            <div class="meter pay"><span data-zh="你要付">You pay</span><strong id="mPay">$ ??</strong></div>
           </div>
-          <span class="chip none" id="mPat">The chair I wanted</span>
+          <span class="chip none" id="mPat" data-zh="我想要的那把椅子">The chair I wanted</span>
         </div>
         <div class="phone shot" id="loopTrap"></div>
       </div>
@@ -428,54 +433,54 @@ footer{border-top:1px solid var(--line);padding-top:24px;font-family:var(--f-mon
 
     <section>
       <div class="hmw">
-        <span class="mono">Problem statement</span>
-        <p>How might we keep the coupon promotion while letting shoppers see the price and leave anytime?</p>
+        <span class="mono" data-zh="问题定义">Problem statement</span>
+        <p data-zh="怎样保留优惠券活动，同时让顾客看得到价格、随时能离开？">How might we keep the coupon promotion while letting shoppers see the price and leave anytime?</p>
       </div>
     </section>
 
     <section id="patterns" class="wide" data-screen="popupSel">
-      <span class="eyebrow">The patterns</span>
-      <h2>Seven tricks, one frame.</h2>
-      <p>Hover a card to see where it hides.</p>
+      <span class="eyebrow" data-zh="套路">The patterns</span>
+      <h2 data-zh="七个套路，一个框架。">Seven tricks, one frame.</h2>
+      <p data-zh="把鼠标放到卡片上，看它藏在哪里。">Hover a card to see where it hides.</p>
       <div class="pgrid">
-        <div class="pcard frame" tabindex="0"><span class="mono" style="opacity:.6">The frame · Obstruction</span>
-          <h3>Each screen misleads a little. Stacked, leaving keeps getting harder.</h3>
-          <div class="back"><span class="mono">Where · Fig. 12–13, 19–21</span>The reward turns into a 20-day check-in, and every exit is intercepted three times.</div></div>
-        <div class="pcard" tabindex="0"><h3>Sneaking</h3><p class="front">Key rules appear only after you’ve invested time.</p>
-          <div class="back"><span class="mono">Fig. 6, 9, 11, 15–17</span>Faded small print, gifts with no price, an unfilled “$0,000+” template.</div></div>
-        <div class="pcard" tabindex="0"><h3>Interface interference</h3><p class="front">Bright buttons forward, grey links out.</p>
-          <div class="back"><span class="mono">Why it works</span>The path Temu wants is the only one that looks clickable.</div></div>
-        <div class="pcard" tabindex="0"><h3>False urgency</h3><p class="front">Countdowns on rewards that never expire.</p>
-          <div class="back"><span class="mono">Why it works</span>A 04:59 timer leaves no time to read the rules.</div></div>
-        <div class="pcard" tabindex="0"><h3>Fake social proof</h3><p class="front">“Others are claiming right now.”</p>
-          <div class="back"><span class="mono">Why it works</span>Unverifiable activity makes the offer feel scarce.</div></div>
-        <div class="pcard" tabindex="0"><h3>Preselection</h3><p class="front">Gifts come pre-picked.</p>
-          <div class="back"><span class="mono">Why it works</span>Removing items takes effort, so most people keep them.</div></div>
-        <div class="pcard" tabindex="0"><h3>Confirmshaming</h3><p class="front">“Give up $1,000+?”</p>
-          <div class="back"><span class="mono">Where · exit attempts</span>Three interruptions in a row, each framing leaving as a loss.</div></div>
-        <div class="pcard" tabindex="0"><h3>Fake reference prices</h3><p class="front">Struck-through prices that never existed.</p>
-          <div class="back"><span class="mono">Fig. 11, 16</span>Inflated “originals” make every add-on look like a steal.</div></div>
+        <div class="pcard frame" tabindex="0"><span class="mono" style="opacity:.6" data-zh="框架 · 阻碍">The frame · Obstruction</span>
+          <h3 data-zh="每一页都误导一点，叠起来，离开越来越难。">Each screen misleads a little. Stacked, leaving keeps getting harder.</h3>
+          <div class="back" data-zh="&lt;span class=&quot;mono&quot;&gt;位置 · 图 12–13、19–21&lt;/span&gt;奖励变成 20 天签到，每次想离开都被拦三次。"><span class="mono">Where · Fig. 12–13, 19–21</span>The reward turns into a 20-day check-in, and every exit is intercepted three times.</div></div>
+        <div class="pcard" tabindex="0"><h3 data-zh="偷偷摸摸">Sneaking</h3><p class="front" data-zh="关键规则要等你花了时间之后才出现。">Key rules appear only after you’ve invested time.</p>
+          <div class="back" data-zh="&lt;span class=&quot;mono&quot;&gt;图 6、9、11、15–17&lt;/span&gt;淡灰色小字、不标价的礼物、没填好的「$0,000+」模板。"><span class="mono">Fig. 6, 9, 11, 15–17</span>Faded small print, gifts with no price, an unfilled “$0,000+” template.</div></div>
+        <div class="pcard" tabindex="0"><h3 data-zh="界面干扰">Interface interference</h3><p class="front" data-zh="往前是亮色按钮，离开是灰色小字。">Bright buttons forward, grey links out.</p>
+          <div class="back" data-zh="&lt;span class=&quot;mono&quot;&gt;为什么有效&lt;/span&gt;只有 Temu 想让你走的路，看起来能点。"><span class="mono">Why it works</span>The path Temu wants is the only one that looks clickable.</div></div>
+        <div class="pcard" tabindex="0"><h3 data-zh="虚假紧迫感">False urgency</h3><p class="front" data-zh="永远不会过期的奖励，也挂着倒计时。">Countdowns on rewards that never expire.</p>
+          <div class="back" data-zh="&lt;span class=&quot;mono&quot;&gt;为什么有效&lt;/span&gt;04:59 的倒计时让人没空读规则。"><span class="mono">Why it works</span>A 04:59 timer leaves no time to read the rules.</div></div>
+        <div class="pcard" tabindex="0"><h3 data-zh="虚假从众">Fake social proof</h3><p class="front" data-zh="「别人正在领取。」">“Others are claiming right now.”</p>
+          <div class="back" data-zh="&lt;span class=&quot;mono&quot;&gt;为什么有效&lt;/span&gt;无法核实的动态，让优惠显得稀缺。"><span class="mono">Why it works</span>Unverifiable activity makes the offer feel scarce.</div></div>
+        <div class="pcard" tabindex="0"><h3 data-zh="默认勾选">Preselection</h3><p class="front" data-zh="礼物已经帮你选好了。">Gifts come pre-picked.</p>
+          <div class="back" data-zh="&lt;span class=&quot;mono&quot;&gt;为什么有效&lt;/span&gt;删掉要花力气，所以大多数人就留着了。"><span class="mono">Why it works</span>Removing items takes effort, so most people keep them.</div></div>
+        <div class="pcard" tabindex="0"><h3 data-zh="羞辱式确认">Confirmshaming</h3><p class="front" data-zh="「要放弃 $1,000+ 吗？」">“Give up $1,000+?”</p>
+          <div class="back" data-zh="&lt;span class=&quot;mono&quot;&gt;位置 · 每次想离开&lt;/span&gt;连续打断三次，每次都把离开说成损失。"><span class="mono">Where · exit attempts</span>Three interruptions in a row, each framing leaving as a loss.</div></div>
+        <div class="pcard" tabindex="0"><h3 data-zh="虚假原价">Fake reference prices</h3><p class="front" data-zh="划掉的「原价」，其实从没存在过。">Struck-through prices that never existed.</p>
+          <div class="back" data-zh="&lt;span class=&quot;mono&quot;&gt;图 11、16&lt;/span&gt;抬高的「原价」让每件加购都像捡了便宜。"><span class="mono">Fig. 11, 16</span>Inflated “originals” make every add-on look like a steal.</div></div>
       </div>
     </section>
 
     <section id="pare">
-      <span class="eyebrow">Pare it down</span>
-      <h2>Strip the goofy stuff. What’s left?</h2>
+      <span class="eyebrow" data-zh="做减法">Pare it down</span>
+      <h2 data-zh="把花招都去掉，还剩什么？">Strip the goofy stuff. What’s left?</h2>
       <div class="dump" id="dump">
-        <span class="cut">Prize wheel</span><span class="cut">“$1,000+” reward</span><span class="cut">04:59 timer</span><span class="cut">“Others are claiming”</span>
-        <span class="cut">Fake $0 prices</span><span class="cut">20-day check-in</span><span class="cut">3 exit blockers</span>
-        <span class="keep">Spend more → get a discount</span><span class="keep">A free gift</span>
+        <span class="cut" data-zh="抽奖转盘">Prize wheel</span><span class="cut" data-zh="「$1,000+」奖励">“$1,000+” reward</span><span class="cut" data-zh="04:59 倒计时">04:59 timer</span><span class="cut" data-zh="「别人正在领」">“Others are claiming”</span>
+        <span class="cut" data-zh="假的 $0 价格">Fake $0 prices</span><span class="cut" data-zh="20 天签到">20-day check-in</span><span class="cut" data-zh="3 次挽留弹窗">3 exit blockers</span>
+        <span class="keep" data-zh="多买 → 有折扣">Spend more → get a discount</span><span class="keep" data-zh="一件赠品">A free gift</span>
       </div>
-      <button class="b solid" id="pareBtn">Pare it down →</button>
+      <button class="b solid" id="pareBtn" data-zh="做减法 →">Pare it down →</button>
       <div class="rules">
-        <div class="rule">See the price before you commit.</div>
-        <div class="rule">Leaving costs no more than joining.</div>
-        <div class="rule">Defaults don’t decide for you.</div>
+        <div class="rule" data-zh="决定之前先看到价格。">See the price before you commit.</div>
+        <div class="rule" data-zh="离开不比加入更难。">Leaving costs no more than joining.</div>
+        <div class="rule" data-zh="默认选项不替你做决定。">Defaults don’t decide for you.</div>
       </div>
     </section>
 
     <section>
-      <span class="eyebrow ok">Paper first</span>
+      <span class="eyebrow ok" data-zh="先用纸画">Paper first</span>
       <div class="lofi" aria-label="Paper prototypes. Hover to spread them.">
         <img src="images/temu/wf-sneaking.jpg" alt="Sketch: coupon rules, add items, checkout" style="--r:-9deg;--x:-34%;--rh:-14deg;--xh:-62%">
         <img src="images/temu/wf-confirm.jpg" alt="Sketch: order confirmation" style="--r:6deg;--x:32%;--rh:10deg;--xh:66%;width:min(22%,150px)">
@@ -484,64 +489,64 @@ footer{border-top:1px solid var(--line);padding-top:24px;font-family:var(--f-mon
     </section>
 
     <section id="fix1" class="wide">
-      <span class="eyebrow ok">Fix 1 · Obstruction</span>
-      <h2>The item comes first.</h2>
-      <p>The coupon is an optional note. Leaving is always one tap. This phone is my live prototype: it tours itself, and you can tap it.</p>
+      <span class="eyebrow ok" data-zh="改法 1 · 阻碍">Fix 1 · Obstruction</span>
+      <h2 data-zh="商品放在第一位。">The item comes first.</h2>
+      <p data-zh="优惠券只是一条可选的提示，离开永远只要点一下。这台手机是我的可交互原型：它会自己演示，你也可以直接点。">The coupon is an optional note. Leaving is always one tap. This phone is my live prototype: it tours itself, and you can tap it.</p>
       <div class="fix1">
         <iframe class="live" id="tour" src="temu-prototype.html?embed" title="Self-playing tour of my prototype"></iframe>
         <div class="pins" id="pins">
-          <button class="pin" data-pin="product"><em>1</em><div><b>The item comes first</b>The coupon is an optional note on the product page.</div></button>
-          <button class="pin" data-pin="popup"><em>2</em><div><b>One honest pop-up</b>Shows once, after add to cart. Nothing preselected.</div></button>
-          <button class="pin" data-pin="pick"><em>3</em><div><b>Rules up top, real items</b>Full rules, real prices, ratings and reviews.</div></button>
-          <button class="pin" data-pin="checkout"><em>4</em><div><b>A way out on every screen</b>× or “just my item” lands on checkout. No “reward expired.”</div></button>
-          <button class="pin" data-pin="pick-checkin"><em>5</em><div><b>20-day check-in, opt-in</b>Off by default. Tap the toggle to see the rules first.</div></button>
+          <button class="pin" data-pin="product"><em>1</em><div data-zh="&lt;b&gt;商品放在第一位&lt;/b&gt;优惠券只是商品页上一条可选提示。"><b>The item comes first</b>The coupon is an optional note on the product page.</div></button>
+          <button class="pin" data-pin="popup"><em>2</em><div data-zh="&lt;b&gt;一个诚实的弹窗&lt;/b&gt;加入购物车后只弹一次，什么都不默认勾选。"><b>One honest pop-up</b>Shows once, after add to cart. Nothing preselected.</div></button>
+          <button class="pin" data-pin="pick"><em>3</em><div data-zh="&lt;b&gt;规则放最上面，商品是真的&lt;/b&gt;完整规则、真实价格、评分和评论。"><b>Rules up top, real items</b>Full rules, real prices, ratings and reviews.</div></button>
+          <button class="pin" data-pin="checkout"><em>4</em><div data-zh="&lt;b&gt;每一页都有出口&lt;/b&gt;点 × 或「只买我的商品」直接到结账，没有「奖励已过期」。"><b>A way out on every screen</b>× or “just my item” lands on checkout. No “reward expired.”</div></button>
+          <button class="pin" data-pin="pick-checkin"><em>5</em><div data-zh="&lt;b&gt;20 天签到，自己选择&lt;/b&gt;默认关闭，点开关先看规则。"><b>20-day check-in, opt-in</b>Off by default. Tap the toggle to see the rules first.</div></button>
         </div>
       </div>
     </section>
 
     <section id="fix2" class="wide">
-      <span class="eyebrow ok">Fix 2 · Sneaking</span>
-      <h2>Price visible from step 1.</h2>
-      <p>Same offer. The difference is when you see the price.</p>
+      <span class="eyebrow ok" data-zh="改法 2 · 偷偷摸摸">Fix 2 · Sneaking</span>
+      <h2 data-zh="第一步就看得到价格。">Price visible from step 1.</h2>
+      <p data-zh="同样的优惠，区别是你什么时候看到价格。">Same offer. The difference is when you see the price.</p>
       <div class="compare">
-        <figure><span class="badge t">✕ Hidden till the end</span><div class="phone shot" id="loopBefore"></div><figcaption>Temu today: rules in small print, total revealed at checkout.</figcaption></figure>
-        <figure><span class="badge h">✓ Upfront</span><div class="phone shot" id="loopAfter"></div><figcaption>My prototype: rules first, running total, honest confirmation.</figcaption></figure>
+        <figure><span class="badge t" data-zh="✕ 藏到最后">✕ Hidden till the end</span><div class="phone shot" id="loopBefore"></div><figcaption data-zh="现在的 Temu：规则写在小字里，总价到结账才出现。">Temu today: rules in small print, total revealed at checkout.</figcaption></figure>
+        <figure><span class="badge h" data-zh="✓ 一开始就摆出来">✓ Upfront</span><div class="phone shot" id="loopAfter"></div><figcaption data-zh="我的原型：先讲规则，总价实时更新，确认页如实说明。">My prototype: rules first, running total, honest confirmation.</figcaption></figure>
       </div>
     </section>
 
     <section id="fix3" class="wide">
-      <span class="eyebrow ok">Fix 3 · The 20-day check-in</span>
-      <h2>Keep the check-in. Make it a choice.</h2>
-      <p>Daily check-ins are a fair way to bring people back. The trap was hiding one, pre-checked, inside the coupon. So I kept it, off by default and separate from the order.</p>
+      <span class="eyebrow ok" data-zh="改法 3 · 20 天签到">Fix 3 · The 20-day check-in</span>
+      <h2 data-zh="保留签到，但让它成为一个选择。">Keep the check-in. Make it a choice.</h2>
+      <p data-zh="每日签到是让人回来的正当方式，问题在于它被默认勾选、藏在优惠券里。所以我保留了签到，但默认关闭，和订单分开。">Daily check-ins are a fair way to bring people back. The trap was hiding one, pre-checked, inside the coupon. So I kept it, off by default and separate from the order.</p>
       <div class="ci-row">
-        <figure><img src="images/temu/temu-checkin-1.webp" alt="Check-in intro: 20 days, 4 coupons, $17 total, rules in plain words"><figcaption>1 · Explain first</figcaption></figure>
-        <figure><img src="images/temu/temu-checkin-2.webp" alt="Day 1 checked in, with progress and a Leave check-in button"><figcaption>2 · Feedback + a way out</figcaption></figure>
-        <figure><img src="images/temu/temu-remind-3.webp" alt="Home screen with the 7 pm reminder banner"><figcaption>3 · A reminder you asked for</figcaption></figure>
+        <figure><img src="images/temu/temu-checkin-1.webp" alt="Check-in intro: 20 days, 4 coupons, $17 total, rules in plain words"><figcaption data-zh="1 · 先说清楚">1 · Explain first</figcaption></figure>
+        <figure><img src="images/temu/temu-checkin-2.webp" alt="Day 1 checked in, with progress and a Leave check-in button"><figcaption data-zh="2 · 有反馈，也有出口">2 · Feedback + a way out</figcaption></figure>
+        <figure><img src="images/temu/temu-remind-3.webp" alt="Home screen with the 7 pm reminder banner"><figcaption data-zh="3 · 你自己要的提醒">3 · A reminder you asked for</figcaption></figure>
       </div>
       <div class="ci-rules">
-        <div><b>Off by default</b>Its own page, never switched on silently.</div>
-        <div><b>20 days · 4 coupons · $17</b>The whole deal, readable at a glance.</div>
-        <div><b>Miss a day, it pauses</b>Progress never resets. The original wiped it.</div>
-        <div><b>Leave in one tap</b>No retention screen. Coupons you earned stay yours.</div>
+        <div data-zh="&lt;b&gt;默认关闭&lt;/b&gt;单独一页，从不悄悄打开。"><b>Off by default</b>Its own page, never switched on silently.</div>
+        <div data-zh="&lt;b&gt;20 天 · 4 张券 · $17&lt;/b&gt;整个活动，一眼看懂。"><b>20 days · 4 coupons · $17</b>The whole deal, readable at a glance.</div>
+        <div data-zh="&lt;b&gt;漏签一天只是暂停&lt;/b&gt;进度不清零，原版会清零。"><b>Miss a day, it pauses</b>Progress never resets. The original wiped it.</div>
+        <div data-zh="&lt;b&gt;一键退出&lt;/b&gt;没有挽留页，已经拿到的券还是你的。"><b>Leave in one tap</b>No retention screen. Coupons you earned stay yours.</div>
       </div>
-      <h3 style="font-size:22px;margin-top:6px">Ask for notifications in context, then keep the promise.</h3>
-      <p>iOS asks for permission only once, so an in-app sheet explains first: one a day, your chosen time, no ads.</p>
+      <h3 style="font-size:22px;margin-top:6px" data-zh="在合适的时候请求通知权限，然后说到做到。">Ask for notifications in context, then keep the promise.</h3>
+      <p data-zh="iOS 只会问一次权限，所以先用 App 内的弹层说明：一天一条，你选的时间，没有广告。">iOS asks for permission only once, so an in-app sheet explains first: one a day, your chosen time, no ads.</p>
       <div class="notifs">
-        <div class="nf ok"><span class="mono">✓ We send</span>
-          <div class="ban"><i></i><span><b>Your $3 coupon is ready</b>Check in for day 7 to add it to your account. Valid for 30 days.</span></div>
-          <p class="why">The benefit is the title. Action and expiry in the body.</p></div>
-        <div class="nf no" id="nfNo" tabindex="0" role="button" aria-label="Show the next example we don't send"><span class="mono">✕ We don’t send · tap for next</span>
+        <div class="nf ok"><span class="mono" data-zh="✓ 我们会发">✓ We send</span>
+          <div class="ban"><i></i><span data-zh="&lt;b&gt;你的 $3 优惠券到了&lt;/b&gt;完成第 7 天签到就会存入账户，30 天内有效。"><b>Your $3 coupon is ready</b>Check in for day 7 to add it to your account. Valid for 30 days.</span></div>
+          <p class="why" data-zh="标题写好处，正文写要做什么和有效期。">The benefit is the title. Action and expiry in the body.</p></div>
+        <div class="nf no" id="nfNo" tabindex="0" role="button" aria-label="Show the next example we don't send"><span class="mono" data-zh="✕ 我们不发 · 点一下看下一条">✕ We don’t send · tap for next</span>
           <div class="ban" id="nfBan"></div>
           <p class="why" id="nfWhy"></p></div>
       </div>
-      <p class="cap">References: Apple HIG “Asking permission”, App Store Guideline 4.5.4, Duolingo and Starbucks notification patterns.</p>
+      <p class="cap" data-zh="参考：Apple HIG「Asking permission」、App Store 审核指南 4.5.4、多邻国和星巴克的通知方式。">References: Apple HIG “Asking permission”, App Store Guideline 4.5.4, Duolingo and Starbucks notification patterns.</p>
     </section>
 
     <section id="desktop" class="wide">
-      <span class="eyebrow ok">New · Desktop</span>
-      <h2>Same cart on desktop.</h2>
-      <p>A first concept. Same pop-up checkout as Temu’s website, made honest: the real price, an optional coupon, and one calm “leave?” check. Try Buy now.</p>
-      <div class="seg" role="tablist"><button class="on" data-dk="after" role="tab">After · concept</button><button data-dk="before" role="tab">Before · Temu today</button></div>
+      <span class="eyebrow ok" data-zh="新增 · 电脑端">New · Desktop</span>
+      <h2 data-zh="电脑端，同一个购物车。">Same cart on desktop.</h2>
+      <p data-zh="一个初步概念。和 Temu 网站一样的弹窗结账，但改诚实了：真实价格、可选的优惠券、一次平静的「要离开吗？」。点 Buy now 试试。">A first concept. Same pop-up checkout as Temu’s website, made honest: the real price, an optional coupon, and one calm “leave?” check. Try Buy now.</p>
+      <div class="seg" role="tablist"><button class="on" data-dk="after" role="tab" data-zh="改后 · 概念">After · concept</button><button data-dk="before" role="tab" data-zh="改前 · 现在的 Temu">Before · Temu today</button></div>
       <div class="scrollx">
         <div class="browser" id="dkAfter">
           <div class="chrome"><i></i><i></i><i></i><span>temu.com/bean-bag-chair</span></div>
@@ -571,37 +576,37 @@ footer{border-top:1px solid var(--line);padding-top:24px;font-family:var(--f-mon
 
     <section id="impact">
       <div class="vs">
-        <div class="a"><span>Before</span><strong>$151.34</strong><p>First shown on screen 16.</p></div>
-        <div class="z"><span>After</span><strong>$93.76</strong><p>Visible from step 1, updated live.</p></div>
+        <div class="a"><span>Before</span><strong>$151.34</strong><p data-zh="第 16 页才第一次出现。">First shown on screen 16.</p></div>
+        <div class="z"><span>After</span><strong>$93.76</strong><p data-zh="第一步就看得到，实时更新。">Visible from step 1, updated live.</p></div>
       </div>
     </section>
 
     <section id="business">
-      <span class="eyebrow">Trade-offs</span>
-      <h2>Honesty costs a little. <span class="hl-o">Trust pays it back.</span></h2>
+      <span class="eyebrow" data-zh="取舍">Trade-offs</span>
+      <h2 data-zh="诚实有一点代价，&lt;span class=&quot;hl-o&quot;&gt;信任会还回来。&lt;/span&gt;">Honesty costs a little. <span class="hl-o">Trust pays it back.</span></h2>
       <div class="ledger">
-        <div><b>Short term</b><ul><li>Fewer impulse add-ons.</li><li>Some refunds once people see what they bought.</li></ul></div>
-        <div><b>Long term</b><ul><li>Shoppers return on purpose.</li><li>Fewer surprise packages and returns.</li><li>Less risk under FTC click-to-cancel and the EU DSA.</li></ul></div>
+        <div data-zh="&lt;b&gt;短期&lt;/b&gt;&lt;ul&gt;&lt;li&gt;冲动加购变少。&lt;/li&gt;&lt;li&gt;有人看清买了什么后会退款。&lt;/li&gt;&lt;/ul&gt;"><b>Short term</b><ul><li>Fewer impulse add-ons.</li><li>Some refunds once people see what they bought.</li></ul></div>
+        <div data-zh="&lt;b&gt;长期&lt;/b&gt;&lt;ul&gt;&lt;li&gt;顾客是主动回来的。&lt;/li&gt;&lt;li&gt;意外包裹和退货更少。&lt;/li&gt;&lt;li&gt;在 FTC「一键取消」规则和欧盟 DSA 下风险更低。&lt;/li&gt;&lt;/ul&gt;"><b>Long term</b><ul><li>Shoppers return on purpose.</li><li>Fewer surprise packages and returns.</li><li>Less risk under FTC click-to-cancel and the EU DSA.</li></ul></div>
       </div>
     </section>
 
     <section id="reflection" class="wide">
-      <span class="eyebrow">Reflection</span>
-      <h2>Seven patterns, three steps, one chair.</h2>
+      <span class="eyebrow" data-zh="反思">Reflection</span>
+      <h2 data-zh="七种套路，三个步骤，一把椅子。">Seven patterns, three steps, one chair.</h2>
       <div class="refl">
-        <div><b>Obstruction is a sum</b>No screen is a deal-breaker alone. Mapping the whole flow showed the trap.</div>
-        <div><b>Be fair to the business</b>Keeping the promotion made the redesign shippable.</div>
-        <div><b>Paper is enough to argue</b>Logic first, pixels second.</div>
+        <div data-zh="&lt;b&gt;阻碍是累加出来的&lt;/b&gt;单看哪一页都不算过分，把整个流程画出来，陷阱才显形。"><b>Obstruction is a sum</b>No screen is a deal-breaker alone. Mapping the whole flow showed the trap.</div>
+        <div data-zh="&lt;b&gt;也要对商业公平&lt;/b&gt;保留促销活动，重设计才有可能上线。"><b>Be fair to the business</b>Keeping the promotion made the redesign shippable.</div>
+        <div data-zh="&lt;b&gt;纸面原型足够讲清楚&lt;/b&gt;先理逻辑，再做像素。"><b>Paper is enough to argue</b>Logic first, pixels second.</div>
       </div>
       <div class="hmw" style="background:var(--honest)">
-        <span class="mono">What’s next · testing it</span>
-        <p>Is the redesign actually better? 15–20 people try both flows with one task: buy only the bean bag chair.</p>
-        <span style="font-size:16px;line-height:1.5">I compare completion, taps, what they paid, whether they knew what they paid, and trust. Half see Temu first, half see mine first.</span>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="b" style="background:#fff;color:var(--ink);text-decoration:none" href="temu-study.html#ab" target="_blank" rel="noopener">Take the study (Temu first) ›</a><a class="b" style="background:#fff;color:var(--ink);text-decoration:none" href="temu-study.html#ba" target="_blank" rel="noopener">Take the study (mine first) ›</a></div>
+        <span class="mono" data-zh="下一步 · 测试">What’s next · testing it</span>
+        <p data-zh="重设计真的更好吗？15–20 个人用两个流程完成同一个任务：只买那把懒人沙发。">Is the redesign actually better? 15–20 people try both flows with one task: buy only the bean bag chair.</p>
+        <span style="font-size:16px;line-height:1.5" data-zh="我对比完成率、点击次数、实际付了多少、他们知不知道自己付了多少，以及信任感。一半人先看 Temu，一半人先看我的。">I compare completion, taps, what they paid, whether they knew what they paid, and trust. Half see Temu first, half see mine first.</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="b" style="background:#fff;color:var(--ink);text-decoration:none" href="temu-study.html#ab" target="_blank" rel="noopener" data-zh="参加测试（先看 Temu）›">Take the study (Temu first) ›</a><a class="b" style="background:#fff;color:var(--ink);text-decoration:none" href="temu-study.html#ba" target="_blank" rel="noopener" data-zh="参加测试（先看我的）›">Take the study (mine first) ›</a></div>
       </div>
     </section>
 
-    <footer>THE GIFT CARD TRAP · DARK PATTERNS CASE STUDY · 2026</footer>
+    <footer data-zh="礼品卡陷阱 · 黑暗模式案例 · 2026">THE GIFT CARD TRAP · DARK PATTERNS CASE STUDY · 2026</footer>
   </main>
 </div>
 
@@ -709,6 +714,16 @@ function player(el,frames,onFrame){
 }
 const shot=(n,extra={})=>({html:`<img src="images/temu/${n}.webp" alt="">`,cls:n.includes("orig")?"img framed":"img",...extra});
 
+// Chinese for the few labels this script writes itself (the page HTML uses data-zh)
+const tzIsZh=()=>document.documentElement.lang==="zh-CN";
+const TZ_ZH={"Sneaking":"偷偷摸摸","Fake reward":"虚假奖励","False urgency":"虚假紧迫感","Obstruction":"阻碍","Preselection":"默认勾选","Interface interference":"界面干扰","Fake reference prices":"虚假原价","Nagging":"反复纠缠","Hidden cost":"隐藏费用","Confirmshaming":"羞辱式确认","The chair I wanted":"我想要的那把椅子","Bring the tricks back":"把套路放回来","Pare it down →":"做减法 →",
+ "False urgency: the coupon actually lasts 30 days.":"虚假紧迫感：这张券其实 30 天内都有效。",
+ "Bait: the title promises $100, the reward is $3.":"诱饵：标题说 $100，实际奖励 $3。",
+ "Loss-framing, and it contradicts “progress never resets”.":"把离开说成损失，而且和「进度不会清零」自相矛盾。",
+ "⚠ Your $3 coupon EXPIRES in 10 min!!!":"⚠ 你的 $3 优惠券 10 分钟后就过期！！！","Open now or lose it forever.":"马上打开，不然就永远没了。",
+ "You’ve been selected! 🎁":"你被选中了！🎁","Claim your $100 reward now.":"立刻领取你的 $100 奖励。",
+ "Don’t lose everything you’ve earned 😢":"别把攒下的全都丢了 😢","Your streak is about to reset.":"你的连续签到马上要清零了。"};
+const tz=t=>tzIsZh()&&TZ_ZH[t]||t;
 // Context: my real recording of the flow, looping
 const trap=[
  ["temu-orig-01",1,null],["temu-orig-02",2,"Sneaking"],["temu-orig-04",4,"Fake reward"],["temu-orig-05",5,"False urgency"],
@@ -718,7 +733,7 @@ const trap=[
 ].map(([n,scr,pat,pay])=>shot(n,{scr,pat,pay,ms:pay?3400:2000}));
 player($("loopTrap"),trap,f=>{
   $("mScr").textContent=f.scr+"/21";$("mPay").textContent=f.scr>=17?"$151.34":"$ ??";
-  const c=$("mPat");c.textContent=f.pat||"The chair I wanted";c.classList.toggle("none",!f.pat);
+  const c=$("mPat");c.textContent=tz(f.pat||"The chair I wanted");c.classList.toggle("none",!f.pat);
 });
 
 // Fix 1: my live prototype tours itself; hover a pin to jump there and pause
@@ -743,8 +758,10 @@ const NO=[
  ["You’ve been selected! 🎁","Claim your $100 reward now.","Bait: the title promises $100, the reward is $3."],
  ["Don’t lose everything you’ve earned 😢","Your streak is about to reset.","Loss-framing, and it contradicts “progress never resets”."]];
 let ni=0;
-function showNo(){const [t,b,w]=NO[ni];$("nfBan").innerHTML=`<i></i><span><b>${t}</b>${b}</span>`;$("nfWhy").textContent=w;const c=$("nfNo");c.classList.remove("swap");void c.offsetWidth;c.classList.add("swap")}
+function showNo(){const [t,b,w]=NO[ni];$("nfBan").innerHTML=`<i></i><span><b>${tz(t)}</b>${tz(b)}</span>`;$("nfWhy").textContent=tz(w);const c=$("nfNo");c.classList.remove("swap");void c.offsetWidth;c.classList.add("swap")}
 showNo();
+addEventListener("DOMContentLoaded",showNo); // after i18n.js (deferred) has set the language
+document.addEventListener("click",e=>{if(e.target.closest(".lang-toggle"))setTimeout(showNo)});
 $("nfNo").onclick=()=>{ni=(ni+1)%NO.length;showNo()};
 $("nfNo").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("nfNo").click()}};
 
@@ -802,7 +819,7 @@ const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)jum
 proto.addEventListener("load",()=>document.querySelectorAll("section[data-screen]").forEach(x=>secObs.observe(x)));
 
 // ---------- small bits ----------
-$("pareBtn").onclick=()=>{const on=$("dump").classList.toggle("pared");$("pareBtn").textContent=on?"Bring the tricks back":"Pare it down →"};
+$("pareBtn").onclick=()=>{const on=$("dump").classList.toggle("pared");$("pareBtn").textContent=tz(on?"Bring the tricks back":"Pare it down →")};
 document.querySelectorAll("[data-dk]").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("[data-dk]").forEach(x=>x.classList.toggle("on",x===b));
   $("dkAfter").hidden=b.dataset.dk!=="after";$("dkBefore").hidden=b.dataset.dk!=="before";
@@ -812,5 +829,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.f
 links.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));if(s)io.observe(s)});
 </script>
 <script src="assets/motion.js"></script>
+<script src="assets/i18n.js" defer></script>
 </body>
 </html>

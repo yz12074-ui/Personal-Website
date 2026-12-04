@@ -27,8 +27,8 @@ button, input { font: inherit; color: inherit; }
 
 .top { display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; padding: 18px 0; }
 .top a { text-decoration: none; font: 700 20px var(--hand); color: inherit; }
-.lang-toggle { background: #fff; border: 0; border-radius: 999px; padding: 4px 14px; cursor: pointer; font: 700 16px var(--hand); color: var(--ink-soft); }
-.lang-toggle b { color: var(--ink); }
+.lang-toggle{position:fixed;top:8px;right:10px;z-index:50;margin:0;align-self:auto;width:auto;font:12px "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;letter-spacing:0;color:var(--dim,#6B645C);background:var(--surface,#fff);border:1px solid var(--line,rgba(29,27,25,.14));border-radius:99px;padding:5px 12px;white-space:nowrap;cursor:pointer} /* same corner and look as the homepage */
+.lang-toggle b{color:var(--ink,#1D1B19);font-weight:600}
 
 header { max-width: 1100px; margin: 12px auto 28px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
 .avatar { flex: none; width: 112px; height: 112px; border-radius: 50%; background: var(--apricot); display: grid; place-items: center; animation: bob 3s ease-in-out infinite; }

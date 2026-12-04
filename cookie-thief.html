@@ -11,15 +11,15 @@ img{max-width:100%}
 </style>
 <title>Signal Trap</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
 /* Layout: phone prototype (browser offline page) on the left, presenter panel on the right; stacks on narrow screens. One deliberate light look. */
 :root{
-  --bg:#eceeea; --panel:#ffffff; --line:#d9ddd8; --fg:#1b1f1d; --muted:#69716d;
+  --bg:#FCFBF9; --panel:#ffffff; --line:#D6D2C8; --fg:#1D1B19; --muted:#6A655E; /* homepage colours */
   --page:#ffffff; --pg-ink:#202124; --pg-sub:#5f6368; --pixel-ink:#535353;
   --load:#4a8ff0; --accent:#1f5c46; --accent-2:#e9f2ee; --warn:#c2410c; --ok:#1f7a4a;
   --pixel:"Silkscreen", ui-monospace, Menlo, monospace;
-  --ui:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; --body:"Source Serif 4", "Noto Serif SC", Georgia, serif; /* homepage fonts */
   --sys:-apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
   color-scheme:light;
 }
@@ -123,9 +123,12 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ---- presenter panel ---- */
 .panel{flex:1 1 320px;max-width:430px;min-width:0;padding-top:10px}
-.eyebrow{font:700 10px/1 var(--pixel);letter-spacing:.1em;color:var(--accent);margin:0 0 12px}
-.panel h1{margin:0 0 10px;font:700 40px/1 var(--ui);letter-spacing:-.02em}
-.panel > p{margin:0 0 22px;color:#454c48;max-width:60ch}
+.eyebrow{font:600 12px/1 var(--ui);color:var(--accent);margin:0 0 12px}
+.home{display:inline-block;margin:0 0 18px;font:12px var(--ui);color:var(--muted);text-decoration:none}.home:hover{color:var(--fg)}
+.lang-toggle{position:fixed;top:8px;right:10px;z-index:50;margin:0;font:12px var(--ui);color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;white-space:nowrap;cursor:pointer} /* same corner and look as the homepage */
+.lang-toggle b{color:var(--fg);font-weight:600}
+.panel h1{margin:0 0 10px;font:800 40px/1 var(--ui);letter-spacing:-.03em}
+.panel > p:not(.eyebrow){margin:0 0 22px;color:#454c48;max-width:60ch;font:16px/1.6 var(--body)}
 .field{margin-bottom:18px}
 .label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px}
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
@@ -140,7 +143,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
 .row button{border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:10px 14px;border-radius:10px;font-weight:600}
 .row button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.panel h2{font:700 10px/1 var(--pixel);letter-spacing:.1em;color:var(--muted);margin:0 0 10px}
+.panel h2{font:600 12px/1 var(--ui);color:var(--muted);margin:0 0 10px}
 .logwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -159,6 +162,7 @@ td.bad{color:var(--warn);font-weight:600} td.good{color:var(--ok);font-weight:60
 </head>
 <body>
 
+<button class="lang-toggle" type="button"><b>EN</b> / 中文</button>
 <div class="stage">
   <div class="phone-wrap" id="wrap">
     <div class="phone" id="phone">
@@ -236,41 +240,42 @@ td.bad{color:var(--warn);font-weight:600} td.good{color:var(--ok);font-weight:60
   </div>
 
   <aside class="panel">
-    <p class="eyebrow">DARK PATTERNS · PROTOTYPE</p>
+    <a class="home" href="index.html#playground" data-zh="← 全部作品">← All work</a>
+    <p class="eyebrow" data-zh="黑暗模式 · 原型">Dark patterns · prototype</p>
     <h1>Signal Trap</h1>
-    <p>The signal drops between stations and the browser shows its offline game. While the player taps, a thin blue bar quietly reloads the page. The moment signal returns, the page swaps in with a cookie card. Reject is on it, but Accept sits under the player's thumb. Afterwards the player sees what Accept means and chooses again.</p>
+    <p data-zh="地铁开到两站之间没了信号，浏览器弹出离线小游戏。玩家在点屏幕的时候，一条细细的蓝色进度条悄悄重新加载页面。信号一回来，页面就换成一张 cookie 卡片。上面有「拒绝」，但「接受」正好在玩家拇指底下。之后玩家会看到「接受」到底意味着什么，再选一次。">The signal drops between stations and the browser shows its offline game. While the player taps, a thin blue bar quietly reloads the page. The moment signal returns, the page swaps in with a cookie card. Reject is on it, but Accept sits under the player's thumb. Afterwards the player sees what Accept means and chooses again.</p>
 
     <div class="field">
-      <span class="label">Version</span>
+      <span class="label" data-zh="版本">Version</span>
       <div class="seg" role="group" aria-label="Version">
-        <button id="mTrap" aria-pressed="true">Trap</button>
-        <button id="mHonest" aria-pressed="false">Honest</button>
+        <button id="mTrap" aria-pressed="true" data-zh="陷阱版">Trap</button>
+        <button id="mHonest" aria-pressed="false" data-zh="诚实版">Honest</button>
       </div>
     </div>
     <div class="field">
-      <span class="label">Outage this run (random, 8 to 25 s)</span>
+      <span class="label" data-zh="这一轮断网时长（随机 8–25 秒）">Outage this run (random, 8 to 25 s)</span>
       <div class="outage"><strong id="outv">Hidden</strong><button id="showOut">Show</button></div>
-      <div class="phase" id="phase"><span data-p="site">Page</span><span data-p="offline">Offline game</span><span data-p="loading">Quiet reload</span><span data-p="popup">Cookie card</span><span data-p="done">Result</span></div>
+      <div class="phase" id="phase"><span data-p="site" data-zh="页面">Page</span><span data-p="offline" data-zh="离线游戏">Offline game</span><span data-p="loading" data-zh="悄悄重载">Quiet reload</span><span data-p="popup" data-zh="Cookie 卡片">Cookie card</span><span data-p="done" data-zh="结果">Result</span></div>
     </div>
     <div class="row">
-      <button class="primary" id="restart">New run</button>
-      <button id="now">End outage now</button>
+      <button class="primary" id="restart" data-zh="再来一轮">New run</button>
+      <button id="now" data-zh="马上恢复信号">End outage now</button>
     </div>
 
-    <h2>WOULD THEY STILL CHOOSE IT?</h2>
+    <h2 data-zh="他们还会这么选吗？">Would they still choose it?</h2>
     <div class="sums">
-      <div><span>Trap: tapped Accept</span><strong id="sumTrap">–</strong></div>
-      <div><span>Changed to Reject after reading</span><strong id="sumFlip">–</strong></div>
-      <div><span>Honest: chose Accept</span><strong id="sumHonest">–</strong></div>
+      <div><span data-zh="陷阱版：点了接受">Trap: tapped Accept</span><strong id="sumTrap">–</strong></div>
+      <div><span data-zh="看完说明后改成拒绝">Changed to Reject after reading</span><strong id="sumFlip">–</strong></div>
+      <div><span data-zh="诚实版：选了接受">Honest: chose Accept</span><strong id="sumHonest">–</strong></div>
     </div>
-    <h2>TEST LOG</h2>
+    <h2 data-zh="测试记录">Test log</h2>
     <div class="logwrap">
       <table>
-        <thead><tr><th>#</th><th>Version</th><th>Outage</th><th>First tap</th><th>Tap after</th><th>After reading</th><th>Saw the bar?</th></tr></thead>
-        <tbody id="log"><tr class="empty"><td colspan="7">Hand the phone to a tester and press New run. Each result lands here.</td></tr></tbody>
+        <thead><tr><th>#</th><th data-zh="版本">Version</th><th data-zh="断网">Outage</th><th data-zh="第一次点">First tap</th><th data-zh="点击时间">Tap after</th><th data-zh="看完说明后">After reading</th><th data-zh="看到进度条了吗？">Saw the bar?</th></tr></thead>
+        <tbody id="log"><tr class="empty"><td colspan="7" data-zh="把手机交给测试者，按「再来一轮」。每次结果都会记在这里。">Hand the phone to a tester and press New run. Each result lands here.</td></tr></tbody>
       </table>
     </div>
-    <p class="note">The gap between "tapped Accept" and "changed after reading" is the answer to your question: how much of the consent came from the thumb, not the person. A tap under about 250 ms is faster than a person can see and react, so it was already on its way before the card appeared.</p>
+    <p class="note" data-zh="「点了接受」和「看完后改了」之间的差距，就是你问题的答案：有多少同意来自拇指，而不是这个人本身。点击快于约 250 毫秒，比人看到并做出反应还快，所以在卡片出现之前，那一下就已经在路上了。">The gap between "tapped Accept" and "changed after reading" is the answer to your question: how much of the consent came from the thumb, not the person. A tap under about 250 ms is faster than a person can see and react, so it was already on its way before the card appeared.</p>
   </aside>
 </div>
 
@@ -309,7 +314,7 @@ function setPhase(p){
   S.phase = p;
   document.querySelectorAll('#phase span').forEach(s => s.classList.toggle('on', s.dataset.p === p));
 }
-function renderOut(){ $('#outv').textContent = showOut ? S.outage.toFixed(1) + ' s' : 'Hidden'; $('#showOut').textContent = showOut ? 'Hide' : 'Show'; }
+function renderOut(){ const zh = document.documentElement.lang === 'zh-CN'; $('#outv').textContent = showOut ? S.outage.toFixed(1) + (zh ? ' 秒' : ' s') : (zh ? '隐藏' : 'Hidden'); $('#showOut').textContent = showOut ? (zh ? '收起' : 'Hide') : (zh ? '显示' : 'Show'); }
 
 /* ---------- run lifecycle ---------- */
 /* ---------- save each run to the Google Sheet ---------- */
@@ -662,5 +667,7 @@ newRun();
 requestAnimationFrame(loop);
 </script>
 
+<script src="assets/i18n.js" defer></script>
+<script>addEventListener("DOMContentLoaded",()=>{renderOut();document.addEventListener("click",e=>{if(e.target.closest(".lang-toggle"))setTimeout(renderOut)})})</script>
 </body>
 </html>
