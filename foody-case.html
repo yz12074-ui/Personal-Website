@@ -30,7 +30,7 @@
 .step{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--brand)}
 .hand{font-family:"Caveat",cursive;font-size:24px;color:var(--brand);line-height:1.2}
 
-/* live prototype: the real v0.15 in a phone frame */
+/* live prototype: the real v0.28 in a phone frame */
 .proto{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center}
 @media (max-width:860px){.proto{grid-template-columns:minmax(0,1fr);justify-items:center}}
 .phone{position:relative;width:340px;height:736px;padding:11px;border-radius:54px;background:#111;box-shadow:0 0 0 2px #2b2b2b,0 40px 80px -30px rgba(0,0,0,.5);box-sizing:content-box}
@@ -73,7 +73,7 @@
         <div><span class="mono" data-zh="角色">Role</span><span data-zh="产品设计 · 原型开发">Product design · prototyping</span></div>
         <div><span class="mono" data-zh="类型">Context</span><span data-zh="创业项目 · NYU Leslie 创业营">Startup · NYU Leslie Startup Bootcamp</span></div>
         <div><span class="mono" data-zh="时间">Timeline</span><span data-zh="2026 秋">Fall 2026</span></div>
-        <div><span class="mono" data-zh="交付">Output</span><span data-zh="可玩原型 v0.15">Working prototype v0.15</span></div>
+        <div><span class="mono" data-zh="交付">Output</span><span data-zh="可玩原型 v0.28">Working prototype v0.28</span></div>
       </div>
       <div class="stats">
         <div class="stat"><strong>3</strong><span data-zh="个选项">options</span></div>
@@ -167,19 +167,19 @@
       <h2 data-zh="自己试试。">Try it yourself.</h2>
       <div class="proto">
         <div class="txt" style="display:flex;flex-direction:column;gap:16px">
-          <p data-zh="这是正在运行的原型 v0.15，就在这个页面里。餐厅是布鲁克林市中心真实店铺的固定快照。">This is the working prototype (v0.15), running right on this page. The restaurants are a fixed snapshot of real places in Downtown Brooklyn.</p>
+          <p data-zh="这是正在运行的原型 v0.28，就在这个页面里。餐厅是布鲁克林市中心真实店铺的固定快照。">This is the working prototype (v0.28), running right on this page. The restaurants are a fixed snapshot of real places in Downtown Brooklyn.</p>
           <span class="mono" data-zh="可以试试">Things to try</span>
           <ol class="try">
-            <li data-zh="看标志自己画出来，然后回答六张口味卡">Watch the logo draw in, then answer the six taste cards.</li>
-            <li data-zh="在首页选你有多饿，再点「What to eat」">On Home, pick how hungry you are, then open “What to eat.”</li>
-            <li data-zh="滑卡片、转转盘或开盲盒">Swipe the cards, spin the wheel or open a mystery box.</li>
-            <li data-zh="点结果卡片翻面，再试试「Eat here」">Tap a result card to flip it, then try “Eat here.”</li>
-            <li data-zh="用「Demo: simulate a scan」打卡，点亮一枚徽章">Use “Demo: simulate a scan” to check in and light up a badge.</li>
+            <li data-zh="回答六张口味卡">Answer the six taste cards.</li>
+            <li data-zh="点「Start picking」，选预算，留下或跳过菜卡，再选一家店">Tap “Start picking,” set a budget, keep or skip dish cards, then pick a place.</li>
+            <li data-zh="看卡片翻开，再飞进你的 Profile">Watch the card flip, then fly into your Profile.</li>
+            <li data-zh="点「Let’s go」，再用「Demo: simulate arriving」到店">Tap “Let’s go,” then “Demo: simulate arriving.”</li>
+            <li data-zh="在 Profile → History 给这顿饭打分，解锁你的 10 道菜">Rate the meal in Profile → History to unlock your 10 dishes.</li>
           </ol>
-          <div class="btns"><button class="b" type="button" id="restart" data-zh="↺ 重新开始">↺ Restart demo</button><a class="b solid" href="foody.html" target="_blank" rel="noopener" data-zh="全屏打开 ↗">Open full screen ↗</a></div>
-          <p class="cap" data-zh="原型。距离从 370 Jay St 算起，打卡是模拟扫码。进度只存在你这个浏览器里。">Prototype. Distances are from 370 Jay St and check-in uses a simulated scan. Progress stays in this browser.</p>
+          <div class="btns"><button class="b" type="button" id="restart" data-zh="↺ 重新开始">↺ Restart demo</button><a class="b solid" href="foody-app/" target="_blank" rel="noopener" data-zh="全屏打开 ↗">Open full screen ↗</a></div>
+          <p class="cap" data-zh="原型。距离从布鲁克林市中心算起，到店是模拟的；网页版不连地图、AI 和账号。进度只存在你这个浏览器里。">Prototype. Distances are from Downtown Brooklyn and arriving is simulated. The web version runs without live maps, AI or accounts. Progress stays in this browser.</p>
         </div>
-        <div class="phone"><div class="screen"><div class="notch"></div><iframe id="proto" title="Foody prototype" loading="lazy" allow="geolocation; clipboard-write" src="foody.html?bare=1"></iframe></div></div>
+        <div class="phone"><div class="screen"><div class="notch"></div><iframe id="proto" title="Foody prototype" loading="lazy" allow="geolocation; clipboard-write" src="foody-app/"></iframe></div></div>
       </div>
     </section>
 
@@ -225,8 +225,8 @@
 <script>
 // Restart the embedded prototype: clear only Foody's own keys, never the rest of the site's storage
 document.getElementById("restart").onclick=()=>{
-  try{["dtbk-user-en-v1","dtbk-roll-log-en-v1"].forEach(k=>localStorage.removeItem(k))}catch(e){}
-  const f=document.getElementById("proto");f.src="foody.html?bare=1&r="+Date.now();
+  try{localStorage.removeItem("foody-v019")}catch(e){}
+  const f=document.getElementById("proto");f.src="foody-app/?r="+Date.now();
 };
 const links=[...document.querySelectorAll("#toc a")];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
