@@ -759,7 +759,7 @@ const NAMES={welcome:'Welcome',signup:'Sign up',signin:'Sign in',link:'Link your
   chat:'Chat and SOS',voice:'Voice message',ai:'AI friend',argue:'Argue mode',room:'Our room',design:'Design room',tasks:'Tasks and credits',store:'Store',fridge:'Fridge'};
 const rail=document.getElementById('rail');
 for(const [g,ids] of Object.entries(GROUPS)){rail.insertAdjacentHTML('beforeend',`<span>${g.toUpperCase()}</span>`);ids.forEach(id=>rail.insertAdjacentHTML('beforeend',`<button data-go="${id}">${NAMES[id]}</button>`))}
-rail.insertAdjacentHTML('beforeend','<a href="lovelink.html">← Case study</a>');
+rail.insertAdjacentHTML('beforeend','<a href="lovelink-case.html">← Case study</a>');
 rail.onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
 function fit(){const emb=document.documentElement.classList.contains('embed'),pad=qs.has('screen')?0:20;
   const h=(emb?innerHeight:Math.min(880,innerHeight-48))-pad, w=(emb?innerWidth:Math.min(420,innerWidth-32))-pad;

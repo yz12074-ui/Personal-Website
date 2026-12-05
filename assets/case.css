@@ -65,18 +65,11 @@ section p{max-width:60ch}
 .hero h1{font-size:clamp(30px,4.5vw,44px);font-weight:600;letter-spacing:-.02em;display:flex;gap:12px;align-items:baseline}
 .hero h1 .star{color:var(--brand);font-size:.8em}
 .lead{font-size:20px;color:var(--dim)}
-.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;background:var(--ink);color:var(--bg);border-radius:18px;padding:24px}
-.info div{display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.4}
-.info .mono{opacity:.6;font-size:11px}
-.info .title{font:600 18px/1.25 var(--f-display);letter-spacing:-.01em}
-.info small{font-size:13px;line-height:1.4;opacity:.72}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px;transition:transform .2s}
-.stat:hover{transform:translateY(-3px)}
-.stat strong{font-family:var(--f-display);font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.stat span{font-family:var(--f-mono);font-size:11px;color:var(--dim);letter-spacing:0}
-.stat.t strong{color:var(--trap)} .stat.h strong{color:var(--honest)}
-@media (max-width:720px){.info,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:8px 0;color:color-mix(in srgb,var(--dim) 70%,transparent)}
+.info div{display:flex;flex-direction:column;gap:6px;font:400 17px/1.45 var(--f-display)}
+.info .mono{color:var(--ink);font:500 17px/1.3 var(--f-display);letter-spacing:0;text-transform:none}
+.info .title,.info small{font:inherit}
+@media (max-width:720px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* the exported screens already include the phone frame, so the "device" is just a stage for them */
 .device{position:relative;width:250px;flex:none}

@@ -140,10 +140,6 @@
         <div><span class="mono" data-zh="时间">Timeline</span><span data-zh="2024 设计，2026 改版">2024, redesigned 2026</span></div>
         <div><span class="mono" data-zh="工具">Tools</span><span data-zh="问卷、访谈、Figma、借助 AI 搭建的可交互原型">Survey, interviews, Figma, an AI-built tappable prototype</span></div>
       </div>
-      <div class="stats two">
-        <div class="stat t"><strong>81%</strong><span data-zh="常常或偶尔没有安全感">often or occasionally feel insecure</span></div>
-        <div class="stat t"><strong>75%</strong><span data-zh="说异地恋不顺会影响正常生活">say a struggling LDR disrupts daily life</span></div>
-      </div>
     </section>
 
     <!-- TODO(Amanda): Context is written from the copy doc. If you have a personal reason for this project, add one sentence in your own words. -->
@@ -213,6 +209,8 @@
         <div class="pcard" tabindex="0"><h3 data-zh="信任与安全感">Trust &amp; security</h3><p class="front" data-zh="担心对方渐渐走远。">Anxiety that the other person will drift away.</p>
           <div class="back"><span class="mono" data-zh="Inna，24 岁，正在异地">Inna, 24, in an LDR now</span><span data-zh="「最常有的感觉是焦虑。失联的时候，我担心对方会喜欢上别人。」">“The most frequent feeling is anxiety. I worry the other person will fall for someone else when we lose contact.”</span></div></div>
       </div>
+      <p data-zh="我把问卷、竞品、访谈和自己的笔记贴在同一块板上，再从中找规律。点击放大。">I put the survey, existing apps, interviews and my own notes on one board, then looked for patterns. Click to zoom.</p>
+      <img class="wire" src="images/lovelink/lovelink-research-board.webp" alt="Research synthesis board: survey stats, existing apps, interview questions with quotes, and highlights and ideas" loading="lazy">
       <p class="cap" data-zh="来源：个人问卷（n = 121）和 3 位访谈。引言有删减。">Sources: my survey (n = 121) and 3 interviews. Quotes shortened.</p>
     </section>
 
@@ -347,7 +345,7 @@
   </main>
 </div>
 
-<dialog class="zoom" id="zoom" aria-label="Wireframe, full size"><button type="button" id="zoomClose" data-zh="关闭 ✕">Close ✕</button><img src="images/lovelink/lovelink-wireframe.webp" alt="Wireframe map, full size"></dialog>
+<dialog class="zoom" id="zoom" aria-label="Image, full size"><button type="button" id="zoomClose" data-zh="关闭 ✕">Close ✕</button><img src="images/lovelink/lovelink-wireframe.webp" alt="Wireframe map, full size"></dialog>
 
 <script src="assets/i18n.js"></script>
 <script>
@@ -392,8 +390,8 @@ const before=player($("baBefore"),BA.map(b=>({n:b[0],ms:3000,alt:"2024: "+b[2]})
 player($("baAfter"),BA.map(b=>({n:b[1],ms:3000,alt:"2026: "+b[2]})),(f,i)=>{before.show(i);$("baStep").textContent=BA[i][document.documentElement.lang==="zh-CN"?3:2]});
 $("baBefore").querySelector(".host").onclick=null;
 
-// Wireframe zoom
-$("wire").onclick=()=>$("zoom").showModal();
+// Click-to-zoom for the wireframe and the research board
+document.querySelectorAll("img.wire").forEach(img=>img.onclick=()=>{const z=$("zoom").querySelector("img");z.src=img.src;z.alt=img.alt;$("zoom").showModal();});
 $("zoomClose").onclick=()=>$("zoom").close();
 $("zoom").addEventListener("click",e=>{if(e.target===$("zoom"))$("zoom").close()});
 

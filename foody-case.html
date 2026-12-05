@@ -34,7 +34,7 @@
 .hand{font-family:"Caveat",cursive;font-size:24px;color:var(--brand);line-height:1.2}
 
 /* live prototype: the real v0.28 in a phone frame */
-.proto{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:center}
+.proto{display:grid;grid-template-columns:minmax(0,600px) 362px;justify-content:start;gap:clamp(48px,6vw,120px);align-items:center}
 @media (max-width:860px){.proto{grid-template-columns:minmax(0,1fr);justify-items:center}}
 .phone{position:relative;width:340px;height:736px;padding:11px;border-radius:54px;background:#111;box-shadow:0 0 0 2px #2b2b2b,0 40px 80px -30px rgba(0,0,0,.5);box-sizing:content-box}
 .phone .screen{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#F1F4EE}
@@ -73,28 +73,24 @@
       <p class="lead" data-zh="选餐厅常常变成无尽地刷点评和收藏夹，直到饿得不行。Foody 一次只发三张菜卡，给你三次重抽，然后带你走到店里，吃完问你一句怎么样。">Picking a place to eat turns into endless reviews and saved lists until hunger wins. Foody deals three dishes and three rerolls, walks you to the door, then asks how it was.</p>
       <!-- TODO(Amanda): confirm Role / Team / Timeline / Tools; the Framer page doesn't list them -->
       <div class="info">
-        <div><span class="mono" data-zh="角色">Role</span><b class="title" data-zh="创始人、产品设计师">Founder &amp; Product Designer</b><small data-zh="产品设计 · 原型开发">Product design · prototyping</small></div>
-        <div><span class="mono" data-zh="类型">Context</span><span data-zh="创业项目 · NYU Leslie 创业营">Startup · NYU Leslie Startup Bootcamp</span></div>
+        <div><span class="mono" data-zh="角色">Role</span><span data-zh="联合创始人<br>产品设计 · 原型开发">Cofounder<br>Product design · prototyping</span></div>
         <div><span class="mono" data-zh="时间">Timeline</span><span data-zh="2026 秋">Fall 2026</span></div>
+        <div><span class="mono" data-zh="工具">Tools</span><span>Figma<br>Claude Code<br>Xcode<br>Capacitor<br>Supabase<br>Google Maps</span></div>
         <div><span class="mono" data-zh="交付">Output</span><span data-zh="可玩原型 v0.28">Working prototype v0.28</span></div>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong>3</strong><span data-zh="张菜卡">dishes per deal</span></div>
-        <div class="stat t"><strong>3</strong><span data-zh="次重抽">rerolls</span></div>
-        <div class="stat"><strong>10</strong><span data-zh="道菜，点评后解锁">dishes unlocked by a review</span></div>
-        <div class="stat h"><strong>5</strong><span data-zh="位测试者">testers</span></div>
       </div>
     </section>
 
-    <section id="problem">
+    <section id="problem" class="wide">
       <span class="eyebrow" data-zh="01 · 问题">01 / Problem</span>
-      <h2 data-zh="选项太多，<br>就是定不下来。">Too many options.<br>No decision.</h2>
+      <h2 data-zh="别的 App 选项太多，却帮不了你做决定。">Other apps give you too many options but don’t help you decide.</h2>
       <p data-zh="决定去哪吃，常常变成刷点评、翻收藏夹，直到饿得受不了。<span class='emph'>刚来纽约、还不熟悉街区的学生最头疼。</span>">Deciding where to eat turns into scrolling reviews and saved lists until hunger wins. <span class="emph">It hits hardest for students who are new to New York and don’t know the neighborhood yet.</span></p>
       <div class="trio">
         <div><b data-zh="推荐类 App">Recommendation apps</b><span data-zh="Yelp、Google Maps 给你更多选项，反而更难选。">Yelp and Google Maps answer with more options, which makes choosing harder.</span></div>
         <div><b data-zh="随机类 App">Randomizer apps</b><span data-zh="结果很随意：用户说会漏店、结果奇怪、还会重复。">They feel arbitrary: users report missing places, odd results and repeat spins.</span></div>
         <div><b data-zh="结果">The outcome</b><span data-zh="饿着肚子做决定，最后随便吃点。">Deciding while hungry, then settling for whatever is close.</span></div>
       </div>
+      <p data-zh="我把竞品、测试观察和自己的想法贴在同一块板上，再从中找规律。点击放大。">I put existing apps, test observations and my own notes on one board, then looked for patterns. Click to zoom.</p>
+      <img class="wire" src="images/foody/foody-research-board.webp" alt="Research synthesis board: existing apps, user testing observations, and highlights and ideas" loading="lazy">
     </section>
 
     <section id="goals" class="wide">
@@ -214,8 +210,13 @@
   </main>
 </div>
 
+<dialog class="zoom" id="zoom" aria-label="Image, full size"><button type="button" id="zoomClose" data-zh="关闭 ✕">Close ✕</button><img alt=""></dialog>
 <script src="assets/i18n.js"></script>
 <script>
+// Click-to-zoom for the research board
+document.querySelectorAll("img.wire").forEach(img=>img.onclick=()=>{const z=document.getElementById("zoom");z.querySelector("img").src=img.src;z.querySelector("img").alt=img.alt;z.showModal();});
+document.getElementById("zoomClose").onclick=()=>document.getElementById("zoom").close();
+document.getElementById("zoom").onclick=e=>{if(e.target.id==="zoom")e.target.close()};
 // Restart the embedded prototype: clear only Foody's own keys, never the rest of the site's storage
 document.getElementById("restart").onclick=()=>{
   try{localStorage.removeItem("foody-v019")}catch(e){}

@@ -12,6 +12,11 @@
 <meta name="description" content="A $20 Temu coupon turned a $51.14 bean bag into a $151.34 checkout. Seven dark patterns, one honest redesign.">
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}.lang-toggle{position:fixed;top:8px;right:10px;z-index:50;margin:0;font:12px "Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;color:var(--dim);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 12px;white-space:nowrap;cursor:pointer} /* same corner and look as the homepage */
 .lang-toggle b{color:var(--ink);font-weight:600}
+.wire{display:block;width:100%;margin-top:24px;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.12);cursor:zoom-in}
+dialog.zoom{border:0;padding:0;width:96vw;height:92vh;max-width:96vw;max-height:92vh;border-radius:16px;background:#fff;overflow:auto}
+dialog.zoom::backdrop{background:rgba(20,18,15,.7)}
+dialog.zoom img{display:block;max-width:none;width:2400px}
+dialog.zoom button{position:sticky;top:12px;left:12px;margin:12px;border:0;border-radius:99px;padding:8px 14px;background:#222;color:#fff;font-size:12px;cursor:pointer}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -81,18 +86,11 @@ section p{max-width:60ch}
 .hero h1{font-size:clamp(30px,4.5vw,44px);font-weight:600;letter-spacing:-.02em;display:flex;gap:12px;align-items:baseline}
 .hero h1 .star{color:var(--trap);font-size:.8em}
 .lead{font-size:20px;color:var(--dim)}
-.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;background:var(--ink);color:var(--bg);border-radius:18px;padding:24px}
-.info div{display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.4}
-.info .mono{opacity:.6;font-size:11px}
-.info .title{font:600 18px/1.25 var(--f-display);letter-spacing:-.01em}
-.info small{font-size:13px;line-height:1.4;opacity:.72}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px;transition:transform .2s}
-.stat:hover{transform:translateY(-3px)}
-.stat strong{font-family:var(--f-display);font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.stat span{font-family:var(--f-mono);font-size:11px;color:var(--dim);letter-spacing:0}
-.stat.t strong{color:var(--trap)} .stat.h strong{color:var(--honest)}
-@media (max-width:720px){.info,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:8px 0;color:color-mix(in srgb,var(--dim) 70%,transparent)}
+.info div{display:flex;flex-direction:column;gap:6px;font:400 17px/1.45 var(--f-display)}
+.info .mono{color:var(--ink);font:500 17px/1.3 var(--f-display);letter-spacing:0;text-transform:none}
+.info .title,.info small{font:inherit}
+@media (max-width:720px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- PHONE + APP UI (shared by every phone on the page) ---------- */
 .phone{position:relative;width:260px;height:540px;flex:none;border:9px solid var(--ink);border-radius:38px;overflow:hidden;background:var(--bg);box-shadow:0 18px 40px rgba(0,0,0,.14)}
@@ -403,12 +401,6 @@ footer{border-top:1px solid var(--line);padding-top:24px;font-family:var(--f-mon
         <div data-zh="&lt;span class=&quot;mono&quot;&gt;时间&lt;/span&gt;2026 年 9 月&lt;br&gt;（1 周）"><span class="mono">Timeline</span>September 2026<br>(1 week)</div>
         <div data-zh="&lt;span class=&quot;mono&quot;&gt;工具&lt;/span&gt;录屏、流程梳理、纸面原型、Figma"><span class="mono">Tools</span>Screen recording, flow mapping, paper, Figma</div>
       </div>
-      <div class="stats">
-        <div class="stat t"><strong>21</strong><span data-zh="个页面（改前）">screens before</span></div>
-        <div class="stat h"><strong>3</strong><span data-zh="步（改后）">steps after</span></div>
-        <div class="stat t"><strong>7</strong><span data-zh="种黑暗模式">dark patterns</span></div>
-        <div class="stat h"><strong>$93.76</strong><span data-zh="第一步就看得到">shown from step 1</span></div>
-      </div>
     </section>
 
     <section id="context" class="wide" data-screen="product">
@@ -461,6 +453,8 @@ footer{border-top:1px solid var(--line);padding-top:24px;font-family:var(--f-mon
         <div class="pcard" tabindex="0"><h3 data-zh="虚假原价">Fake reference prices</h3><p class="front" data-zh="划掉的「原价」，其实从没存在过。">Struck-through prices that never existed.</p>
           <div class="back" data-zh="&lt;span class=&quot;mono&quot;&gt;图 11、16&lt;/span&gt;抬高的「原价」让每件加购都像捡了便宜。"><span class="mono">Fig. 11, 16</span>Inflated “originals” make every add-on look like a steal.</div></div>
       </div>
+      <p data-zh="我把流程审计的数字、参考规范和每个套路的证据贴在同一块板上，再从中找规律。点击放大。">I put the numbers from my flow audit, the guidelines and the evidence for each pattern on one board, then looked for patterns. Click to zoom.</p>
+      <img class="wire" src="images/temu/temu-research-board.webp" alt="Research synthesis board: flow audit numbers, guidelines, the dark patterns with evidence, and highlights and ideas" loading="lazy">
     </section>
 
     <section id="pare">
@@ -827,6 +821,13 @@ document.querySelectorAll("[data-dk]").forEach(b=>b.onclick=()=>{
 const links=[...document.querySelectorAll("#toc a")];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
 links.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));if(s)io.observe(s)});
+</script>
+<dialog class="zoom" id="zoom" aria-label="Image, full size"><button type="button" id="zoomClose" data-zh="关闭 ✕">Close ✕</button><img alt=""></dialog>
+<script>
+// Click-to-zoom for the research board
+document.querySelectorAll("img.wire").forEach(img=>img.onclick=()=>{const z=document.getElementById("zoom");z.querySelector("img").src=img.src;z.querySelector("img").alt=img.alt;z.showModal();});
+document.getElementById("zoomClose").onclick=()=>document.getElementById("zoom").close();
+document.getElementById("zoom").onclick=e=>{if(e.target.id==="zoom")e.target.close()};
 </script>
 <script src="assets/motion.js"></script>
 <script src="assets/i18n.js" defer></script>
