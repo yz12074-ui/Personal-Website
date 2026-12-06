@@ -13,6 +13,17 @@
 <style>
 :root{--ev:#3C9A72;--blue:#1F6FEB}
 .brief{gap:0}
+.nx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,40px);align-items:stretch}
+.nx>div{border-radius:24px;padding:clamp(24px,3vw,48px);background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.nx>div.tk{background:#F1EFEA;border-color:transparent}
+.nx h3{font:600 clamp(20px,1.8vw,24px)/1.2 var(--f-display);letter-spacing:-.01em;margin:0}
+.nx ol,.nx ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:16px}
+.nx li{padding-left:4px}
+.nx li b{display:block;font:600 17px/1.35 var(--f-display);margin-bottom:4px}
+.nx li span{display:block;font-size:16px;line-height:1.5;color:var(--dim)}
+.nx li.sub span{margin-top:6px;padding-left:14px;position:relative}
+.nx li.sub span::before{content:"–";position:absolute;left:0}
+@media (max-width:820px){.nx{grid-template-columns:minmax(0,1fr)}}
 .brief .row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
 .brief .row:last-child{border-bottom:1px solid var(--line)}
 .brief .lbl{font:15px var(--f-display);color:var(--dim);padding-top:6px}
@@ -197,8 +208,26 @@ main section>p{max-width:62ch}
 
     <section id="next" class="wide">
       <div class="stg"><span class="eyebrow" data-zh="下一步">Next</span></div>
-      <h2 data-zh="两个还没定的问题。">Two open questions.</h2>
-      <p data-zh="一个区域还是几个？Gabby 想要多个地方的标签，William 觉得一个就够。轻点收藏还是投票互动？Jia 想要一个「感兴趣」，William 想看到大家的投票结果。下一轮把两种都拿去测。">One area or several? Gabby wanted tabs for many places; William said one is enough. A quiet save or a public poll? Jia wanted a single “Interested”; William wanted to see how others voted. Next round tests both.</p>
+      <h2 data-zh="接下来做什么，学到了什么。">What’s next, and what we learned.</h2>
+      <div class="nx">
+        <div>
+          <h3 data-zh="如果有更多时间">If we had more time</h3>
+          <ol>
+            <li><b data-zh="把原型做完整。">Finish the prototype.</b><span data-zh="整个流程每一屏都能点，不只是测过的那几条路径。">Every screen clickable end to end, not just the paths we tested.</span></li>
+            <li><b data-zh="网页版同步改好。">Update the web page to match.</b><span data-zh="inquirer.com 上也有同样的 Local 页面；读者还没设地点时，打开分享的活动链接也能正常看。">The same Local page on inquirer.com, so a shared event link works even before a reader has set a place.</span></li>
+            <li class="sub"><b data-zh="用现有内容再测一轮。">Run one more round of testing with what we have.</b><span data-zh="一个区域还是几个、轻点收藏还是公开投票：访谈里分成两派的两个问题。">One area or several, a quiet save or a public poll: the two questions our interviews split on.</span><span data-zh="首页信息流里的活动卡片，对比只有地图的 Local 页。">An event card in the home feed vs. a map-only Local page.</span><span data-zh="找住在市外、郊区和新泽西的读者，用报社自己的街区名称来测。">Readers in the suburbs and New Jersey, with the newsroom’s own neighborhood names.</span><span data-zh="推送提醒能不能把人带回活动页。">Whether a push alert brings people back to an event.</span></li>
+          </ol>
+        </div>
+        <div class="tk">
+          <h3 data-zh="收获：真实的报社，真实的限制">Takeaway: a real newsroom sets real limits</h3>
+          <ul>
+            <li><b data-zh="有些点子做不了。">Some ideas couldn’t ship.</b><span data-zh="App 内买票目前不在范围内；地图上的安全标记会让报社承担编辑责任。两个都没进最终方案。">Buying tickets in the app was out of scope for now, and safety pins on a map would put editorial liability on the newsroom. Neither made the final design.</span></li>
+            <li><b data-zh="评论要不要加，要看团队。">Comments depend on the team.</b><span data-zh="我们考虑过给活动加评论，但不适合问询报团队，所以只留了安静的收藏。">We weighed comments on events, but they weren’t a fit for the Inquirer team, so saving stayed quiet.</span></li>
+            <li><b data-zh="在他们的系统里设计。">Design inside their system.</b><span data-zh="红色留给突发新闻，街区名称要按报社的规则来。">Red is reserved for breaking news, and neighborhood names follow the newsroom’s conventions.</span></li>
+            <li><b data-zh="一次只做一件事。">Pick one thing.</b><span data-zh="早期方案把活动、地点、安全和提醒塞在一起，反馈是先挑一两个测。我们留下了活动。">An early concept bundled events, places, safety and alerts. The feedback was to test one or two, so we kept events.</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <a class="next" href="lovelink-case.html"><span><span class="mono" style="color:var(--dim)" data-zh="下一个项目">Next project</span><br><b>LoveLink</b></span><span class="mono">→</span></a>
