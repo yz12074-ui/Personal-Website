@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LoveLink prototype — Amanda Zhang</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* ---------- page around the phone ---------- */
 :root{--bg:#EEEBF7;--ink:#1D1B19;--dim:#6A655E;--brand:#8177E0;--pink:#FF95C3;--bezel:#1d1a2b;
@@ -304,6 +304,42 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
 .leave::before{content:"";width:10px;height:10px;border-radius:50%;background:#e0457b}
 .leave.rec{background:#ffdbe6!important}
 
+
+/* Figma-exact screens: a 390×845 canvas scaled to the 393×852 app */
+.scr.fgs{background:#1e1a28}.scr.fgs.light{background:#e7e7eb}
+.scr>.fg{position:absolute;left:0;top:0;width:390px;height:845px;transform:scale(1.00769,1.00828);transform-origin:0 0;z-index:1;font-family:Inter,system-ui,sans-serif;color:#fff}
+.fg>*{position:absolute}
+.fg>[data-k],.fg>.stabs,.fg>.fwave{left:0;top:0;width:390px;height:845px;pointer-events:none}
+.fg>[data-k]>*,.fg>.stabs>*,.fg>.fwave>*{position:absolute;pointer-events:auto}
+.fg .L{display:block;user-select:none;-webkit-user-drag:none;max-width:none}
+.fg img.L:not(.stk){pointer-events:none}
+.fg .t{position:absolute;white-space:nowrap;line-height:1.2}
+.fg .ttl{left:0;width:390px;top:70px;text-align:center;font:600 22px/1.2 Inter;pointer-events:none}
+.fg .gl{background:rgba(182,183,183,.16);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-sizing:border-box;padding:0;color:#fff}
+.fg .fsb{left:0;width:390px;height:22px;pointer-events:none}.fg .fsb>*{position:absolute}
+.fg .av{border-radius:50%;display:grid;place-items:center;font:700 11px Inter;font-style:normal}
+.fg .fwash{mix-blend-mode:multiply;-webkit-mask-size:100% 100%;mask-size:100% 100%;pointer-events:none;transition:background .3s,opacity .3s}
+.fg .fsw{border-radius:50%}
+.fg .ring{border:2.5px solid #fff;border-radius:50%;box-sizing:border-box;pointer-events:none}
+.fg .by{border:2px solid #fff;border-radius:50%;box-sizing:border-box;pointer-events:none}.fg .by.me{background:#ff95c3}.fg .by.rick{background:#8177e0}
+.fg .bedbox{border-radius:12px;background:rgba(255,255,255,.8);box-sizing:border-box}
+.fg .bedbox.on{border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#8177E0,#FF95C3) border-box}
+.fg .fdone{border-radius:24px;background:linear-gradient(90deg,#8177E0,#FF95C3);font:600 16px Inter;color:#fff}
+.fg .stabs button{font:500 13px Inter;color:rgba(255,255,255,.75)}.fg .stabs button.on{font-weight:600;color:#3c325a}
+.fg .fbuy{border-radius:16px;background:linear-gradient(90deg,#8177E0,#FF95C3);font:500 20px/32px Inter;color:#fff}
+.fg .fbuy.owned{font-size:15px}
+.fg .fwave i{border-radius:2px;background:rgba(255,255,255,.45)}.fg .fwave i.on{background:#ff95c3}
+.fg .fpp{border-radius:50%;background:linear-gradient(90deg,#8177E0,#FF95C3);box-shadow:0 8px 24px rgba(255,149,195,.45);display:grid;place-items:center}
+.fg .fpp svg{translate:2px 0}
+.fg .fvinyl.on{animation:spin 6s linear infinite}
+.fg .farm{transform-origin:37px 36px;transition:rotate .6s}.fg .farm.on{rotate:5deg}
+.fg .flike.pop{animation:fgpop .3s}@keyframes fgpop{50%{scale:1.18}}
+.fg .fleave{border-radius:24px;background:rgba(255,255,255,.95);color:#3c325a;font:600 15px Inter}
+.fg .fleave i{position:absolute;left:78px;top:18px;width:12px;height:12px;border-radius:50%;background:#f0506e}
+.fg .fleave span{position:absolute;left:100px;top:14px;white-space:nowrap}
+.fg .fleave.rec i{animation:pulse 1s infinite}
+.fg .stk{cursor:grab;touch-action:none;transition:filter .15s}.fg .stk.lift{filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));cursor:grabbing;z-index:5}
+.fg .fpic{padding:0;background:none}
 /* room, design, tasks, store, fridge */
 .credits{position:absolute;top:108px;left:18px;right:18px;display:flex;align-items:center;gap:10px;font-size:12px}
 .credits .meter{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden}
@@ -438,8 +474,8 @@ const S={credits:265, hisTodos:[['Buy grocery',1],['Call mom',1],['Finish homewo
   plans:['1000-day anniversary','Call mom','Homework','Grocery','Clean up'],
   msgs:[['r','Guess who I met today 😝'],['m','Wait, no way... a celebrity?'],['r','Don’t laugh, but... I met Elon Musk!'],['m','Wait, what?! Elon Musk?! No way! Are you serious?']],
   liked:new Set([0,3]), photos:['photo-palm','helen','photo-dome','photo-swirl','rick','photo-tower','photo-ink','photo-street','food-plate','photo-lines'], photo:'helen',
-  tasks:[['Have a breakfast',1],['Sleep early',0],['Get up early',0],['Work out',0],['Remember 10 words',0],['Do the laundry',0]], magnet:false,
-  owned:new Set(), wall:1, floor:0, bed:0, myStatus:null, city:'ny'};
+  tasks:[['Have a breakfast',1],['Sleep early',1],['Get up early',0],['Work out',0],['Remember 10 words',0],['Do the laundry',0]], magnet:false,
+  owned:new Set(), wall:1, floor:2, floorBy:'rick', bed:0, myStatus:null, city:'ny'};
 const tasksDone=()=>S.tasks.filter(t=>t[1]).length;
 
 /* ============ screens ============ */
@@ -543,11 +579,7 @@ V.history={bg:'dark',html:()=>`${SB()}${TOP('Chat history','','home')}
   <div class="hist"><h4>History</h4>${HIST.map((h,i)=>`<div class="hrow glass"><span>${h}</span><button class="heart${S.liked.has(i)?' on':''}" data-like="${i}" aria-label="Like">${I.heart}</button></div>`).join('')}</div>${HB}`,
   mount(el){el.querySelector('.hist').onclick=e=>{const b=e.target.closest('[data-like]');if(!b)return;const i=+b.dataset.like;S.liked.has(i)?S.liked.delete(i):S.liked.add(i);b.classList.toggle('on');b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),200)}}};
 
-V.album={bg:'dark',html:()=>`${SB()}${TOP('Our album',`${S.photos.length} memories`,'home')}
-  <div class="masonry">${S.photos.map(p=>`<img src="${A}${p}.webp" alt="" data-photo="${p}">`).join('')}</div>
-  <button class="upload grad-btn" aria-label="Upload a photo">${I.upload}</button>${HB}`,
-  mount(el){el.querySelector('.masonry').onclick=e=>{const p=e.target.dataset.photo;if(p){S.photo=p;go('photo')}};
-    el.querySelector('.upload').onclick=()=>{const pool=['kitchen','bedroom','food'],p=pool.find(x=>!S.photos.includes(x));if(!p)return toast('All caught up');S.photos.unshift(p);go('album',{same:1});toast('Uploaded, Rick will see it too')}}};
+V.album={};
 
 V.photo={bg:'dark',html:()=>`${SB()}${TOP('Edit','','album')}
   <div class="big"><img src="${A}${S.photo}.webp" alt=""><canvas></canvas><div class="cap" contenteditable hidden spellcheck="false">Us, someday</div></div>
@@ -630,22 +662,7 @@ V.ai={bg:'dark',html:()=>`${SB()}${TOP('AI Friend','ELVO, always here','chat')}
 
 V.argue={bg:'argue',html:()=>`<iframe src="assets/lovelink-proto/argue.html" title="Argue mode"></iframe>`};
 
-V.phono={bg:'dark',hint:'.pp',html:()=>`${SB()}${TOP('Phonograph','','home')}
-  <div class="arm"></div><div class="vinyl"><img src="${A}rick.webp" alt=""></div>
-  <div class="track glass"><img src="${A}rick.webp" alt=""><div style="flex:1"><b>Good night, my love</b><small>From Rick, 9:12 PM New York</small><div class="prog"><i></i></div></div><span data-pt style="font-size:11px;opacity:.7">0:00</span></div>
-  <div class="ctrl"><button data-act="replay" aria-label="Replay">${I.replay}</button><button class="pp" aria-label="Play">${I.play}</button><button data-act="like" aria-label="Like">${I.heartL}</button></div>
-  <button class="leave">Hold to leave a message</button>
-  ${TAB('home')}${HB}`,
-  mount(el){const v=el.querySelector('.vinyl'),arm=el.querySelector('.arm'),pp=el.querySelector('.pp'),bar=el.querySelector('.prog i'),pt=el.querySelector('[data-pt]');let on=false,pos=0,iv;
-    const set=o=>{on=o;v.classList.toggle('on',o);arm.classList.toggle('on',o);pp.innerHTML=o?I.pause:I.play;clearInterval(iv);
-      if(o)iv=setInterval(()=>{pos=Math.min(42,pos+.25);bar.style.width=pos/42*100+'%';pt.textContent='0:'+String(Math.floor(pos)).padStart(2,'0');if(pos>=42)set(false)},250)};
-    pp.onclick=()=>set(!on);el.querySelector('[data-act=replay]').onclick=()=>{pos=0;set(true)};
-    el.querySelector('[data-act=like]').onclick=e=>{e.currentTarget.classList.toggle('liked');toast('Rick will see you loved it')};
-    const L=el.querySelector('.leave');let t0;
-    L.onpointerdown=e=>{L.setPointerCapture(e.pointerId);t0=Date.now();L.classList.add('rec');L.lastChild.textContent='Recording… let go to send'};
-    L.onpointerup=L.onpointercancel=()=>{if(!t0)return;L.classList.remove('rec');L.lastChild.textContent='Hold to leave a message';t0=0;toast('Left on Rick’s phonograph')};
-    L.textContent='';L.append(document.createTextNode('Hold to leave a message'));
-    el._cleanup=()=>clearInterval(iv)}};
+V.phono={};
 
 /* room + credits */
 const creditBar=()=>`<div class="credits"><span>Credits</span><div class="meter"><i style="width:${Math.min(100,S.credits/5)}%"></i></div><b data-cr>${S.credits}/500</b></div>`;
@@ -660,16 +677,7 @@ V.room={bg:'dark',hint:'[data-go=tasks]',html:()=>`${SB()}${TOP('Our room','Deco
   ${TAB('room')}${HB}`,
   mount(el){const r=el.querySelector('.roomimg');let x0=null;r.onpointerdown=e=>x0=e.clientX;r.onpointerup=e=>{if(x0!=null&&e.clientX-x0<-40)go('fridge');x0=null}}};
 
-const WALLS=['#bfe3ff','#f5c8e4','#5b5ba8','#fde8a8'], FLOORS=['#f3b9a3','#ffd9c2','#e8cfa0'];
-V.design={bg:'dark design',hint:'.done-btn',html:()=>`${SB()}${TOP('Design Room','','room','<span class="live" style="position:absolute;right:18px;top:12px">Rick is editing</span>')}
-  <div class="roomimg"><img src="${A}bedroom.webp" alt="Room preview"><div class="wash" style="background:${WALLS[S.wall]}"></div></div>
-  <div class="opt glass" style="top:372px"><header><b>Wall color</b><span>1/3</span></header><div class="sw" data-k="wall">${WALLS.map((c,i)=>`<button style="background:${c}" class="${S.wall===i?'on':''}" data-i="${i}" aria-label="Wall ${i+1}"></button>`).join('')}</div></div>
-  <div class="opt glass" style="top:470px"><header><b>Floor type</b><span>2/3</span></header><div class="sw" data-k="floor">${FLOORS.map((c,i)=>`<button style="background:repeating-linear-gradient(90deg,${c} 0 8px,#fff8 8px 10px)" class="${S.floor===i?'on':''}" data-i="${i}" aria-label="Floor ${i+1}"></button>`).join('')}</div></div>
-  <div class="opt glass" style="top:568px"><header><b>Bed type</b><span>3/3</span></header><div class="sw beds" data-k="bed">${['','hue-rotate(160deg) saturate(.6)','grayscale(1) brightness(1.1)'].map((f,i)=>`<button class="${S.bed===i?'on':''}" data-i="${i}" aria-label="Bed ${i+1}"><img src="${A}bed.webp" alt="" style="filter:${f}"></button>`).join('')}</div></div>
-  <button class="done-btn grad-btn" data-act="done">Complete together</button>${HB}`,
-  mount(el){el.querySelectorAll('.sw').forEach(sw=>sw.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;S[sw.dataset.k]=+b.dataset.i;
-      sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(sw.dataset.k==='wall')el.querySelector('.wash').style.background=WALLS[S.wall]});
-    el.querySelector('[data-act=done]').onclick=()=>{go('room');toast('Saved. Rick sees the new room too')}}};
+V.design={};
 
 V.tasks={bg:'dark',hint:'.task:not(.on)',html:()=>`${SB()}${TOP('Tasks','Credits for the room','room','<button class="pill" style="position:absolute;right:18px;top:8px" data-go="store">Store ›</button>')}
   <div class="duo glass"><img src="${A}helen.webp" alt="Helen"><div class="meter"><i style="width:${tasksDone()/12*100}%"></i><i style="width:${4/12*100}%"></i></div><img src="${A}rick.webp" alt="Rick"></div>
@@ -683,39 +691,129 @@ V.tasks={bg:'dark',hint:'.task:not(.on)',html:()=>`${SB()}${TOP('Tasks','Credits
     placeHint();
     if(tasksDone()===3&&!S.magnet){S.magnet=true;setTimeout(()=>el.insertAdjacentHTML('beforeend',`<div class="modal"><div class="m"><h3>Congratulations!</h3><img src="${A}bear.webp" alt="Bear magnet"><p>You got a new magnet! It’s on your fridge now.</p><button class="grad-btn" data-go="fridge">See it on the fridge</button></div></div>`),500)}}}};
 
-const ITEMS={Furniture:[['bed','Bed',100],['settee','Cloud sofa',120],['office-chair','Desk chair',75],['pink-chair','Pink chair',90],['fluffy-chair','Shell chair',100],['pink-sofa','Pink sofa',120],['white-chair','Wicker chair',80]],Decor:[],Lights:[],Wallpaper:[]};
-let storeTab='Furniture';
-V.store={bg:'dark',hint:'.buy:not(.owned)',html:()=>`${SB()}${TOP('Store','','room','<span class="pill" style="position:absolute;right:18px;top:8px">♥ <span data-cr>'+S.credits+'</span></span>')}
-  <div class="mystery"><div><b>Mystery Box</b><small>Finish 3 tasks together to unlock</small><div class="prog"><i style="width:${Math.min(3,tasksDone())/3*100}%"></i></div></div><button data-act="box" ${tasksDone()<3?'disabled':''}>${tasksDone()<3?tasksDone()+'/3':'Open'}</button></div>
-  <div class="tabs">${Object.keys(ITEMS).map(k=>`<button class="${k===storeTab?'on':''}">${k}</button>`).join('')}</div>
-  <div class="items">${ITEMS[storeTab].length?ITEMS[storeTab].map(([f,n,p])=>`<div class="item glass"><div class="pic"><img src="${A}${f}.webp" alt="${n}"></div><footer><span><b>${n}</b><small>♥ ${p}</small></span><button class="buy${S.owned.has(f)?' owned':''}" data-buy="${f}" data-p="${p}" aria-label="Buy ${n}">${S.owned.has(f)?'✓':'+'}</button></footer></div>`).join(''):'<p class="empty">New drops every Monday.</p>'}</div>
-  ${TAB('room')}${HB}`,
-  mount(el){el.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;storeTab=b.textContent;go('store',{same:1})};
-    el.querySelector('.items').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||b.classList.contains('owned'))return;const p=+b.dataset.p;
-      if(S.credits<p)return toast('Not enough credits yet. Finish a task!');S.credits-=p;S.owned.add(b.dataset.buy);b.classList.add('owned');b.textContent='✓';el.querySelector('[data-cr]').textContent=S.credits;toast('Added to your room');placeHint()};
-    el.querySelector('[data-act=box]').onclick=()=>{const left=ITEMS.Furniture.filter(i=>!S.owned.has(i[0]));if(!left.length)return toast('You own everything!');
-      const w=left[Math.floor(Math.random()*left.length)];S.owned.add(w[0]);
-      el.insertAdjacentHTML('beforeend',`<div class="modal" data-close><div class="m"><h3>Surprise!</h3><img src="${A}${w[0]}.webp" alt="" style="height:130px"><p>You both got a <b>${w[1]}</b> for the room.</p><button class="grad-btn" data-close>Lovely</button></div></div>`)}}};
+V.store={};V.fridge={};
 
-const MAGS=()=>[
-  ['pol',{left:60,top:40,rotate:-6},`<img src="${A}helen.webp" alt="Helen">`,'helen'],
-  ['pol',{left:180,top:70,rotate:5},`<img src="${A}rick.webp" alt="Rick">`,'rick'],
-  ['ticket',{left:40,top:220,rotate:-3},'CINEMA<br>ADMIT ONE<span>NO. 0214</span>'],
-  ['note',{left:180,top:230,rotate:4},'Recipe 🍳<br>Salmon &amp; asparagus, the bistro one. Try it together on FaceTime!'],
-  ['pol',{left:70,top:340,rotate:3},`<img src="${A}photo-dome.webp" alt="">`,'photo-dome'],
-  ['dot',{left:240,top:40,background:'#ff95c3'},''],['dot',{left:40,top:180,background:'#8177e0'},''],
-  ...(S.magnet?[['bear',{left:190,top:380,rotate:-8},`<img src="${A}bear.webp" alt="Bear magnet">`]]:[])];
-V.fridge={bg:'dark',hint:'.mag.pol',html:()=>`${SB()}${TOP('Kitchen','Our fridge','room')}
-  <div class="fridge-door">${MAGS().map(([k,st,h,ph],i)=>`<div class="mag ${k}" data-i="${i}" ${ph?`data-photo="${ph}"`:''} style="left:${st.left}px;top:${st.top}px;rotate:${st.rotate||0}deg;${st.background?'background:'+st.background:''}">${h}</div>`).join('')}</div>
-  <p class="fridge-hint">Double-tap a photo for the album. Press and hold to rearrange.</p>${HB}`,
-  mount(el){const door=el.querySelector('.fridge-door');let hold,drag,ox,oy,last=0;
-    door.onpointerdown=e=>{const m=e.target.closest('.mag');if(!m)return;
-      if(door.classList.contains('edit')){drag=m;m.setPointerCapture(e.pointerId);ox=e.clientX;oy=e.clientY;return}
-      hold=setTimeout(()=>{door.classList.add('edit');toast('Drag to rearrange, tap outside to finish')},550)};
-    door.onpointermove=e=>{if(!drag)return;const k=door.getBoundingClientRect().width/325;drag.style.left=parseFloat(drag.style.left)+(e.clientX-ox)/k+'px';drag.style.top=parseFloat(drag.style.top)+(e.clientY-oy)/k+'px';ox=e.clientX;oy=e.clientY};
-    door.onpointerup=e=>{clearTimeout(hold);drag=null;const m=e.target.closest('[data-photo]');if(!m||door.classList.contains('edit'))return;
-      const now=Date.now();if(now-last<350){S.photo=m.dataset.photo;go('album')}last=now};
-    el.onclick=e=>{if(door.classList.contains('edit')&&!e.target.closest('.fridge-door'))door.classList.remove('edit')}}};
+/* ============ Figma-exact screens (Room, Store, Phonograph, Fridge, Album) ============
+   Drawn on Figma's 390×845 canvas: every number below is a Figma position, artwork is exported from Figma into assets/lovelink-app/fg/. */
+const FG=A+'fg/';
+const POS={"album-a0":[126.5,193.5,137.5,193.5],"album-a1":[125,84.5,138.5,96.5],"album-a2":[147.5,488,200,126.5],"album-a3":[272,207.5,95,141.5],"album-a4":[35,290,89,123.5],"album-a5":[35,425,95,134],"album-a6":[272.5,370,73,99.5],"album-a7":[142,388,107.5,81.5],"album-a8":[48.5,192.5,78.5,81.5],"album-back":[17,38,35.5,35.5],"album-base":[0,0,390,845.5],"album-edit":[228.5,344,26,26.5],"album-upload":[139.5,668,108,108],
+ "fridge-back":[18.5,38,44,44],"fridge-base":[0,0,390,845.5],"fridge-handle":[51.5,471.5,144.5,53],"fridge-s_apple":[69,60,65.5,70.5],"fridge-s_apple2":[53.5,245.5,68.5,64.5],"fridge-s_gray":[209.5,45,72,82],"fridge-s_magnet":[101.5,360.5,53,53],"fridge-s_pan":[255.5,533.5,71,60],"fridge-s_pasta":[64.5,566.5,112,89.5],"fridge-s_photo1":[78,80,219.5,172],"fridge-s_photo2":[81,266.5,167,119.5],"fridge-s_pizza":[181.5,408.5,105,91],"fridge-s_polaroid":[239,203,80,125],"fridge-s_recipe":[113.5,476,190.5,140],"fridge-s_star":[252,163,63,62],"fridge-s_teal":[261,90,75.5,84],"fridge-s_ticket":[115.5,369,129.5,83.5],
+ "ic-chat":[61.2,779.5,28.0,27.0],"ic-room":[119.1,778.5,29.0,29.0],"ic-home":[177.0,779.2,30.0,27.5],"ic-test":[237.7,779.2,25.5,27.5],"ic-me":[298.1,781.0,21.5,24.0],
+ "phono-arm":[79,103,81.5,203],"phono-bg":[0,0,390,845],"phono-record":[88.5,215,233.5,233.5],"phono-thumb":[33,485,66,66],
+ "room-bed0":[50,634,60.5,39],"room-bed1":[158.5,637,72.5,40],"room-bed2":[283,635.5,59,43.5],"room-bg":[0,0,390,845],"room-floor0":[39,513,54,54],"room-floor1":[123,513,54,54],"room-floor2":[207,513,53.5,54],"room-room":[86,127,220.5,226.5],
+ "store-p0":[52,304.5,91.5,59],"store-p1":[230.5,297,112,82],"store-p2":[62.5,459,82,82],"store-p3":[245.5,459,82,82],"store-p4":[62.5,621,82,82],"store-p5":[226,621,121,82]};
+const at=(x,y,w,h)=>`left:${x}px;top:${y}px;${w!=null?`width:${w}px;`:''}${h!=null?`height:${h}px;`:''}`;
+const IMG=(k,cls='',alt='',dx=0,dy=0)=>{const[x,y,w,h]=POS[k];return `<img class="L ${cls}" src="${FG}${k}.webp" alt="${alt}" draggable="false" style="${at(x-dx,y-dy,w,h)}">`};
+const T=(x,y,txt,css='')=>`<span class="t" style="left:${x}px;top:${y}px;${css}">${txt}</span>`;
+const FSB=(y=12)=>`<div class="fsb" style="top:${y}px">${T(25,0,'9:41','font:600 17.6px/1.3 Inter')}<svg style="left:290px;top:${7}px" width="80" height="13" viewBox="0 0 64 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.5a9 9 0 0 1 12 0l-1.5 1.6a7 7 0 0 0-9 0zM33 6.8a5 5 0 0 1 6 0L36 10z"/><rect x="45" y="1" width="17" height="10" rx="3" fill="none" stroke="#fff" opacity=".4"/><rect x="47" y="3" width="13" height="6" rx="1.5"/></svg></div>`;
+const FTOP=(title,back,right='')=>`<button class="gl" data-go="${back}" aria-label="Back" style="${at(18,62,40,40)}border-radius:20px"></button>${T(31,64,'‹','font:500 26px/1.2 Inter;pointer-events:none')}
+  <span class="t ttl">${title}</span>${right}`;
+const FTABS=[['chat',75.2],['room',133.6],['home',192],['test',250.4],['me',308.8]];
+const FTAB=on=>`<div style="${at(0,705,390,140)}background:linear-gradient(180deg,rgba(15,13,26,0),rgba(15,13,26,.9));pointer-events:none"></div>
+  <div style="${at(46,764,292,58)}border-radius:24px;background:rgba(255,255,255,.28)"></div>
+  ${on?`<i style="${at(FTABS.find(t=>t[0]===on)[1]-21,772,42,42)}border-radius:50%;background:rgba(255,255,255,.28);box-shadow:0 1.3px 1.3px rgba(0,0,0,.3)"></i>`:''}
+  ${FTABS.map(([k,cx])=>IMG('ic-'+k)+`<button data-go="${k}" aria-label="${k}" style="${at(cx-22,771,44,44)}"></button>`).join('')}
+  <i style="${at(135,833,120,5)}border-radius:3px;background:rgba(255,255,255,.8)"></i>`;
+const fg=(html)=>`<div class="fg">${html}</div>`;
+
+/* ---- Design Room ---- */
+const WALLS=['#c4e2fa','#ecc8e2','#5c60a0','#faecc8'];
+const SWX=[40,124,208,292];
+const BEDX=[34,144,254];
+const ring=(i,y,by)=>`<i class="ring" style="${at(SWX[i]-5,y-5,62,62)}"></i><i class="by ${by}" style="${at(SWX[i]+38,y+38,18,18)}"></i>`;
+V.design={bg:'fgs',hint:'.fdone',html:()=>fg(`${IMG('room-bg')}${FSB()}${FTOP('Design Room','room',`<div class="gl" style="${at(278,64,94,36)}border-radius:18px;background:rgba(182,183,183,.22)"></div>
+  <i class="av" style="${at(288,69,26,26)}background:#ff95c3">Y</i><i class="av" style="${at(304,69,26,26)}background:#8177e0">R</i>${T(334,75,'Live','font:600 12px/1.2 Inter')}`)}
+  <div class="gl" style="${at(18,118,354,232)}border-radius:22px"></div>
+  ${IMG('room-room','room-img','Shared bedroom preview')}<div class="fwash" style="${at(...POS['room-room'])}-webkit-mask-image:url(${FG}room-room.webp);mask-image:url(${FG}room-room.webp);background:${WALLS[S.wall]};opacity:${S.wallTouched?.38:0}"></div>
+  <div class="gl" style="${at(30,312,150,28)}border-radius:14px;background:rgba(182,183,183,.3)"></div><i style="${at(40,322,8,8)}border-radius:50%;background:#78e6a0"></i>${T(54,318,'Rick is editing…','font:500 12px/1.2 Inter;opacity:.95')}
+  ${[['Wall color','1 / 3',362],['Floor type','2 / 3',478],['Bed type','3 / 3',594]].map(([h,n,y])=>`<div class="gl" style="${at(18,y,354,104)}border-radius:20px"></div>${T(34,y+12,h,'font:600 14px/1.2 Inter')}<span class="t" style="right:${390-356}px;top:${y+13}px;font:500 12px/1.2 Inter;opacity:.6">${n}</span>`).join('')}
+  <div data-k="wall">${WALLS.map((c,i)=>`<button class="fsw" data-i="${i}" aria-label="Wall colour ${i+1}" style="${at(SWX[i],398,52,52)}background:${c}"></button>`).join('')}${ring(S.wall,398,'me')}</div>
+  <div data-k="floor">${[0,1,2].map(i=>IMG('room-floor'+i)+`<button class="fsw" data-i="${i}" aria-label="Floor ${i+1}" style="${at(SWX[i],514,52,52)}"></button>`).join('')}${ring(S.floor,514,S.floorBy)}
+    <i style="${at(292,514,52,52)}border-radius:50%;background:rgba(255,255,255,.15)"></i>${T(311,525,'+','font:500 22px/1.2 Inter;opacity:.9')}</div>
+  <div data-k="bed">${BEDX.map((x,i)=>`<button class="bedbox${S.bed===i?' on':''}" data-i="${i}" aria-label="Bed ${i+1}" style="${at(x,626,100,60)}"></button>`).join('')}${[0,1,2].map(i=>IMG('room-bed'+i)).join('')}</div>
+  <button class="fdone" data-act="done" style="${at(18,702,354,48)}">Complete together</button>
+  ${FTAB('room')}`),
+  mount(el){const box=el.querySelector('.fg');
+    box.querySelectorAll('[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const k=g.dataset.k,i=+b.dataset.i;S[k]=i;
+      if(k==='wall'){S.wallTouched=1}if(k==='floor')S.floorBy='me';go('design',{same:1})});
+    box.querySelector('[data-act=done]').onclick=()=>{go('room');toast('Saved. Rick sees the new room too')}}};
+
+/* ---- Store ---- */
+const ITEMS={Furniture:[['p0','Bed',100],['p1','Cloud sofa',120],['p2','Desk chair',75],['p3','Pink chair',90],['p4','Shell chair',100],['p5','Pink sofa',120]],Decor:[],Lights:[],Wallpaper:[]};
+const STX={Furniture:63.5,Decor:150,Lights:236.5,Wallpaper:323};
+let storeTab='Furniture';
+V.store={bg:'fgs',hint:'.fbuy:not(.owned)',html:()=>{const d=Math.min(3,tasksDone());return fg(`${IMG('room-bg')}${FSB()}${FTOP('Store','room',`<div class="gl" style="${at(278,64,94,36)}border-radius:18px;background:rgba(182,183,183,.22)"></div>${T(294,72,`<span data-cr>${S.credits}</span>`,'font:600 16px/1.2 Inter')}${T(333,73,'♥','font:700 14px/1.2 Inter;color:#ff95c3')}`)}
+  <div class="gl" style="${at(18,118,354,92)}border-radius:18px;background:linear-gradient(90deg,rgba(129,119,224,.85),rgba(255,149,195,.75));border-color:rgba(255,255,255,.35)"></div>
+  ${T(36,134,'Mystery Box','font:700 18px/1.2 Inter')}${T(36,160,'Finish 3 to-dos together to unlock','font:500 12px/1.2 Inter;opacity:.85')}
+  <i style="${at(36,186,170,6)}border-radius:3px;background:rgba(255,255,255,.3)"></i><i style="${at(36,186,170*d/3,6)}border-radius:3px;background:#fff"></i>${T(214,182,`${d} / 3`,'font:600 11px/1.2 Inter;opacity:.9')}
+  <button data-act="box" style="${at(278,146,76,34)}border-radius:17px;background:rgba(255,255,255,.95);color:#6e5ac8;font:600 14px Inter">Open</button>
+  <div class="gl" style="${at(18,226,354,42)}border-radius:21px;background:rgba(182,183,183,.18)"></div>
+  <i style="${at(STX[storeTab]-41.5,230,83,34)}border-radius:17px;background:rgba(255,255,255,.92)"></i>
+  <div class="stabs">${Object.keys(ITEMS).map(k=>`<button data-tab="${k}" class="${k===storeTab?'on':''}" style="${at(STX[k]-41.5,230,83,34)}">${k}</button>`).join('')}</div>
+  ${ITEMS[storeTab].length?ITEMS[storeTab].map(([p,n,c],i)=>{const x=i%2?201:18,y=284+Math.floor(i/2)*162;return `<div class="gl" style="${at(x,y,171,150)}border-radius:18px"></div><i style="${at(x+8,y+8,155,92)}border-radius:12px;background:rgba(255,255,255,.88)"></i>${IMG('store-'+p,'',n)}
+    ${T(x+12,y+108,n,'font:500 12px/1.2 Inter;opacity:.9')}${T(x+12,y+124,`${c} <span style="font:700 11px Inter;color:#ff95c3;margin-left:2px">♥</span>`,'font:700 14px/1.2 Inter')}
+    <button class="fbuy${S.owned.has(p)?' owned':''}" data-buy="${p}" data-p="${c}" aria-label="Buy ${n}" style="${at(x+129,y+108,32,32)}">${S.owned.has(p)?'✓':'+'}</button>`}).join(''):`${T(0,420,'New drops every Monday.','width:390px;text-align:center;font:500 14px Inter;opacity:.7')}`}
+  ${FTAB('room')}`)},
+  mount(el){const box=el.querySelector('.fg');
+    box.querySelector('.stabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;storeTab=b.dataset.tab;go('store',{same:1})};
+    box.onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||b.classList.contains('owned'))return;const p=+b.dataset.p;
+      if(S.credits<p)return toast('Not enough credits yet. Finish a to-do!');S.credits-=p;S.owned.add(b.dataset.buy);b.classList.add('owned');b.textContent='✓';box.querySelector('[data-cr]').textContent=S.credits;toast('Added to your room');placeHint()};
+    box.querySelector('[data-act=box]').onclick=e=>{e.stopPropagation();if(tasksDone()<3)return toast(`Finish ${3-tasksDone()} more to-do together to open it`);
+      const left=ITEMS.Furniture.filter(i=>!S.owned.has(i[0]));if(!left.length)return toast('You own everything!');
+      const w=left[Math.floor(Math.random()*left.length)];S.owned.add(w[0]);
+      el.insertAdjacentHTML('beforeend',`<div class="modal" data-close><div class="m"><h3>Surprise!</h3><img src="${FG}store-${w[0]}.webp" alt="" style="height:130px;object-fit:contain"><p>You both got a <b>${w[1]}</b> for the room.</p><button class="grad-btn" data-close>Lovely</button></div></div>`)}}};
+
+/* ---- Phonograph ---- */
+const WAVE=[[112,554,4],[119,546,19],[125,548,15],[132,549,14],[138,547,18],[145,550,11],[152,547,18],[158,551,10],[165,546,20],[171,549,15],[178,550,12],[185,545,22],[191,553,6],[198,546,19],[204,548,16],[211,550,12],[218,546,19],[224,551,10],[231,547,18],[237,550,12],[244,547,19],[251,548,16],[257,551,10],[264,545,22],[270,553,7],[277,547,18],[284,547,18],[290,550,11],[297,546,19],[303,552,8],[310,547,17],[317,549,13],[323,547,18],[330,548,16]];
+const PLAY='<svg viewBox="0 0 24 22" width="24" height="22"><path d="M3 1.5v19a1 1 0 0 0 1.5.9l17-9.5a1 1 0 0 0 0-1.8l-17-9.5A1 1 0 0 0 3 1.5z" fill="#fff"/></svg>';
+const PAUSE='<svg viewBox="0 0 24 22" width="24" height="22" fill="#fff"><rect x="5" y="2" width="5" height="18" rx="1.5"/><rect x="14" y="2" width="5" height="18" rx="1.5"/></svg>';
+V.phono={bg:'fgs',hint:'.fpp',html:()=>fg(`${IMG('phono-bg')}${FSB(26)}${FTOP('Phonograph','home',`<button class="gl" aria-label="More" style="${at(332,62,40,40)}border-radius:20px;background:rgba(182,183,183,.22)"></button>${T(342,70,'···','font:700 16px/1.2 Inter;pointer-events:none')}`)}
+  ${IMG('phono-record','fvinyl','Record with your photo')}${IMG('phono-arm','farm')}
+  <div class="gl" style="${at(18,470,354,118)}border-radius:22px;background:rgba(182,183,183,.18)"></div>${IMG('phono-thumb','','Rick')}
+  ${T(112,490,'Good night, my love','font:600 16px/1.2 Inter')}${T(112,514,'From Rick · 9:12 PM · New York','font:500 12px/1.2 Inter;opacity:.7')}
+  <div class="fwave">${WAVE.map(([x,y,h])=>`<i style="${at(x,y,3,h)}"></i>`).join('')}</div>${T(34,550,'<span data-pt>0:18</span> / 0:42','font:500 11px/1.2 Inter;opacity:.7')}
+  <button class="gl" data-act="replay" aria-label="Replay" style="${at(60,614,52,52)}border-radius:26px;background:rgba(182,183,183,.22);font:500 20px Inter;color:rgba(255,255,255,.9)">↺</button>
+  <button class="fpp" aria-label="Play" style="${at(161,606,68,68)}">${PLAY}</button>
+  <button class="gl flike" data-act="like" aria-label="Like" style="${at(278,614,52,52)}border-radius:26px;background:rgba(182,183,183,.22);font:500 20px Inter;color:#ff95c3">♥</button>
+  <button class="fleave" style="${at(18,700,354,48)}"><i></i><span>Hold to leave a message</span></button>
+  ${FTAB('room')}`),
+  mount(el){const box=el.querySelector('.fg'),v=box.querySelector('.fvinyl'),arm=box.querySelector('.farm'),pp=box.querySelector('.fpp'),bars=[...box.querySelectorAll('.fwave i')],pt=box.querySelector('[data-pt]');let on=false,pos=18,iv;
+    const paint=()=>{const n=Math.round(pos/42*bars.length);bars.forEach((b,i)=>b.classList.toggle('on',i<n));pt.textContent='0:'+String(Math.floor(pos)).padStart(2,'0')};paint();
+    const set=o=>{on=o;v.classList.toggle('on',o);arm.classList.toggle('on',o);pp.innerHTML=o?PAUSE:PLAY;pp.setAttribute('aria-label',o?'Pause':'Play');clearInterval(iv);
+      if(o)iv=setInterval(()=>{pos=Math.min(42,pos+.25);paint();if(pos>=42){pos=0;set(false);paint()}},250)};
+    pp.onclick=()=>set(!on);box.querySelector('[data-act=replay]').onclick=()=>{pos=0;paint();set(true)};
+    box.querySelector('[data-act=like]').onclick=e=>{const b=e.currentTarget;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');toast('Rick will see you loved it')};
+    const L=box.querySelector('.fleave'),Ls=L.querySelector('span');let t0=0;
+    L.onpointerdown=e=>{L.setPointerCapture(e.pointerId);t0=Date.now();L.classList.add('rec');Ls.textContent='Recording… let go to send'};
+    L.onpointerup=L.onpointercancel=()=>{if(!t0)return;L.classList.remove('rec');Ls.textContent='Hold to leave a message';t0=0;toast('Left on Rick’s phonograph')};
+    el._cleanup=()=>clearInterval(iv)}};
+
+/* ---- Fridge: every sticker is its own layer, drag to rearrange, double-tap a photo for the album ---- */
+const STK=['s_ticket','s_photo2','s_magnet','s_apple2','s_photo1','s_apple','s_recipe','s_pan','s_pasta','s_pizza','s_polaroid','s_star'];
+const STK_TOP=['s_gray','s_teal'];
+const PHOTO_OF={s_photo1:'fg/fridge-s_photo1',s_photo2:'fg/fridge-s_photo2',s_polaroid:'fg/fridge-s_polaroid'};
+S.stk=S.stk||{};
+const stkHTML=k=>{const[x,y,w,h]=POS['fridge-'+k],o=S.stk[k]||[0,0];return `<img class="L stk${PHOTO_OF[k]?' ph':''}" data-k="${k}" src="${FG}fridge-${k}.webp" alt="" draggable="false" style="${at(x+o[0],y+o[1],w,h)}">`};
+V.fridge={bg:'fgs light',hint:'.stk.ph',html:()=>fg(`${IMG('fridge-base')}
+  ${STK.map(stkHTML).join('')}${S.magnet?`<img class="L stk" data-k="bear" src="${A}bear.webp" alt="Bear magnet" draggable="false" style="${at(200+(S.stk.bear||[0,0])[0],560+(S.stk.bear||[0,0])[1],70,70)}">`:''}
+  ${IMG('fridge-handle')}${STK_TOP.map(stkHTML).join('')}
+  ${IMG('fridge-back')}<button data-go="room" aria-label="Back" style="${at(18,38,44,44)}"></button>`),
+  mount(el){const box=el.querySelector('.fg');let drag=null,ox,oy,moved=0,last=0,lastK='';
+    box.onpointerdown=e=>{const m=e.target.closest('.stk');if(!m)return;drag=m;moved=0;m.setPointerCapture(e.pointerId);ox=e.clientX;oy=e.clientY;m.classList.add('lift')};
+    box.onpointermove=e=>{if(!drag)return;const k=box.getBoundingClientRect().width/390,dx=(e.clientX-ox)/k,dy=(e.clientY-oy)/k;moved+=Math.abs(dx)+Math.abs(dy);
+      drag.style.left=parseFloat(drag.style.left)+dx+'px';drag.style.top=parseFloat(drag.style.top)+dy+'px';ox=e.clientX;oy=e.clientY;
+      const key=drag.dataset.k,o=S.stk[key]||[0,0];S.stk[key]=[o[0]+dx,o[1]+dy]};
+    box.onpointerup=box.onpointercancel=()=>{if(!drag)return;const m=drag;drag=null;m.classList.remove('lift');if(moved>6)return;
+      const k=m.dataset.k,now=Date.now();if(PHOTO_OF[k]&&k===lastK&&now-last<350){S.photo=PHOTO_OF[k];go('photo')}last=now;lastK=k}}};
+
+/* ---- Album ---- */
+const ALB=['a1','a8','a0','a3','a4','a7','a6','a5','a2'];
+V.album={bg:'fgs light',html:()=>fg(`${IMG('album-base')}
+  ${ALB.map(k=>{const[x,y,w,h]=POS['album-'+k];return `<button class="fpic" data-photo="fg/album-${k}" aria-label="Open photo" style="${at(x,y,w,h)}"><img class="L" src="${FG}album-${k}.webp" alt="" draggable="false" style="left:0;top:0;width:100%;height:100%"></button>`}).join('')}
+  ${IMG('album-edit')}${IMG('album-back')}<button data-go="home" aria-label="Back" style="${at(15,36,40,40)}"></button>
+  ${IMG('album-upload')}<button class="fupl" aria-label="Upload a photo" style="${at(...POS['album-upload'])}border-radius:50%"></button>`),
+  mount(el){const box=el.querySelector('.fg');box.onclick=e=>{const p=e.target.closest('[data-photo]');if(p){S.photo=p.dataset.photo;go('photo')}};
+    box.querySelector('.fupl').onclick=e=>{e.stopPropagation();toast('Uploaded, Rick will see it too')}}};
 
 /* ============ router ============ */
 const app=document.getElementById('app'), qs=new URLSearchParams(location.search);

@@ -79,6 +79,7 @@
 
 /* large screens: wider reading column, bigger phones */
 .shell{max-width:2200px;grid-template-columns:clamp(180px,11vw,240px) minmax(0,1fr);gap:clamp(40px,4.5vw,96px);padding-inline:clamp(16px,2.5vw,48px)}
+@media (max-width:960px){.shell{grid-template-columns:minmax(0,1fr)}}
 main section{max-width:none}
 main section>p,.lead{max-width:72ch}
 @media (min-width:1500px){main section>p{font-size:19px}.iter-notes li{font-size:18px}}
@@ -102,6 +103,50 @@ main section>p,.lead{max-width:72ch}
 .feat h3{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.02em}
 @media (max-width:860px){.feat{grid-template-columns:minmax(0,1fr);justify-items:center;gap:28px}.feat .txt{width:100%}}
 .feat .ci-row img{width:clamp(150px,11vw,210px)}
+/* features #1 + #3: one swipeable strip, problem card then its steps */
+.strip-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:8px}
+.strip-head p{margin:0;color:var(--dim)}
+.strip-nav{display:flex;align-items:center;gap:8px;flex:none}
+.strip-count{font:600 13px var(--f-display);color:var(--dim);margin-right:6px;font-variant-numeric:tabular-nums}
+.sbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font:500 24px/1 var(--f-display);color:var(--ink);cursor:pointer}
+.sbtn:hover{border-color:var(--brand);color:var(--brand)}.sbtn:disabled{opacity:.35;cursor:default}
+.strip{list-style:none;margin:20px 0 0;padding:4px 2px 28px;display:flex;gap:clamp(20px,2.4vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:2px;scrollbar-width:thin;cursor:grab;--sw:max(240px,min(clamp(260px,24vw,360px),calc((100vh - 240px) * .4615)))}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}.strip.drag *{pointer-events:none}
+.strip>li{scroll-snap-align:start;flex:none;width:var(--sw);display:flex;flex-direction:column;gap:16px}
+.strip .step img{width:100%;aspect-ratio:390/845;object-fit:cover;border-radius:clamp(26px,2.6vw,40px);box-shadow:0 24px 48px -18px rgba(46,36,90,.35);display:block;user-select:none;-webkit-user-drag:none}
+.strip .step div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:4px}
+.strip .step .num{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#8177E0,#FF95C3);color:#fff;font:600 14px/30px var(--f-display);text-align:center}
+.strip .step b{font:600 19px/1.25 var(--f-display)}
+.strip .step div>span:last-child{font-size:15px;line-height:1.45;color:var(--dim)}
+.strip .prob{aspect-ratio:390/845;box-sizing:border-box;padding:clamp(24px,2.4vw,36px);border-radius:clamp(26px,2.6vw,40px);background:#F1EFEA;justify-content:space-between}
+.strip .prob .tag{background:none;padding:0;border:0;font:600 12px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:#C2410C}
+.strip .prob h4{font:700 clamp(26px,2.4vw,34px)/1.12 var(--f-display);letter-spacing:-.02em;margin:0}
+.strip .prob blockquote{margin:0;font-size:16px;line-height:1.5}
+.strip .prob blockquote span::before{content:"“"}.strip .prob blockquote span::after{content:"”"}
+.strip .prob cite{display:block;margin-top:8px;font:500 13px var(--f-display);font-style:normal;color:var(--dim)}
+.strip .prob .go{font:600 15px var(--f-display);color:var(--brand)}
+@media (max-width:640px){.strip{--sw:78vw}.strip-head{flex-direction:column;align-items:flex-start}}
+/* key feature #2: the loop, then annotated screens */
+.f2 .loop{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.f2 .loop li{position:relative;background:var(--surface);border:1px solid var(--brand-soft);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:8px}
+.f2 .loop li:last-child{background:#F1EEFB}
+.f2 .loop li+li::before{content:"→";position:absolute;left:-10px;top:50%;transform:translate(-50%,-50%);color:var(--brand)}
+.f2 .loop b{font:600 18px/1.25 var(--f-display)}
+.f2 .loop li>span:not(.n){font-size:15px;line-height:1.45;color:var(--dim)}
+.f2 .n{display:inline-block;width:26px;height:26px;flex:none;border-radius:50%;background:linear-gradient(135deg,#8177E0,#FF95C3);color:#fff;font:600 13px/26px var(--f-display);text-align:center;font-style:normal}
+.f2 .loop-note{font-size:15px;color:var(--brand);margin:0}
+.f2 h4{font:600 clamp(22px,2.2vw,28px)/1.2 var(--f-display);letter-spacing:-.01em;margin:48px 0 8px}
+.annot{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.annot .notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.annot .notes li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--brand-soft);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.45;color:var(--dim)}
+.annot .notes b{display:block;font:600 16px/1.3 var(--f-display);color:var(--ink);margin-bottom:2px}
+.annot figure{margin:0;width:clamp(220px,17vw,300px)}
+.annot .shot{position:relative}
+.annot figure img{display:block;width:100%;border-radius:28px;box-shadow:0 24px 48px -16px rgba(46,36,90,.28)}
+.annot figure i.n{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.annot figcaption{text-align:center;font:500 14px var(--f-display);color:var(--dim);margin-top:14px}
+@media (max-width:1100px){.annot{grid-template-columns:repeat(2,minmax(0,1fr))}.annot .notes{grid-column:1/-1;order:3}.annot figure{width:100%;max-width:300px;justify-self:center}}
+@media (max-width:860px){.f2 .loop{grid-template-columns:repeat(2,minmax(0,1fr))}.f2 .loop li+li::before{display:none}}
 /* design iteration: the 2026 phone, with the 2024 original revealed under your cursor */
 .iter-tabs{display:flex;gap:8px;flex-wrap:wrap}
 .iter-tabs button{font:600 14px var(--f-display);padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--dim);cursor:pointer;transition:all .2s}
@@ -295,42 +340,31 @@ main section>p,.lead{max-width:72ch}
     <section id="features" class="wide">
       <div class="stg"><span class="eyebrow" data-zh="关键功能决策">Key feature decisions</span></div>
       <h2 data-zh="三个功能，各回答一个困扰。">Three features, each answering one struggle.</h2>
-      <div class="feat">
-        <div class="device" id="fix1Phone"></div>
-        <div class="txt">
-          <span class="for" data-zh="关键功能 #1 · 对应缺少陪伴">Key feature #1 · for lack of company</span>
-          <h3 data-zh="吵架之前，先和 AI 说。">Talk to the AI before you fight.</h3>
-          <p data-zh="两个 AI 朋友 <b>ELVO</b> 和 <b>VELO</b>，在对方不在时接住你的情绪。吵架模式里，它们各站一边。悬停查看。">Two AI friends, <b>ELVO</b> and <b>VELO</b>, catch your feelings when your partner can’t. In Argue mode they take both sides. Hover a pin.</p>
-          <div class="pins" data-phone="fix1Phone">
-            <button class="pin" data-shot="lovelink-chat"><em>1</em><div data-zh="<b>聊天里的 SOS</b>情绪上头时一键求助：建议、吵架模式，或改发语音。"><b>SOS in any chat</b>One tap when emotions run high: advice, Argue mode, or a voice message instead.</div></button>
-            <button class="pin" data-shot="lovelink-ai"><em>2</em><div data-zh="<b>有人在听</b>对方不在线时，AI 朋友像朋友一样回应你。"><b>Someone who listens</b>When your partner is offline, an AI friend answers like a friend would.</div></button>
-            <button class="pin" data-shot="lovelink-aipk"><em>3</em><div data-zh="<b>吵架模式</b>先说给 AI 听。一个站你这边，一个帮你理解对方。"><b>Argue mode</b>Say it to the AI first. One friend takes your side, the other explains theirs.</div></button>
-          </div>
-        </div>
+      <div class="strip-wrap">
+        <div class="strip-head"><p data-zh="左右滑动：先看问题，再看一步步的解决办法。">Swipe through: each problem, then the steps that solve it.</p>
+          <div class="strip-nav"><span class="strip-count">1 / 8</span><button type="button" class="sbtn" data-dir="-1" aria-label="Previous">‹</button><button type="button" class="sbtn" data-dir="1" aria-label="Next">›</button></div></div>
+        <ol class="strip" tabindex="0" aria-label="Problems and solution steps"><li class="prob"><span class="tag" data-zh="问题 1 · 缺少陪伴">Problem 1 · Lack of company</span><h4 data-zh="想对方的时候，得不到即时回应。">No instant response when you miss each other.</h4><blockquote><span data-zh="我们都很想对方，但线上联系永远比不上在一起。">We both missed each other, but virtual contact was never as good as being together.</span><cite data-zh="Tomas，26 岁，异地 2 年">Tomas, 26, two years long-distance</cite></blockquote><span class="go" data-zh="3 步解决 →">3 steps to solve it →</span></li><li class="step"><img src="images/lovelink/lovelink-s-chat.webp" alt="Chat with the SOS menu open: Help and Advice, Argue mode, Voice message mode" loading="lazy"><div><span class="num">1</span><b data-zh="聊天里的 SOS">SOS in any chat</b><span data-zh="情绪上头时一键求助：建议、吵架模式，或改发语音。">One tap when emotions run high: advice, Argue mode, or a voice message instead.</span></div></li><li class="step"><img src="images/lovelink/lovelink-s-ai.webp" alt="AI Friend screen: ELVO says I am listening" loading="lazy"><div><span class="num">2</span><b data-zh="有人在听">Someone who listens</b><span data-zh="对方不在线时，AI 朋友像朋友一样回应你。">When your partner is offline, an AI friend answers like a friend would.</span></div></li><li class="step"><img src="images/lovelink/lovelink-s-argue.webp" alt="Argue mode: ELVO and VELO each take a side on a forgotten birthday" loading="lazy"><div><span class="num">3</span><b data-zh="吵架模式">Argue mode</b><span data-zh="先说给 AI 听。一个站你这边，一个帮你理解对方。">Say it to the AI first. One friend takes your side, the other explains theirs.</span></div></li><li class="prob"><span class="tag" data-zh="问题 2 · 沟通断裂与安全感">Problem 2 · Broken communication &amp; security</span><h4 data-zh="时差打断联系，沉默变成焦虑。">Time zones break contact, and silence turns into worry.</h4><blockquote><span data-zh="最常有的感觉是焦虑。失联的时候，我担心对方会喜欢上别人。">The most frequent feeling is anxiety. I worry the other person will fall for someone else when we lose contact.</span><cite data-zh="Inna，24 岁，正在异地">Inna, 24, long-distance now</cite></blockquote><span class="go" data-zh="3 步解决 →">3 steps to solve it →</span></li><li class="step"><img src="images/lovelink/lovelink-s-link.webp" alt="Link your love: enter your partner’s LoveLink ID" loading="lazy"><div><span class="num">4</span><b data-zh="绑定一次">Pair once</b><span data-zh="输入对方的 LoveLink ID，两个空间就连起来了。">Enter your partner’s LoveLink ID and your spaces connect.</span></div></li><li class="step"><img src="images/lovelink/lovelink-s-home.webp" alt="Home: days until you meet, their local time, both to-do lists and a 24-hour status" loading="lazy"><div><span class="num">5</span><b data-zh="状态一目了然">Status at a glance</b><span data-zh="见面倒计时、对方当地时间、两人的待办和 24 小时状态。">Reunion countdown, their local time, both to-do lists and a 24-hour status.</span></div></li><li class="step"><img src="images/lovelink/lovelink-s-phono.webp" alt="Phonograph: play Rick’s voice message or hold to leave one" loading="lazy"><div><span class="num">6</span><b data-zh="错过电话的留声机">A phonograph for missed calls</b><span data-zh="留一段语音，对方醒来就能听。">Leave a voice message they can play when they wake up.</span></div></li></ol>
       </div>
-      <div class="feat">
+      <div class="feat f2">
         <div class="txt" style="grid-column:1/-1">
-          <span class="for" data-zh="关键功能 #2 · 对应缺少共同回忆">Key feature #2 · for no shared memories</span>
+          <span class="for" data-zh="问题 3 · 缺少共同回忆">Problem 3 · No shared memories</span>
           <h3 data-zh="把想象中的家，一起装出来。">Build the home you imagine, together.</h3>
-          <p data-zh="一起布置的共享卧室。完成待办赚积分，积分开家具盲盒，冰箱里能看到两边今晚吃什么。">A shared bedroom you decorate as a pair. To-dos earn credits, credits open furniture mystery boxes, and the fridge shows what’s for dinner on both sides.</p>
-          <div class="ci-row" style="justify-content:flex-start">
-            <figure><img src="images/lovelink/lovelink-room.webp" alt="Design Room: a 3D bedroom with wall colour, floor and bed options" loading="lazy"><figcaption data-zh="1. 设计房间">1. Design the room</figcaption></figure>
-            <figure><img src="images/lovelink/lovelink-store.webp" alt="Store with a mystery box banner and furniture priced in credits" loading="lazy"><figcaption data-zh="2. 花积分">2. Spend credits</figcaption></figure>
-            <figure><img src="images/lovelink/lovelink-fridge.webp" alt="Shared fridge door with photos, notes and recipe stickers" loading="lazy"><figcaption data-zh="3. 共享冰箱">3. Share the fridge</figcaption></figure>
-            <figure><img src="images/lovelink/lovelink-album.webp" alt="Shared album: a wall of the couple's photos and places" loading="lazy"><figcaption data-zh="4. 钉一段回忆">4. Pin a memory</figcaption></figure>
+          <p data-zh="异地让情侣没有什么能一起做的事。Room 给两人一个共享空间：完成待办赚积分，积分用来布置一间两人实时一起设计的卧室，冰箱和相册把一起做过的事留下来。">Distance leaves couples with nothing to do together. The Room gives them one shared space: to-dos earn credits, credits furnish a bedroom they design live, and the fridge and album keep what they did.</p>
+          <ol class="loop"><li><span class="n">1</span><b data-zh="一起完成待办">Do to-dos together</b><span data-zh="完成共同的待办，赚积分。">Finish shared to-dos to earn credits.</span></li><li><span class="n">2</span><b data-zh="花积分">Spend credits</b><span data-zh="买家具；一起完成 3 个待办还能开一个盲盒。">Buy furniture, or open a mystery box after 3 to-dos.</span></li><li><span class="n">3</span><b data-zh="实时一起设计房间">Design the room live</b><span data-zh="两个人同时编辑同一间卧室，再一起确认。">Both edit one bedroom at the same time, then confirm together.</span></li><li><span class="n">4</span><b data-zh="留住回忆">Keep the memories</b><span data-zh="在冰箱上贴照片和票根，往共享相册里加照片。">Stick photos and tickets on the fridge; add photos to a shared album.</span></li></ol>
+          <p class="loop-note" data-zh="↺ 新的回忆让两人有更多想一起做的事，循环又开始了。">↺ New memories give couples more to plan, so the loop starts again.</p>
+          <h4 data-zh="先赚积分，再一起布置。">Earn it, then build it together.</h4>
+          <div class="annot">
+            <ul class="notes"><li><span class="n">1</span><div><b data-zh="赚到的积分">Credits you earned</b><span data-zh="每完成一个共同待办，余额就会增加。">Every shared to-do adds credits to this balance.</span></div></li><li><span class="n">2</span><div><b data-zh="盲盒">Mystery box</b><span data-zh="一起完成 3 个待办就能打开一个。">Finish 3 to-dos together to open one.</span></div></li><li><span class="n">3</span><div><b data-zh="用积分标价">Priced in credits</b><span data-zh="家具、装饰、灯具和墙纸。">Furniture, decor, lights and wallpaper.</span></div></li></ul>
+            <figure><div class="shot"><img src="images/lovelink/lovelink-f2-store.webp" alt="Store: credit balance, a mystery box unlocked by 3 shared to-dos, and furniture priced in credits" loading="lazy"><i class="n" style="--x:83%;--y:9.6%">1</i><i class="n" style="--x:31%;--y:20.1%">2</i><i class="n" style="--x:88%;--y:47.8%">3</i></div><figcaption data-zh="商店">Store</figcaption></figure>
+            <figure><div class="shot"><img src="images/lovelink/lovelink-f2-room.webp" alt="Design Room: a 3D bedroom both partners edit live, with wall, floor and bed choices and a Complete together button" loading="lazy"><i class="n" style="--x:83%;--y:9.7%">4</i><i class="n" style="--x:26%;--y:38.5%">5</i><i class="n" style="--x:77%;--y:49.1%">6</i><i class="n" style="--x:50%;--y:85.6%">7</i></div><figcaption data-zh="房间">Room</figcaption></figure>
+            <ul class="notes"><li><span class="n">4</span><div><b data-zh="两人都在房间里">Both in the room</b><span data-zh="Live 表示对方也在。">Live shows when your partner is here too.</span></div></li><li><span class="n">5</span><div><b data-zh="看到对方在改什么">See their edits</b><span data-zh="「Rick is editing…」实时显示对方的改动。">“Rick is editing…” shows changes as they happen.</span></div></li><li><span class="n">6</span><div><b data-zh="三项选择">Three choices</b><span data-zh="墙色、地板和床，两人一起挑。">Wall colour, floor and bed, each picked together.</span></div></li><li><span class="n">7</span><div><b data-zh="一起完成">Complete together</b><span data-zh="两人都确认后，房间才保存。">The room saves when you both confirm.</span></div></li></ul>
           </div>
-        </div>
-      </div>
-      <div class="feat">
-        <div class="device" id="fix3Phone"></div>
-        <div class="txt">
-          <span class="for" data-zh="关键功能 #3 · 对应沟通断裂与安全感">Key feature #3 · for broken communication &amp; security</span>
-          <h3 data-zh="一眼看到彼此。">See each other at a glance.</h3>
-          <p data-zh="首页回答大家最常问的三个问题：对方在哪？还好吗？什么时候见面？">Home answers the three questions people asked most: where are they, are they okay, and when do we meet?</p>
-          <div class="pins" data-phone="fix3Phone">
-            <button class="pin" data-shot="lovelink-link"><em>1</em><div data-zh="<b>绑定一次</b>输入对方的 LoveLink ID，两个空间就连起来了。"><b>Pair once</b>Enter your partner’s LoveLink ID and your spaces connect.</div></button>
-            <button class="pin" data-shot="lovelink-home"><em>2</em><div data-zh="<b>状态一目了然</b>见面倒计时、对方当地时间、两人的待办和 24 小时状态。"><b>Status at a glance</b>Reunion countdown, their local time, both to-do lists and a 24-hour status.</div></button>
-            <button class="pin" data-shot="lovelink-phono"><em>3</em><div data-zh="<b>错过电话的留声机</b>留一段语音，对方醒来就能听。"><b>A phonograph for missed calls</b>Leave a voice message they can play when they wake up.</div></button>
+          <h4 data-zh="把一起做过的事留下来。">Keep what you did together.</h4>
+          <div class="annot">
+            <ul class="notes"><li><span class="n">1</span><div><b data-zh="回忆墙">A memory wall</b><span data-zh="冰箱门是共享的：两人看到的是同一扇。">The fridge door is shared: you both see the same one.</span></div></li><li><span class="n">2</span><div><b data-zh="票根和磁贴">Tickets and magnets</b><span data-zh="看完电影，贴一张电影票。">Stick a film ticket after a movie night.</span></div></li><li><span class="n">3</span><div><b data-zh="菜谱也是贴纸">Recipes as stickers</b><span data-zh="做过的菜也成为墙上的一部分。">What you cooked becomes part of the wall.</span></div></li></ul>
+            <figure><div class="shot"><img src="images/lovelink/lovelink-f2-fridge.webp" alt="Shared fridge door covered in photos, film tickets, magnets and recipe stickers" loading="lazy"><i class="n" style="--x:42%;--y:16%">1</i><i class="n" style="--x:53%;--y:47.7%">2</i><i class="n" style="--x:47.5%;--y:63.2%">3</i></div><figcaption data-zh="共享冰箱">Shared fridge</figcaption></figure>
+            <figure><div class="shot"><img src="images/lovelink/lovelink-f2-album.webp" alt="Shared album: one wall of photos from both partners, with an upload button" loading="lazy"><i class="n" style="--x:84%;--y:28.4%">4</i><i class="n" style="--x:49.2%;--y:85.1%">5</i></div><figcaption data-zh="共享相册">Shared album</figcaption></figure>
+            <ul class="notes"><li><span class="n">4</span><div><b data-zh="一个共享相册">One shared album</b><span data-zh="两人手机里的照片放在同一面墙上。">Photos from both phones on one wall.</span></div></li><li><span class="n">5</span><div><b data-zh="加照片">Add a photo</b><span data-zh="用底部的按钮上传。">Upload from the button at the bottom.</span></div></li></ul>
           </div>
         </div>
       </div>
@@ -393,6 +427,17 @@ document.querySelectorAll(".pins").forEach(box=>{
   pins.forEach(p=>{const go=()=>{ph.pause();ph.goto(p.dataset.shot)};p.addEventListener("mouseenter",go);p.addEventListener("focus",go);p.addEventListener("click",go)});
   box.addEventListener("mouseleave",()=>ph.play());
 });
+// features strip: buttons, counter and mouse drag (touch and trackpads scroll natively)
+{const st=document.querySelector(".strip");if(st){const items=[...st.children],cnt=document.querySelector(".strip-count"),btns=[...document.querySelectorAll(".sbtn")];
+  const idx=()=>{const x=st.scrollLeft;let k=0;items.forEach((li,i)=>{if(li.offsetLeft-st.offsetLeft<=x+8)k=i});return k};
+  const upd=()=>{const k=idx();cnt.textContent=(k+1)+" / "+items.length;btns[0].disabled=st.scrollLeft<4;btns[1].disabled=st.scrollLeft+st.clientWidth>=st.scrollWidth-4};
+  btns.forEach(b=>b.onclick=()=>{const k=Math.max(0,Math.min(items.length-1,idx()+ +b.dataset.dir));st.scrollTo({left:items[k].offsetLeft-st.offsetLeft,behavior:"smooth"})});
+  st.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});upd();
+  st.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();btns[e.key==="ArrowRight"?1:0].click()}});
+  let x0=null,s0=0,moved=0;st.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;x0=e.clientX;s0=st.scrollLeft;moved=0});
+  addEventListener("pointermove",e=>{if(x0===null)return;const d=e.clientX-x0;moved=Math.abs(d);if(moved>4){st.classList.add("drag");st.scrollLeft=s0-d}});
+  addEventListener("pointerup",()=>{if(x0===null)return;x0=null;if(st.classList.contains("drag")){st.classList.remove("drag");const k=idx(),li=items[k],next=items[Math.min(k+1,items.length-1)];
+    const off=st.scrollLeft-(li.offsetLeft-st.offsetLeft);st.scrollTo({left:(off>li.offsetWidth/2?next:li).offsetLeft-st.offsetLeft,behavior:"smooth"})}})}}
 // final look: walkthrough steps drive the embedded prototype
 {const f=document.getElementById("proto"),ps=[...document.querySelectorAll(".walk-list .pin")];
 ps.forEach(p=>p.onclick=()=>{f.contentWindow.postMessage({go:p.dataset.go},location.origin);ps.forEach(q=>q.classList.toggle("on",q===p))})}
