@@ -19,7 +19,7 @@ const G_FIELDS="places.id,places.displayName,places.shortFormattedAddress,places
 const hasFix=()=>!!(LIVE.pt||U.loc);
 const areaName=()=>!FOODY_PLACES_KEY?"Downtown Brooklyn":U.place?U.place.name:hasFix()?"Current location":"Downtown Brooklyn";
 fromWhere=()=>!FOODY_PLACES_KEY?"Downtown Brooklyn":U.place?U.place.name:hasFix()?"you":"Downtown Brooklyn";
-youLabel=()=>U.place?"start":"you";
+youLabel=()=>U.place?"start":hasFix()?"you":"370 Jay St";
 /* 没有 Google key（如网站上的演示版）时用不了外地数据：离得远就固定在 Downtown Brooklyn */
 const nearLocal=o=>LOCAL.places.some(p=>p.lat!=null&&distM(o,p)<=FAR_M);
 mapOrigin=function(){const o=U.place||LIVE.pt||U.loc||JAY;return FOODY_PLACES_KEY||nearLocal(o)?{lat:o.lat,lng:o.lng}:{lat:JAY.lat,lng:JAY.lng}};

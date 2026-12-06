@@ -133,3 +133,16 @@ body.settled .stg>*{animation:none}
 /* 演示按钮只给测试账号 */
 body:not(.tester) .demo{display:none!important}
 .ts-row .ts-x{margin-left:auto}
+/* 选店卡片的半屏详情 */
+.dt-photos:not(.gallery){display:none}
+.dt-photos.gallery{margin:0 0 4px}
+.dt-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dt-head h3{text-wrap:balance}
+.dt-meta{font-size:14px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.dt-meta b{color:var(--ink)}
+.dt-tip{font-size:14px;margin-top:10px}
+.dt-menu{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dt-menu span{background:var(--red-soft);border-radius:12px;padding:5px 10px;font-size:13px;font-weight:600}
+.dt-eat{width:100%;margin-top:18px;height:52px}
+.gmyou{white-space:nowrap}
+.dt-meta .livedot{margin-left:2px}
