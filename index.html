@@ -610,7 +610,8 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
   const wide = matchMedia('(min-width: 900px) and (hover: hover)');
   const wrap = $('#hwrap'), track = $('.track');
   let dist = 0;
-  function slide() { if (wide.matches) track.style.transform = `translate3d(${-Math.min(Math.max(scrollY - wrap.offsetTop, 0), dist)}px, 0, 0)`; }
+  let over = 0, overT; // rubber band past either end, in px
+  function slide() { if (wide.matches) track.style.transform = `translate3d(${-Math.min(Math.max(scrollY - wrap.offsetTop, 0), dist) - over}px, 0, 0)`; }
   function layout() {
     if (wide.matches) { dist = Math.max(0, track.offsetWidth - innerWidth); wrap.style.height = innerHeight + dist + 'px'; }
     else { dist = 0; wrap.style.height = ''; track.style.transform = ''; }
@@ -618,6 +619,17 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
   }
   addEventListener('scroll', slide, { passive: true });
   addEventListener('resize', layout);
+  // the track's width changes after load (fonts, language switch, signature cards): re-measure so the page ends where the track ends
+  new ResizeObserver(() => layout()).observe(track);
+  // pulling past the first or last screen stretches a little, then springs back
+  addEventListener('wheel', e => {
+    if (!wide.matches || reduced) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, max = document.documentElement.scrollHeight - innerHeight;
+    if (!((scrollY >= max - 1 && d > 0) || (scrollY <= 0 && d < 0))) return;
+    over = Math.max(-140, Math.min(140, over + d * .3 * (1 - Math.abs(over) / 140)));
+    track.style.transition = 'none'; slide(); clearTimeout(overT);
+    overT = setTimeout(() => { over = 0; track.style.transition = 'transform .6s cubic-bezier(.25, 1.5, .45, 1)'; slide(); setTimeout(() => { track.style.transition = ''; }, 650); }, 140);
+  }, { passive: true });
 
   /* ---------- snap: when scrolling stops, the nearest stop glides to the middle of the screen;
      project cards are a cover flow — the middle one full size, its neighbours a little smaller
