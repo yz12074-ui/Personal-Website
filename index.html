@@ -663,7 +663,7 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
   // (instant: html has scroll-behavior smooth, which restarts on every wheel tick and makes swipes crawl)
   addEventListener('wheel', e => { if (!window.lenis && wide.matches && Math.abs(e.deltaX) > Math.abs(e.deltaY)) scrollBy({ top: e.deltaX, behavior: 'instant' }); }, { passive: true });
   // in-page links (#work, #about…) jump to the section's place on the track
-  const go = id => { const t = id && id !== 'top' && document.getElementById(id); const y = t ? wrap.offsetTop + t.offsetLeft - 60 : 0; if (window.lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' }); };
+  const go = id => { const t = id && id !== 'top' && document.getElementById(id); const y = t ? wrap.offsetTop + t.offsetLeft - 60 : 0; clearTimeout(idle); if (window.lenis) lenis.scrollTo(y, { duration: 1.4, lock: true, force: true }); else scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' }); }; // lock: trackpad momentum and the snap can't cancel the trip
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || !wide.matches) return;
     e.preventDefault(); const id = a.getAttribute('href').slice(1); go(id); history.replaceState(null, '', '#' + id);
