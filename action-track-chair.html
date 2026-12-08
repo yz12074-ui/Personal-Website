@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action Track Chair — Amanda Zhang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="assets/case.css">
+<style>
+/* Action Track Chair: SOAR blue stage, white product shot. Everything else comes from case.css (same template as NuzzleBot). */
+:root{--brand:#2F5BD6;--brand-soft:#E3EAFB}
+:root[data-theme="dark"]{--brand-soft:#1E2A4D}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--brand-soft:#1E2A4D}}
+.stage{height:auto;background:#fff;border:1px solid var(--line)}
+.stage img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+.g{display:grid;gap:12px}
+.g.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.g.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.g.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.g.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.g figure:hover{transform:translateY(-4px)}
+.g img,.g video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--sunk)}
+.g .sq img{aspect-ratio:1}.g .wide img{aspect-ratio:4/3}
+.g figcaption{font:12px/1.4 var(--f-mono);color:var(--dim);padding:10px 12px;flex:1}
+.g figcaption b{color:var(--ink);font-weight:600}
+.pill{position:absolute;top:10px;left:10px;z-index:2;font:600 11px var(--f-mono);background:var(--ink);color:var(--bg);border-radius:99px;padding:3px 10px}
+.pill.ok{background:var(--honest);color:#fff}
+.diagram{margin:0;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.diagram img{display:block;width:100%}
+.needs{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45}
+.needs td,.needs th{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.needs th{font:600 11px var(--f-mono);color:var(--dim);letter-spacing:.06em}
+.needs td:first-child{font-weight:600;font-family:var(--f-display)}
+.g.c1{grid-template-columns:minmax(0,1fr)}.split.top{align-items:start}
+.roles{display:flex;flex-direction:column;gap:10px}
+.roles div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:15.5px;line-height:1.45;display:flex;flex-direction:column;gap:2px}
+.roles b{font-family:var(--f-display);font-size:18px}
+.roles .nx{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.roles .nx b{font:600 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.roles .note{margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.steps div{background:var(--ink);color:var(--bg);border-radius:14px;padding:16px 18px;font-size:15.5px;line-height:1.4}
+.steps b{display:block;font:600 13px var(--f-mono);margin-bottom:6px}
+.note{font:13px/1.5 var(--f-mono);color:var(--dim);border-left:3px solid var(--line);padding-left:14px;max-width:72ch}
+@media (max-width:760px){.steps,.g.c4,.g.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.g.c3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.g.c2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="toc">
+    <a class="home" href="index.html#playground" data-zh="← 实验">← Playground</a>
+    <button class="lang-toggle" type="button"><b>EN</b> / 中文</button>
+    <span class="meta" data-zh="目录">CONTENTS</span>
+    <nav id="toc">
+      <a href="#problem" data-zh="问题">Problem</a>
+      <a href="#needs" data-zh="需求">Needs</a>
+      <a href="#materials" data-zh="材料">Materials</a>
+      <a href="#prototype" data-zh="第一版">First prototype</a>
+      <a href="#changes" data-zh="改进">Changes</a>
+      <a href="#design" data-zh="最终设计">Final design</a>
+      <a href="#use" data-zh="用法">Use</a>
+      <a href="#mine" data-zh="下一步">Next step</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="toc-m"><a href="index.html#playground" data-zh="← 实验">← Playground</a><button class="lang-toggle" type="button"><b>EN</b> / 中文</button></div>
+
+    <section class="hero" id="top">
+      <div class="stage"><img src="images/action-track-chair/product.webp" alt="The Action Track Chair cushion: blue cover with two white air bladders and grey valves at the sides" data-zh-alt="Action Track Chair 座垫：蓝色外套，两侧是白色气囊和灰色气嘴"></div>
+      <div class="tags"><span class="tag" data-zh="辅助技术">Assistive technology</span><span class="tag" data-zh="无障碍设计">Accessibility design</span><span class="tag" data-zh="产品设计">Product design</span><span class="tag" data-zh="实物制作">Fabrication</span></div>
+      <h1><span class="star">✳</span><span data-zh="Action Track Chair">Action Track Chair</span></h1>
+      <p class="lead" data-zh="一块给履带轮椅徒步用的可充气坐垫。左右两个气囊，休息时给一侧充气，帮坐着的人换一下受力，减少压疮风险。">An inflatable seat cushion for Trackchair hikes. Two air bladders, left and right: inflate one at a rest stop to shift the rider’s weight and lower the risk of pressure injuries.</p>
+      <div class="info">
+        <div><span class="mono" data-zh="角色">Role</span><b class="title" data-zh="带领会议 · 产品设计">Led meetings · Product design</b><small data-zh="实物制作">Fabrication</small></div>
+        <div><span class="mono" data-zh="团队">Team</span><span data-zh="三人小组 · 合作方 SOAR Experiences">Team of 3 · partner SOAR Experiences</span></div>
+        <div><span class="mono" data-zh="时间">Timeline</span><span data-zh="2026 秋 · NYU">Fall 2026 · NYU</span></div>
+        <div><span class="mono" data-zh="链接">Links</span><a href="https://wp.nyu.edu/ap_classes_dat_f26/soar-project/" target="_blank" rel="noopener" data-zh="项目网站 ↗">Project site ↗</a></div>
+      </div>
+    </section>
+
+      <section id="problem" class="wide">
+    <h2 data-zh="问题">The problem</h2>
+    <div class="trio">
+      <div><b data-zh="坐太久">Long sits</b><span data-zh="压力停在同一处太久，加上滑动的剪切力，就会压疮。指南建议每 15–30 分钟换一次受力。">Load that stays in one place, plus sliding, causes pressure injuries. Guidelines say shift weight every 15–30 min.</span></div>
+      <div><b data-zh="轮椅倾斜不够">The chair can’t tilt enough</b><span data-zh="Trackchair 很稳，但倾斜角度不够做完整减压，所以座垫本身要帮忙换受力。">The Trackchair is stable but can’t tilt far enough for full relief, so the seat itself has to help.</span></div>
+      <div><b data-zh="没有通用款">No one-size-fits-all</b><span data-zh="徒步者从小孩到老人，身体状况各不相同，又热又出汗，风险更高。">Hikers range from kids to older adults, and heat and sweat add risk on long trails.</span></div>
+    </div>
+  </section>
+
+  <section id="needs" class="wide">
+    <h2 data-zh="从需求到设计">From needs to design</h2>
+    <table class="needs">
+      <tr><th data-zh="需求">NEED</th><th data-zh="我们的选择">OUR CHOICE</th><th data-zh="来源">WHERE WE LEARNED IT</th></tr>
+      <tr><td data-zh="每 30 分钟减压">Relief every 30 min</td><td data-zh="左右气囊，一侧充气就换受力">Left and right air bladders that shift weight</td><td data-zh="SOAR">SOAR</td></tr>
+      <tr><td data-zh="漏气也要安全">Safe if air leaks</td><td data-zh="气囊下方和中间垫泡沫">Foam under and between the bladders</td><td data-zh="SOAR 团队 + 访谈：他曾因气垫悄悄漏气得过压疮">SOAR team + hiker: a leaking air cushion once gave him a sore</td></tr>
+      <tr><td data-zh="稳，不能太高">Stable, not too high</td><td data-zh="低矮造型，泡沫大腿托，防滑底">Low profile, foam thigh supports, non-slip base</td><td data-zh="徒步者访谈">Hiker interview</td></tr>
+      <tr><td data-zh="适合不同的人">Fits many hikers</td><td data-zh="气量按每个人调整">Air level set per person</td><td data-zh="SOAR + 访谈">SOAR + interview</td></tr>
+      <tr><td data-zh="好清洗">Easy to clean</td><td data-zh="可拆洗、透气的外套">Removable, washable, breathable cover</td><td data-zh="SOAR 的 OT">SOAR’s OT</td></tr>
+      <tr><td data-zh="好充气">Easy to inflate</td><td data-zh="小型充电电泵，替代手泵">Small rechargeable pump, not a hand pump</td><td data-zh="访谈 + 测试">Interview + testing</td></tr>
+    </table>
+  </section>
+
+  <section id="materials" class="wide">
+    <h2 data-zh="材料：TPU 和泡沫">Materials: TPU and foam</h2>
+    <p data-zh="TPU 薄膜做气室：防水、有弹性，封好后不漏气，也好买。高密度泡沫做支撑层：够厚够硬，受力时不变形。">TPU film makes the air chamber: stretchy, waterproof, airtight once sealed, easy to buy. High-density foam is the support layer: dense enough to keep its shape under body weight.</p>
+    <div class="g c3">
+      <figure class="sq"><img src="images/action-track-chair/tpu-film.webp" alt="Sheer TPU film" data-zh-alt="半透明的 TPU 薄膜" loading="lazy"><figcaption><b>TPU film</b> · <span data-zh="气室">air chamber</span></figcaption></figure>
+      <figure class="sq"><img src="images/action-track-chair/foam.webp" alt="Rolled high-density foam" data-zh-alt="卷起的高密度泡沫" loading="lazy"><figcaption><b data-zh="高密度泡沫">High-density foam</b> · <span data-zh="支撑层">support</span></figcaption></figure>
+      <figure class="sq"><img src="images/action-track-chair/materials.webp" alt="Everything for the first prototype laid out: film, foam, mesh, pump, sealant" data-zh-alt="第一版原型的全部材料：薄膜、泡沫、网布、气泵、密封胶" loading="lazy"><figcaption><b data-zh="第一版材料">First-prototype kit</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="prototype" class="wide">
+    <h2 data-zh="第一版：封边、装气嘴、坐上去">First prototype: seal, valve, sit on it</h2>
+    <div class="g c4">
+      <figure><video src="images/action-track-chair/hand-pump.mp4" poster="images/action-track-chair/hand-pump-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Filling the chamber by hand pump"></video><figcaption><b data-zh="手动充气">Manual inflation</b> · <span data-zh="很麻烦">a hassle</span></figcaption></figure>
+      <figure><img src="images/action-track-chair/seal-flat.webp" alt="The first heat-sealed TPU chamber laid flat, with uneven edges" data-zh-alt="摊平的第一个热封 TPU 气室，边缘不齐" loading="lazy"><figcaption><b data-zh="封边">Sealing</b> · <span data-zh="温度很难控制">temperature was hard to control</span></figcaption></figure>
+      <figure><img src="images/action-track-chair/valve-hose.webp" alt="A flat valve glued into the chamber, hand-pump hose attached" data-zh-alt="粘在气室上的扁平气嘴，接着手泵软管" loading="lazy"><figcaption><b>1</b> · <span data-zh="粘上扁平气嘴，接泵">Glued-in flat valve</span></figcaption></figure>
+      <figure><img src="images/action-track-chair/sit-test.webp" alt="A team member sitting on the inflated chamber on a chair" data-zh-alt="组员坐在充好气的气室上" loading="lazy"><figcaption><b>2</b> · <span data-zh="组员坐上去，撑得住">A teammate sits on it. It holds.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="changes" class="wide">
+    <h2 data-zh="我们改了什么">What we changed</h2>
+    <div class="g c3">
+      <figure><span class="pill ok">after</span><video src="images/action-track-chair/inflate.mp4" poster="images/action-track-chair/inflate-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="An electric pump inflating one air bladder of the cushion"></video><figcaption><b data-zh="充电电泵">Electric pump</b> · <span data-zh="一按就充，快很多">press and it fills, much faster</span></figcaption></figure>
+      <figure><span class="pill ok">after</span><img src="images/action-track-chair/straightener.webp" alt="A hair straightener beside a neatly sealed TPU edge" data-zh-alt="直发夹板旁边是封得整齐的 TPU 边" loading="lazy"><figcaption><b data-zh="直发夹板封边">Hair straightener</b> · <span data-zh="取代熨斗，边更均匀">replaces the iron, even seal</span></figcaption></figure>
+      <figure><span class="pill ok">after</span><img src="images/action-track-chair/valve-closeup2.webp" alt="Close-up of the grey air valve fixed onto the TPU chamber" data-zh-alt="灰色气嘴固定在 TPU 气室上的特写" loading="lazy"><figcaption><b data-zh="专用胶">Repair adhesive</b> · <span data-zh="取代热熔胶，不再漏气">replaces hot glue, which leaked</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="design" class="wide">
+    <h2 data-zh="最终设计">Final design</h2>
+    <figure class="diagram"><img src="images/action-track-chair/exploded.webp" alt="Exploded view of the cushion: fabric cover, mesh wrap, foam frame, two air bladders, base foam; electric pump on a valve" data-zh-alt="座垫分解图：外套、网布、泡沫框、两个气囊、底层泡沫；电泵接在气嘴上" loading="lazy"></figure>
+    <div class="g c5">
+      <figure><img src="images/action-track-chair/seal-tape.webp" alt="Taped template for an L-shaped chamber" data-zh-alt="贴好胶带的 L 形气室模板" loading="lazy"><figcaption><b>1</b> · <span data-zh="贴边定位，封 L 形气室">Tape, then seal an L-shaped chamber</span></figcaption></figure>
+      <figure><img src="images/action-track-chair/foam-cut.webp" alt="Foam cut into a frame with two pockets" data-zh-alt="切成带两个凹槽的泡沫框" loading="lazy"><figcaption><b>2</b> · <span data-zh="切泡沫，粘成框">Cut and glue the foam frame</span></figcaption></figure>
+      <figure><img src="images/action-track-chair/bladders.webp" alt="Two finished air bladders side by side, each with a valve" data-zh-alt="并排的两个成品气囊，各带一个气嘴" loading="lazy"><figcaption><b>3</b> · <span data-zh="左右两个气囊">Left and right bladders</span></figcaption></figure>
+      <figure><img src="images/action-track-chair/foam-bladders.webp" alt="Bladders sitting in the foam frame" data-zh-alt="气囊放进泡沫框" loading="lazy"><figcaption><b>4</b> · <span data-zh="气囊放进泡沫框">Bladders into the frame</span></figcaption></figure>
+      <figure><img src="images/action-track-chair/mesh.webp" alt="A mesh layer wrapped over the stack" data-zh-alt="网布包住整叠" loading="lazy"><figcaption><b>5</b> · <span data-zh="网布包住，再套外套">Mesh wrap, then the cover</span></figcaption></figure>
+    </div>
+    <div class="g c2">
+      <figure class="wide"><img src="images/action-track-chair/final-side.webp" alt="Product render of the cushion at an angle, two air bladders at the sides" data-zh-alt="座垫产品渲染图，两侧各有一个气囊" loading="lazy" style="aspect-ratio:4/3"><figcaption><b data-zh="产品图">Product render</b></figcaption></figure>
+      <figure class="wide"><img src="images/action-track-chair/final-top.webp" alt="Finished blue cushion from above, valves on the two sides" data-zh-alt="成品蓝色座垫的俯视，两个气嘴在对角" loading="lazy" style="aspect-ratio:4/3"><figcaption><b data-zh="成品 · 俯视">Final prototype · top</b></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="use" class="wide">
+    <h2 data-zh="休息站怎么用">How to use it at a rest stop</h2>
+    <div class="steps">
+      <div><b>1 · Stop</b><span data-zh="在 30 分钟休息点停下 Trackchair">Park the Trackchair at the 30-minute break</span></div>
+      <div><b>2 · Inflate</b><span data-zh="电泵给一侧充气，髋部倾斜">Pump one side so the hips tilt</span></div>
+      <div><b>3 · Check</b><span data-zh="看气量，看人舒不舒服">Check the air level and the hiker</span></div>
+      <div><b>4 · Release</b><span data-zh="放气回平，继续走">Let the air out to level and drive on</span></div>
+    </div>
+  </section>
+
+  <section id="mine" class="wide">
+    <h2 data-zh="我做了什么，下一步">My part, and what’s next</h2>
+    <div class="split top">
+      <div class="roles">
+        <div><b data-zh="带领会议">Led the meetings</b><span data-zh="每两周一次的 SOAR 会议">Biweekly with SOAR</span></div>
+        <div><b data-zh="产品设计">Product design</b><span data-zh="从需求到气囊 + 泡沫的结构">From needs to the bladder-plus-foam structure</span></div>
+        <div><b data-zh="实物制作">Fabrication</b><span data-zh="封边、装气嘴、做泡沫框和外套">Sealing, valves, the foam frame and the cover</span></div>
+        <div class="nx"><b data-zh="下一步">Next</b><span data-zh="气嘴挪到离坐面更远的位置；找合适的使用者在真实路况下测试舒适、稳定、压力分布和耐用性；给 SOAR 写一份制作指南。">Move the valves away from the sitting area; test comfort, stability, pressure distribution and durability with suitable users on real trails; write SOAR a build guide.</span></div>
+        <p class="note" data-zh="这是设计概念和原型，不是医疗产品。我们没有医疗器械的保险和测试条件，原型只由组员坐过，没有给 SOAR 的参与者或有皮肤问题的人使用。">A design concept and prototype, not a medical product. We have no insurance or testing for medical devices; only teammates sat on it, never SOAR participants or anyone with a skin condition.</p>
+      </div>
+      <div class="g c1">
+        <figure class="wide"><img src="images/action-track-chair/team-call.webp" alt="Video call with our team and the SOAR team, everyone giving a thumbs up" data-zh-alt="我们小组和 SOAR 团队的视频会议，大家都比了大拇指" loading="lazy" style="aspect-ratio:auto"><figcaption><b data-zh="团队">Our team</b> · <span data-zh="和 SOAR 一起开会">on a call with SOAR</span></figcaption></figure>
+        <figure class="wide"><img src="images/action-track-chair/team-soar.webp" alt="SOAR hikers and volunteers waving beside two Trackchairs at Green Lakes State Park" data-zh-alt="SOAR 的徒步者和志愿者在 Green Lakes 州立公园，围在两台 Trackchair 旁挥手" loading="lazy" style="aspect-ratio:3/2;object-position:50% 100%"><figcaption><b>SOAR</b> · <span data-zh="Green Lakes 州立公园徒步">hike at Green Lakes State Park</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+    <footer>ACTION TRACK CHAIR · AMANDA ZHANG · NYU · 2026</footer>
+  </main>
+</div>
+
+<script src="assets/i18n.js"></script>
+<script>
+// Videos play only while on screen
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.3});
+document.querySelectorAll("video").forEach(v=>vio.observe(v));
+// Contents list follows the scroll
+const links=[...document.querySelectorAll("#toc a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)});
+</script>
+<script src="assets/motion.js"></script>
+</body>
+</html>
