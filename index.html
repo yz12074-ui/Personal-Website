@@ -393,6 +393,11 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
+<script>
+  window.SwarmBuildConfig = { root: '.intro', skipLabel: 'Skip', idleTimeout: 2500, mobileCursors: 3,
+    cursors: [{ name: 'Research', color: '#E8590C' }, { name: 'Interaction', color: '#2F6BFF' }, { name: 'Visual', color: '#0B7A66' }, { name: 'Copy', color: '#C99700' }] };
+</script>
+<script src="assets/swarm-build.js"></script>
 </head>
 <body>
 <nav class="pegs" aria-label="Main">
@@ -801,7 +806,7 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
   function openDoor() { clearPad(); door.hidden = false; door.classList.remove('out'); document.body.style.overflow = 'hidden'; }
   function closeDoor() { door.classList.add('out'); document.body.style.overflow = ''; setTimeout(() => { door.hidden = true; }, 500); }
   function arrive() {
-    if (reduced) return;
+    if (reduced || !sessionStorage.getItem('swarmbuild:played')) return; // the swarm builds the intro; the rest just shows
     document.querySelectorAll('.canvas > *').forEach((n, i) => n.style.setProperty('--i', i));
     document.querySelectorAll('.intro .ent').forEach((n, i) => n.style.setProperty('--i', i));
     document.documentElement.classList.add('arriving');
