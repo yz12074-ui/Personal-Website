@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doodle Planet — Amanda Zhang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="assets/case.css">
+<style>
+/* Doodle Planet: night-sky purple. Layout comes from case.css (same template as Action Track Chair). */
+:root{--brand:#4B3FC9;--brand-soft:#E7E4FB}
+:root[data-theme="dark"]{--brand-soft:#26224A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--brand-soft:#26224A}}
+.stage{height:auto;background:#1d1747}
+.stage video{display:block;width:100%;aspect-ratio:1280/652;object-fit:cover}
+.g{display:grid;gap:12px}
+.g.c1{grid-template-columns:minmax(0,1fr)}.g.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.g.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.g.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g+.g{margin-top:12px}
+.g figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column}
+.g img,.g video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#fff}
+.g .wide img,.g .wide video{aspect-ratio:1280/652}
+.g .tall img,.g .tall video{aspect-ratio:4/5;object-position:top;background:#f4efe6}
+.g.c2.short{grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc((100% - 24px) * 2 / 3 + 12px)}
+.g .fit img{aspect-ratio:auto;object-fit:contain}
+.g figcaption{font:12px/1.4 var(--f-mono);color:var(--dim);padding:10px 12px;flex:1}
+.g figcaption b{color:var(--ink);font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.pill{position:absolute;top:10px;left:10px;z-index:2;font:600 11px var(--f-mono);background:var(--ink);color:var(--bg);border-radius:99px;padding:3px 10px}
+.pill.ok{background:var(--brand);color:#fff}
+.note{font:13px/1.5 var(--f-mono);color:var(--dim);border-left:3px solid var(--line);padding-left:14px;max-width:72ch}
+.big{font:600 clamp(20px,2.4vw,28px)/1.3 var(--f-display);max-width:30ch;margin:4px 0 20px}
+@media (max-width:760px){.g.c3,.g.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.g.c2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="toc">
+    <a class="home" href="index.html#playground" data-zh="← 实验">← Playground</a>
+    <button class="lang-toggle" type="button"><b>EN</b> / 中文</button>
+    <span class="meta" data-zh="目录">CONTENTS</span>
+    <nav id="toc">
+      <a href="#how" data-zh="怎么玩">How it works</a>
+      <a href="#doodle" data-zh="照片变涂鸦">Photo → doodle</a>
+      <a href="#process" data-zh="设计过程">Design process</a>
+      <a href="#next" data-zh="下一步">Next</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="toc-m"><a href="index.html#playground" data-zh="← 实验">← Playground</a><button class="lang-toggle" type="button"><b>EN</b> / 中文</button></div>
+
+    <section class="hero" id="top">
+      <div class="stage"><video src="images/doodle-planet/land.mp4" poster="images/doodle-planet/land-poster.webp" muted loop playsinline autoplay preload="auto" aria-label="Flying into the hand-drawn town at night"></video></div>
+      <div class="tags"><span class="tag" data-zh="AI 生成图像">Generative AI</span><span class="tag" data-zh="LLM 智能体">LLM agents</span><span class="tag" data-zh="创意编程">Creative coding</span><span class="tag" data-zh="交互装置">Interactive installation</span></div>
+      <h1><span class="star">✳</span><span data-zh="Doodle Planet">Doodle Planet</span></h1>
+      <p class="lead" data-zh="上传一张照片，它被画成我的手绘风小居民，搬进一座小镇，和邻居走路、聊天、交朋友。">Upload a photo. It gets redrawn in my doodle style and moves into a little town, where it walks, chats and makes friends with the neighbors.</p>
+      <div class="info">
+        <div><span class="mono" data-zh="角色">Role</span><b class="title" data-zh="概念 · 代码 · AI 流程">Concept · code · AI pipeline</b><small data-zh="LoRA 用我自己的画训练">LoRA trained on my own drawings</small></div>
+        <div><span class="mono" data-zh="课程">Courses</span><span data-zh="A to Z（文字和智能体）· 创意图像生成（图像）">A to Z (text &amp; agents) · Creative Image Generation (images)</span></div>
+        <div><span class="mono" data-zh="时间">Timeline</span><span data-zh="2026 秋 · NYU ITP">Fall 2026 · NYU ITP</span></div>
+        <div><span class="mono" data-zh="工具">Tools</span><span>three.js · Ollama (gemma4) · ComfyUI · SDXL</span></div>
+      </div>
+    </section>
+
+    <section id="how" class="wide">
+      <h2 data-zh="怎么玩">How it works</h2>
+      <div class="g c3">
+        <figure class="tall"><span class="pill">1</span><video src="images/doodle-planet/move-in.mp4" poster="images/doodle-planet/move-in-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Filling in the move-in form and uploading a photo"></video><figcaption><b data-zh="搬进来">Move in</b> · <span data-zh="填几个问题，传一张照片">a few questions and a photo</span></figcaption></figure>
+        <figure class="tall"><span class="pill">2</span><video src="images/doodle-planet/profile.mp4" poster="images/doodle-planet/profile-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="The generated resident profile card"></video><figcaption><b data-zh="变成一个人">Become someone</b> · <span data-zh="gemma4 看照片和回答，写出名字和性格">gemma4 reads the photo and answers, writes a name and personality</span></figcaption></figure>
+        <figure class="tall"><span class="pill">3</span><img src="images/doodle-planet/residents.webp" alt="Residents page: doodle stickers, profiles and a world chat feed" data-zh-alt="居民页：涂鸦贴纸、资料和全镇聊天记录" loading="lazy"><figcaption><b data-zh="成为居民">Join the residents</b> · <span data-zh="照片被画成涂鸦贴纸">the photo becomes a doodle sticker</span></figcaption></figure>
+      </div>
+      <div class="g c1">
+        <figure class="wide"><span class="pill">4</span><video src="images/doodle-planet/chat.mp4" poster="images/doodle-planet/chat-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Residents meeting in town and chatting"></video><figcaption><b data-zh="在镇上生活">Live in town</b> · <span data-zh="碰到邻居就聊天，点开能听他们说什么">bump into neighbors and chat; click to listen in</span></figcaption></figure>
+      </div>
+      <div class="g c2 short">
+        <figure class="tall"><img src="images/doodle-planet/relationships.webp" alt="A relationship web between residents with affinity scores" data-zh-alt="居民之间的关系网和亲密度" loading="lazy"><figcaption><b data-zh="关系网">Relationships</b> · <span data-zh="每次见面都在变">change with every meeting</span></figcaption></figure>
+        <figure class="tall"><img src="images/doodle-planet/hostroom.webp" alt="The host room for editing residents and making two of them talk" data-zh-alt="主持人后台：改居民、让两个人对话" loading="lazy"><figcaption><b data-zh="主持后台">Host room</b> · <span data-zh="展览现场用">for the show floor</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="doodle" class="wide">
+      <h2 data-zh="照片变成我的涂鸦">Photo → my doodle style</h2>
+      <div class="g c3">
+        <figure><div class="pair"><img src="images/doodle-planet/cat2-photo.webp" alt="Photo of a tabby cat" data-zh-alt="虎斑猫照片" loading="lazy"><video src="images/doodle-planet/cat2-doodle.mp4" muted loop playsinline autoplay preload="auto" aria-label="The cat as a wiggling ink doodle"></video></div></figure>
+        <figure><div class="pair"><img src="images/doodle-planet/dog-photo.webp" alt="Photo of a white dog" data-zh-alt="白色小狗照片" loading="lazy"><video src="images/doodle-planet/dog-doodle.mp4" muted loop playsinline autoplay preload="auto" aria-label="The dog as a wiggling ink doodle"></video></div></figure>
+        <figure><div class="pair"><img src="images/doodle-planet/cat-photo.webp" alt="Photo of an orange cat" data-zh-alt="橘猫照片" loading="lazy"><video src="images/doodle-planet/cat-doodle.mp4" muted loop playsinline autoplay preload="auto" aria-label="The orange cat as a doodle that blinks"></video></div></figure>
+      </div>
+      <div class="g c2">
+        <figure class="fit"><img src="images/doodle-planet/site.webp" alt="The website: photo on the left with eye taps, doodle on the right" data-zh-alt="网站：左边是点了眼睛的照片，右边是涂鸦" loading="lazy"><figcaption><b data-zh="网站">The website</b> · <span data-zh="点一下眼睛，涂鸦就会眨眼">tap the eyes and the doodle blinks</span></figcaption></figure>
+        <figure class="fit"><img src="images/doodle-planet/pipeline.webp" alt="Pipeline: cut out, line art, style pass with SDXL and my LoRA, LineBoilWarp, DoodleBlink, GIF" data-zh-alt="流程：抠图、线稿、SDXL + 我的 LoRA、LineBoilWarp、DoodleBlink、GIF" loading="lazy"><figcaption><b data-zh="流程">Pipeline</b> · <span data-zh="绿色是我写的节点">green = my custom nodes</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="process" class="wide">
+      <h2 data-zh="设计过程">Design process</h2>
+      <div class="g c1">
+        <figure class="wide"><video src="images/doodle-planet/comfy.mp4" poster="images/doodle-planet/comfy-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Running the ComfyUI workflow: load a photo, mask the eyes, get a GIF"></video><figcaption><b data-zh="ComfyUI 工作流">ComfyUI workflow</b> · <span data-zh="放照片、圈眼睛、出 GIF">load a photo, mask the eyes, out comes a GIF</span></figcaption></figure>
+      </div>
+      <div class="g c2">
+        <figure class="fit"><img src="images/doodle-planet/dataset.webp" alt="Grid of 55 black-ink doodles used to train the LoRA" data-zh-alt="用来训练 LoRA 的 55 张黑色墨线涂鸦" loading="lazy"><figcaption><b data-zh="训练集">Training set</b> · <span data-zh="55 张我的墨线涂鸦">55 of my ink doodles</span></figcaption></figure>
+        <figure class="fit"><img src="images/doodle-planet/sdxl-samples.webp" alt="SDXL LoRA training samples across checkpoints" data-zh-alt="SDXL LoRA 各个 checkpoint 的样图" loading="lazy"><figcaption><b data-zh="SDXL LoRA">SDXL LoRA</b> · <span data-zh="挑了第 1250 步（Qwen 版只出黑图）">picked step 1250 (the Qwen run only gave black images)</span></figcaption></figure>
+      </div>
+      <p class="big" data-zh="AI 擅长画风格，不擅长让每帧只差一点点。所以 AI 只画一次，动起来交给我自己写的代码。">AI is good at style, bad at tiny controlled changes between frames. So the AI draws once, and my own code makes it move.</p>
+      <div class="g c4">
+        <figure><span class="pill">v1</span><video src="images/doodle-planet/v1-flicker-b.mp4" muted loop playsinline autoplay preload="auto" aria-label="Four separate generations flicker in color"></video><figcaption><b data-zh="生成 4 次">4 generations</b> · <span data-zh="颜色乱闪">colors flicker</span></figcaption></figure>
+        <figure><span class="pill">v3</span><video src="images/doodle-planet/v3-lineart.mp4" muted loop playsinline autoplay preload="auto" aria-label="Line art first, then style"></video><figcaption><b data-zh="先做线稿">Line art first</b> · <span data-zh="没有颜色就不会闪">no color, nothing to flicker</span></figcaption></figure>
+        <figure><span class="pill ok">v4</span><video src="images/doodle-planet/lineboil.mp4" muted loop playsinline autoplay preload="auto" aria-label="One drawing wiggled by LineBoilWarp"></video><figcaption><b>LineBoilWarp</b> · <span data-zh="画一次，代码让线抖">draw once, code wiggles the lines</span></figcaption></figure>
+        <figure><span class="pill ok">v5</span><video src="images/doodle-planet/cat-doodle.mp4" muted loop playsinline autoplay preload="auto" aria-label="DoodleBlink draws the eyes shut"></video><figcaption><b>DoodleBlink</b> · <span data-zh="擦掉眼睛，画一道弧线">erase the eyes, draw an arc</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="next" class="wide">
+      <h2 data-zh="下一步：几分钟过完一生">Next: a whole life in minutes</h2>
+      <p data-zh="居民会从婴儿长到老年，每个阶段由模型根据真实发生的事写一章，贴纸也跟着年龄重画。一生结束后，留下一段可以带走的生平故事。">Residents will grow from baby to old age. At each stage the model writes a chapter from what really happened, and the sticker is redrawn older. When a life ends, it leaves a life story visitors can take home.</p>
+      <p class="note" data-zh="这部分还在做，上面的演示是现在已经能跑的版本。">Still in progress. Everything shown above runs today.</p>
+    </section>
+    <footer>DOODLE PLANET · AMANDA ZHANG · NYU ITP · 2026</footer>
+  </main>
+</div>
+
+<script src="assets/i18n.js"></script>
+<script>
+// Videos play only while on screen
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.3});
+document.querySelectorAll("video").forEach(v=>vio.observe(v));
+// Contents list follows the scroll
+const links=[...document.querySelectorAll("#toc a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)io.observe(t)});
+</script>
+<script src="assets/motion.js"></script>
+</body>
+</html>

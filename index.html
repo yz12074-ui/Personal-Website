@@ -386,7 +386,7 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
   .card { width: calc((var(--H) - 170px) * 16 / 11); min-width: 420px; } /* big shots: people look at the design, not the story */
   .card-body h3 { font-size: 24px; }
   .card-body p { font-size: 15.5px; }
-  .plays { --t: min(calc((var(--H) - 150px) / 2), calc((100vw - 520px) / 4)); /* also fits the width, so the whole grid is on screen */ grid-template-columns: repeat(4, var(--t)); grid-template-rows: auto; margin: 0; }
+  .plays { --t: min(calc((var(--H) - 150px) / 2), calc((100vw - 540px) / 5)); /* also fits the width, so the whole grid is on screen */ grid-template-columns: repeat(5, var(--t)); grid-template-rows: auto; margin: 0; }
   .about { width: min(1500px, 120vw); grid-template-columns: min(260px, calc((var(--H) - 20px) * .7)) minmax(0, 600px) 380px; gap: 56px; align-items: start; align-self: center; }
   .contact { grid-column: auto; }
   .foot { flex-wrap: nowrap; align-self: stretch; border-top: 0; border-left: 1px solid var(--line); padding: 0 0 0 64px; }
@@ -502,6 +502,7 @@ a.m:hover, a.m:focus-visible { background: var(--ink); color: var(--bg); }
       <p data-zh="小原型和小游戏，每个都在试一个想法">Small prototypes and games, each one testing a single idea</p>
     </div>
     <div class="plays">
+      <a class="play frame" data-frame="2026" href="doodle-planet.html"><div class="tile" style="background:#1d1747"><img src="images/doodle-planet/land-poster.webp" alt="Doodle Planet: a hand-drawn town glowing at night" data-zh-alt="Doodle Planet：夜里亮着灯的手绘小镇" loading="lazy" style="object-fit:cover"></div><b>Doodle Planet</b><span class="d" data-zh="你的照片变成镇上的涂鸦居民">your photo becomes a doodle resident</span></a>
       <a class="play frame" data-frame="2024" href="viva-toy.html"><div class="tile" style="background:#DCEEF7"><img src="images/home/viva-card.webp" alt="VIVA TOY app screens held in hand" data-zh-alt="手持的 VIVA TOY App 界面" loading="lazy" style="background:#DCEEF7"></div><b>VIVA TOY</b><span class="d" data-zh="修好你的童年回忆">repair your childhood memories</span></a>
       <a class="play frame" data-frame="2025" href="nuzzlebot.html"><div class="tile"><img src="images/home/nuzzlebot-card.webp" alt="NuzzleBot, a shaggy pink furry robot with cat ears and glowing blue screen eyes" data-zh-alt="NuzzleBot：长毛粉色猫耳机器人，屏幕上亮着蓝眼睛" loading="lazy" style="object-fit:cover"></div><b>NuzzleBot</b><span class="d" data-zh="读得懂你怎么摸它的毛绒机器人">a furry robot that reads your touch</span></a>
       <a class="play frame" data-frame="2026" href="cookie-thief.html"><div class="tile"><img src="assets/cookie-thief-cover.png" alt="Pixel rat offline game, game over screen" data-zh-alt="像素老鼠离线小游戏的 Game Over 画面" loading="lazy"></div><b>Signal Trap</b><span class="d" data-zh="一个黑暗模式小游戏">a dark-pattern game</span></a>
