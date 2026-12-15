@@ -1,0 +1,153 @@
+[
+  {
+    "title": "Aceternity UI",
+    "url": "https://ui.aceternity.com",
+    "source": "Claude 补充",
+    "category": "UI 组件库",
+    "refPoints": [
+      "视觉"
+    ],
+    "tags": [
+      "免费",
+      "动效",
+      "React"
+    ],
+    "note": "偏暗色、电影感的特效：3D 卡片、聚光灯、动态背景。有免费组件，也有付费模板。",
+    "status": "看过",
+    "id": "n01",
+    "body": ""
+  },
+  {
+    "title": "React Bits",
+    "url": "https://reactbits.dev",
+    "source": "Claude 补充",
+    "category": "UI 组件库",
+    "refPoints": [
+      "交互",
+      "技术"
+    ],
+    "tags": [
+      "免费",
+      "动效",
+      "React"
+    ],
+    "note": "免费开源的 React 动效组件，110+ 个，可定制性强，不依赖 Framer Motion，支持 reduced-motion。",
+    "status": "看过",
+    "id": "n02",
+    "body": ""
+  },
+  {
+    "title": "Magic UI",
+    "url": "https://magicui.design",
+    "source": "Claude 补充",
+    "category": "UI 组件库",
+    "refPoints": [
+      "视觉"
+    ],
+    "tags": [
+      "免费",
+      "动效",
+      "React"
+    ],
+    "note": "MIT 开源，150+ 动效组件，React + Tailwind + Motion，跟 shadcn/ui 搭配。适合快速做出精致的展示页。",
+    "status": "看过",
+    "id": "n05",
+    "body": ""
+  },
+  {
+    "title": "Motion Lab：开源交互动效 + 卡片组件库（kai）",
+    "url": "https://hmkkaii.github.io/motion-lab/",
+    "source": "网站",
+    "category": "UI 组件库",
+    "refPoints": [
+      "交互",
+      "技术",
+      "视觉"
+    ],
+    "tags": [
+      "动效",
+      "缓动",
+      "开源",
+      "MCP",
+      "skill",
+      "零依赖"
+    ],
+    "note": "作者 kai 自己开源的交互动效工作台：12 个动效练习 + 8 个交互卡片组件 + 6 条缓动曲线，零依赖。能接 Claude Code / Cursor / Codex（MCP、Agent Skill 或 llms.txt），让 AI 直接取代码。",
+    "body": "## 里面有什么\n**12 个动效练习**：自适应卡片尺寸、从触发点长出来的菜单、缩放对话框、滑动标签、手风琴、方向感翻页、叠起来的通知、输入错误抖动（3 秒复原）、成功打勾、弹簧点赞 + 粒子、3D 滚动计数器（只滚变化的位）、磁吸头像 + 3D 倾斜卡片\n\n**8 个交互卡片组件**：温控旋钮、航班追踪、黑胶播放器 + 均衡器、渐变调色、番茄钟、部署流水线（四步依次打勾）、3D 书架、Issue 分诊卡\n\n## 缓动和时长（可以直接抄）\n| Token | 值 |\n|---|---|\n| `--ease-smooth-out` | cubic-bezier(0.22, 1, 0.36, 1) |\n| `--ease-bounce` | cubic-bezier(0.34, 1.36, 0.64, 1) |\n| `--ease-pop` | cubic-bezier(0.34, 1.96, 0.64, 1) |\n| `--ease-out` | cubic-bezier(0, 0, 0.2, 1) |\n| 时长 | stagger 40ms / micro 80ms / quick 150ms / fast 250ms / medium 350ms / slow 400ms |\n\n## 怎么让 Claude 用\n- **不装**：让 Claude 读 `https://hmkkaii.github.io/motion-lab/llms.txt`（或 registry.json、llms-full.txt）\n- **Claude Code**：`git clone https://github.com/hmkkaii/motion-lab.git ~/motion-lab`，再 `claude mcp add motion-lab -- python3 ~/motion-lab/mcp/motion-lab-mcp.py`；skill 在仓库 `skills/motion-lab/SKILL.md`\n- MCP 工具：list_motions、get_motion_spec、list_components、get_component_code、get_easing_tokens\n- 示例提示词：「读 Motion Lab 的 llms.txt，在我的项目里实现 origin-menu 弹出菜单，保留原来的缓动曲线和 reduced-motion 处理」\n- 网站写的是 Claude Code、Cursor、Codex；Gemini 没写，但 llms.txt 任何 AI 都能读\n\n## 对我有用的\n- 已经写进 ux-product skill 的「交互和动效」部分\n- 部署流水线卡片和收藏夹里的「Agent 状态组件」是同一类，可以给 AI 主厨的状态卡用\n- 许可证主页没写，用之前看 about 页的 Licenses\n\n## 待补\n同时分享的百度网盘文件「招财头_AI输入….zip」打不开：百度网盘要在 App 里登录才能下载。下载解压后把文件发我，我再补。",
+    "status": "看过",
+    "id": "n42"
+  },
+  {
+    "title": "Agent 状态组件也太直观了（Future UI Lab）",
+    "source": "小红书",
+    "category": "设计技巧",
+    "refPoints": [
+      "交互",
+      "视觉"
+    ],
+    "tags": [],
+    "note": "深色卡片实时显示 agent 在做什么：当前动作 + 计时 + 第几步 + 分段进度条 + 已完成步骤；遇到 git push 停下来等你批准。",
+    "body": "## 它是怎么设计的\n- **一张卡 = 一个任务**：顶部是当前动作（图标 + 动词 + 对象，比如 Reading 12 files）和计时器；下面是模型名、Step 3 of 6、分段进度条；再往下是每一步的记录和耗时；底部是 Pause / Stop / Open run。\n- **用时态表示完成**：进行中是灰色、进行时（Searching for…）；做完变白色、过去式，而且写结果（Found 4 call sites）。\n- **危险操作前停下来**：要 git push 时出现蓝点，标题变成 Needs your approval to run git push，按钮换成 Approve / Deny。\n- **完成态很克制**：绿勾 + Done in 13s · 6 files changed，按钮只剩 Open run。\n\n## 可以学的\n1. 进度要可数：分段进度条 = 步数\n2. 每一步都给结果和耗时\n3. 不可逆的操作交给人来按（human in the loop）\n4. 状态切换只改必要的部分，卡片本身不跳",
+    "status": "看过",
+    "id": "n09"
+  },
+  {
+    "title": "几个交互的细节（逸少UIUX）",
+    "url": "https://xhslink.cn/o/5eIpCHp14YE",
+    "source": "小红书",
+    "category": "设计技巧",
+    "refPoints": [
+      "交互",
+      "技术"
+    ],
+    "tags": [
+      "动效",
+      "缓动"
+    ],
+    "note": "让 App 更跟手的四条：ease-out 不用 ease-in；UI 动画 ≤300ms；自定义缓动曲线；loading 转快一点。",
+    "body": "## 视频里的 4 组对比\n| 对比 | ✗ | ✓ | 为什么 |\n|---|---|---|---|\n| Loading 转圈 | 转得慢 | 转得快 | 快的感觉系统在努力工作，等待显得更短 |\n| 下拉菜单出现 | ease-in | ease-out | ease-out 一开始就快，点下去立刻有反应 |\n| Toast 弹出 | 默认 ease-out | cubic-bezier(0.23, 1, 0.32, 1) | 前段更猛、尾巴更柔，更干脆 |\n| 下拉菜单时长 | 400ms | 180ms | 大多数 UI 动画控制在 300ms 以内 |\n\n## 直接能用的代码\n```css\n.menu, .toast {\n  transition:\n    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),\n    opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);\n}\n```\n\n## 记住三句话\n1. 进入用 ease-out，不要用 ease-in\n2. UI 动画默认 150–250ms，超过 300ms 就该问为什么\n3. Loading 转快一点",
+    "status": "看过",
+    "id": "n12"
+  },
+  {
+    "title": "五个小细节让 AI 设计的界面看着更舒服（费纸张）",
+    "url": "https://xhslink.cn/o/9vjcp3uMjJ1",
+    "source": "小红书",
+    "category": "设计技巧",
+    "refPoints": [
+      "视觉",
+      "技术",
+      "交互"
+    ],
+    "tags": [
+      "AI 味",
+      "设计检查",
+      "CSS"
+    ],
+    "note": "42 秒视频：等宽数字、同心圆角、错开入场、平衡标题换行、阴影代替边框。作者建议做界面前直接写进提示词。已合并进 ai-slop-check skill。",
+    "body": "## 五个细节\n| # | 细节 | 问题 | 做法 |\n|---|---|---|---|\n| 1 | 等宽数字 | 计时器 00:12.13 变化时数字宽度不同，整行左右跳 | `font-variant-numeric: tabular-nums;` |\n| 2 | 同心圆角 | 外框和内部卡片用同一个圆角（20 和 20），转角看着不对 | 外层半径 = 内层半径 + 内边距，例如 36 = 20 + 16 |\n| 3 | 错开入场 | 整块内容一起淡入，很生硬 | 每个元素依次延迟一点入场（用 CSS 变量或 animation-delay） |\n| 4 | 平衡标题换行 | 标题最后一行只剩一两个字 | `text-wrap: balance;` |\n| 5 | 阴影代替边框 | 卡片用硬边框 | 用层叠的柔和阴影，卡片也能自然融入不同背景 |\n\n## 提示词里可以直接加的一段\n> 数字用 tabular-nums；嵌套圆角遵守外层 = 内层 + 内边距；列表和卡片错开入场；标题用 text-wrap: balance；卡片用多层柔和阴影代替边框。\n\n视频里代码框的字比较小，第 3、5 条的具体数值没看清，上面是我按常见写法补的。",
+    "status": "看过",
+    "id": "n23"
+  },
+  {
+    "title": "无痛拯救你的产品空状态（附 Skill）（枯白啃设计）",
+    "url": "https://xhslink.cn/o/5oNiSIyViUD",
+    "source": "小红书",
+    "category": "设计技巧",
+    "refPoints": [
+      "交互",
+      "视觉"
+    ],
+    "tags": [
+      "空状态",
+      "AI 味",
+      "skill",
+      "组件设计",
+      "vibecoding"
+    ],
+    "note": "52 秒视频，系列《999 个小技巧，让你 Vibe 的产品更有质感》第 022 期。以任务管理后台为例，讲空状态的四种画法（线框 / 图标 / 迷你 / 文字）、各自适合的位置，以及标题和按钮怎么写。",
+    "body": "## 四种画法\n| 画法 | 长什么样 | 用在哪 |\n|---|---|---|\n| 线框版 | 把当前页面缩成线框，画出内容填满后的样子 | 首次使用、无权限等需要交代页面结构的地方 |\n| 图标版 | 一个双色图标代表这里的内容，更轻 | 文件、评论、成员等对象明确的场景；加载失败、离线 |\n| 迷你版 | 小图标 + 标题 + 按钮排成一行 | 侧边栏、仪表盘卡片等空间小的位置 |\n| 文字版 | 只有一行灰字，保持原有行高 | 表格某一组没数据、搜索下拉没匹配 |\n\n封面上那一页把空状态分成了五类：First use / No results / All done / Failed / No access。\n\n## 结构\n图示 → 标题 → 说明 → 按钮。\n- 整页为空：一个主要按钮 + 一个次要按钮，给出下一步\n- 迷你版所在页面已经有主操作：改用链接或 Ghost 按钮，不抢注意力\n\n## 三条注意\n1. 标题语义统一：要么都讲问题，要么都讲解决方法\n2. 后端报错翻译成人话：哪里出错、内容有没有丢\n3. 空间够就加说明：原因、安抚，或者直接列解决步骤\n\n## 附带的 Skill\n作者把这些规则写成了一段改造 Prompt，打包成 Skill 放在视频详情的「Redskill 组件」里（网页版看不到，要在 App 里拿）。它会先找出项目里所有可能为空的地方，逐个判断场景、尺寸和画法，列表格和建议文案给你确认，再做成可复用的空状态组件。\n\n## 可以用在\n- 补进 ai-slop-check：「暂无数据」+ 无关插画也是一种 AI 味\n- 这个收藏夹本身：筛选后没有结果时，可以用文字版 / 迷你版",
+    "status": "看过",
+    "id": "n25"
+  }
+]
